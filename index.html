@@ -4313,7 +4313,7 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
     const cat=parts=>{ let n=0; parts.forEach(p=>n+=p.length); const u=new Uint8Array(n); let o=0; parts.forEach(p=>{ u.set(p,o); o+=p.length }); return u };
     const asc=t=>new TextEncoder().encode(t);
     const mbox=(t,p)=>cat([u32(8+p.length),asc(t),p]);
-    const send=async(manual)=>{ if(busy||!A||!COL) return false; busy=true;
+    const send=async(manual)=>{ if(!A||!COL) return false; if(busy){ if(manual) say("Already saving, one moment · 正在保存，请稍候…"); return false } busy=true;
       try{ regAll(); const stamp=CS.stamp(); const cs=CS.dump(); let n=0; for(const k in cs) n+=Object.keys(cs[k].items).length;
         const at=Date.now(), json=asc(JSON.stringify({app:"ielts-word-bank",kind:"my-data",v:1,at,from:"claude.ai",cs}));
         if(typeof CompressionStream!=="function") throw new Error("this browser cannot compress data; use ⬇ Export instead");
@@ -7454,4 +7454,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell db075ae6e280 -->
+<!-- shell 2d333aa37eb7 -->
