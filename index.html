@@ -4106,8 +4106,8 @@ const CS=(()=>{let col=null,ready=false,onStatus=()=>{};const S={};const J=JSON.
    if(!snap.metadata.fromCache){clearTimeout(tm);onStatus("on");for(const n in S)if(!seen.has(n)&&Object.keys(S[n].m.shadow).length)push(n)}},
    e=>{clearTimeout(tm);onStatus("off")})}
  const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
- function dump(){const o={};for(const n in S){touch(n);const m=S[n].m,items={};for(const k in m.shadow)items[k]=JSON.parse(m.shadow[k]);o[n]={items,t:Object.assign({},m.t),del:Object.assign({},m.del)}}return o}
- function load(name,r){const s=S[name];if(!s||!r||typeof r!=="object")return -1;touch(name);const b=Object.assign({},s.m.shadow),bd=Object.assign({},s.m.del);
+ function dump(){const o={};for(const n in S){const m=S[n].m,items={};for(const k in m.shadow)items[k]=JSON.parse(m.shadow[k]);o[n]={items,t:Object.assign({},m.t),del:Object.assign({},m.del)}}return o}
+ function load(name,r){const s=S[name];if(!s||!r||typeof r!=="object")return -1;const b=Object.assign({},s.m.shadow),bd=Object.assign({},s.m.del);
   const E=v=>v==null||v===""||(typeof v==="object"&&!Object.keys(v).length),it=r.items||{},rt=Object.assign({},r.t||{});
   for(const k in it){const lv=s.m.shadow[k];if(lv===undefined)continue;const le=E(JSON.parse(lv)),re=E(it[k]);if(le&&!re)rt[k]=Math.max(rt[k]||0,(s.m.t[k]||0)+1);else if(re&&!le)rt[k]=0}
   merge(name,{items:it,t:rt,del:r.del||{}});let n=0;for(const k in s.m.shadow)if(b[k]!==s.m.shadow[k])n++;for(const k in b)if(!(k in s.m.shadow)&&!(k in bd))n++;push(name);return n}
@@ -4273,7 +4273,7 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
   const stamp=()=>{ const d=new Date(), p=n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes()) };
   const regAll=()=>{ try{ meFavSync() }catch(e){} };
   box.addEventListener("click",async e=>{ const b=e.target.closest("button[data-io]"); if(!b) return;
-    if(b.dataset.io==="im"){ say(""); F.click(); return }
+    if(b.dataset.io==="im"){ say(""); F.click(); return } if(b.dataset.io!=="ex") return;
     b.setAttribute("aria-busy","true");
     try{ regAll(); const cs=CS.dump(); let n=0; for(const k in cs) n+=Object.keys(cs[k].items).length;
       const from=window.claude&&typeof claude.use==="function"?"claude.ai":(location.host||"local");
@@ -7454,4 +7454,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell e0a6596327f2 -->
+<!-- shell db075ae6e280 -->
