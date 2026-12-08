@@ -4111,7 +4111,8 @@ const CS=(()=>{let col=null,ready=false,onStatus=()=>{};const S={};const J=JSON.
   const E=v=>v==null||v===""||(typeof v==="object"&&!Object.keys(v).length),it=r.items||{},rt=Object.assign({},r.t||{});
   for(const k in it){const lv=s.m.shadow[k];if(lv===undefined)continue;const le=E(JSON.parse(lv)),re=E(it[k]);if(le&&!re)rt[k]=Math.max(rt[k]||0,(s.m.t[k]||0)+1);else if(re&&!le)rt[k]=0}
   merge(name,{items:it,t:rt,del:r.del||{}});let n=0;for(const k in s.m.shadow)if(b[k]!==s.m.shadow[k])n++;for(const k in b)if(!(k in s.m.shadow)&&!(k in bd))n++;push(name);return n}
- return {reg,touch,start,hash,dump,load,names:()=>Object.keys(S),status(f){onStatus=f}}})();
+ function stamp(){let mx=0,c=0;for(const n in S){const m=S[n].m;for(const k in m.t){c++;if(m.t[k]>mx)mx=m.t[k]}for(const k in m.del){c++;if(m.del[k]>mx)mx=m.del[k]}}return mx+":"+c}
+ return {reg,touch,start,hash,dump,load,stamp,names:()=>Object.keys(S),status(f){onStatus=f}}})();
 const SYNCTXT={local:"💾 Saved in this browser only (open on claude.ai while signed in to sync)",wait:"☁ Connecting…",slow:"☁ Sync can't be reached yet; saves are kept here and will sync later",on:"☁ Synced across your devices",off:"⚠ Sync paused; saves are kept in this browser",full:"⚠ Cloud storage is full; delete some saved items"};
 
 let HIST={}; try{HIST=JSON.parse(localStorage.getItem("ielts-askhist")||"{}")}catch(e){}
@@ -4299,35 +4300,42 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
   const regAll=()=>{ try{ meFavSync() }catch(e){} };
   const onAI=!!(window.claude&&typeof claude.use==="function");
   if(onAI){
-    let A=null, M=null;
-    const showLast=()=>{ const l=LS.get(LAST,null); note(l?`Last sent to the offline app · 上次同步: ${when(l.at)}`:"") };
-    Promise.all([claude.use("assets").catch(()=>null), claude.use("mcp").catch(()=>null)]).then(([a,m])=>{ A=a; M=m; if(A&&M){ btn.hidden=false; showLast() } });
+    /* Background copy (§147): whenever the synced data changes, pack it and leave it in the artifact's file store with a
+       pointer document data/users/<uid>/offpush = {id, sha, at, n}; the hourly scheduled task copies it to the
+       offline app. No connector, no prompts. The button only does the same at once. */
+    let A=null, COL=null, busy=false;
+    const STAMP="wb-push-stamp";
+    const showLast=()=>{ const l=LS.get(LAST,null); note(l?`Saved for the offline app · 已保存供离线版同步: ${when(l.at)} — copied there by the hourly background task · 后台任务每小时自动同步到离线版`:"") };
+    (async()=>{ try{ A=await claude.use("assets") }catch(e){ A=null }
+      try{ const db=await claude.use("db"), u=await claude.use("user"), uid=u?await u.id():null; if(db&&uid) COL=db.collection("data/users/"+uid) }catch(e){ COL=null }
+      if(A&&COL){ btn.hidden=false; btn.textContent="☁ Sync to offline app now · 立即同步到离线版"; showLast(); setTimeout(()=>auto(),20000); setInterval(()=>auto(),120000) } })();
     const u32=n=>new Uint8Array([n>>>24&255,n>>>16&255,n>>>8&255,n&255]);
     const cat=parts=>{ let n=0; parts.forEach(p=>n+=p.length); const u=new Uint8Array(n); let o=0; parts.forEach(p=>{ u.set(p,o); o+=p.length }); return u };
     const asc=t=>new TextEncoder().encode(t);
     const mbox=(t,p)=>cat([u32(8+p.length),asc(t),p]);
-    btn.addEventListener("click",async()=>{ if(btn.getAttribute("aria-busy")) return; btn.setAttribute("aria-busy","true");
-      try{ regAll(); say("Packing your data · 打包中…"); const cs=CS.dump(); let n=0; for(const k in cs) n+=Object.keys(cs[k].items).length;
+    const send=async(manual)=>{ if(busy||!A||!COL) return false; busy=true;
+      try{ regAll(); const stamp=CS.stamp(); const cs=CS.dump(); let n=0; for(const k in cs) n+=Object.keys(cs[k].items).length;
         const at=Date.now(), json=asc(JSON.stringify({app:"ielts-word-bank",kind:"my-data",v:1,at,from:"claude.ai",cs}));
         if(typeof CompressionStream!=="function") throw new Error("this browser cannot compress data; use ⬇ Export instead");
         const gz=new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
         const mp4=cat([mbox("ftyp",cat([asc("isom"),u32(512),asc("isomiso2mp41")])),mbox("mdat",cat([asc(MAG),gz]))]);
         const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",mp4)),x=>x.toString(16).padStart(2,"0")).join("");
-        say(`Uploading ${(mp4.length/1024).toFixed(0)} KB · 上传中…`);
+        if(manual) say(`Uploading ${(mp4.length/1024).toFixed(0)} KB · 上传中…`);
         const r=await A.upload(new Blob([mp4],{type:"video/mp4"}),{type:"video/mp4"});
-        say("Starting the copy to the offline app · 正在启动同步…");
-        await M.callTool(SRV,"fire_trigger",{trigger_id:TRIG,text:`asset=${r.id} sha256=${sha} at=${at}`});
+        await COL.doc("offpush").set({id:r.id,sha,at,n,size:mp4.length});
         const ids=LS.get(KEEP,[]).filter(x=>x&&x!==r.id); ids.push(r.id);
-        while(ids.length>2){ const old=ids.shift(); try{ await A.delete(old) }catch(e){} }
-        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); showLast();
-        say(`✅ Sent ${n} items. The offline app shows them in about 3 minutes, the next time it opens online. · 已发送 ${n} 项，约 3 分钟后离线版联网打开即可看到。`) }
-      catch(err){ const c=err&&err.code;
-        say(c==="approval_required"||c==="consent_required"?"⚠ Claude asked for your approval: allow it, then tap again · 请在 Claude 的提示里允许后再点一次"
-          :c==="server_not_connected"||c==="not_in_manifest"?"⚠ The scheduled-task connector is not available here · 这里无法启动定时任务，请用 ⬇ 导出"
-          :c==="too_large"?"⚠ The data is too large to send in one file; use ⬇ Export · 数据太大，请用导出"
-          :c==="tool_error"?"⚠ The scheduled task could not start: "+((err&&err.message)||"")
-          :"⚠ Sending failed · 发送失败: "+((err&&err.message)||err)) }
-      finally{ btn.removeAttribute("aria-busy") } });
+        while(ids.length>3){ const old=ids.shift(); try{ await A.delete(old) }catch(e){} }
+        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); LS.set(STAMP,stamp); showLast();
+        if(manual) say(`✅ Saved ${n} items for the offline app. The background task copies them within the hour; then the app picks them up the next time it opens online. · 已保存 ${n} 项，后台任务一小时内同步到离线版。`);
+        return true }
+      catch(err){ const c=err&&err.code; if(manual) say(c==="too_large"?"⚠ The data is too large for one file; use ⬇ Export · 数据太大，请用导出":"⚠ Saving for the offline app failed · 保存失败: "+((err&&err.message)||err)); return false }
+      finally{ busy=false } };
+    /* automatic: when the synced data changed since the last copy, at most every 10 minutes */
+    const auto=()=>{ try{ if(document.visibilityState!=="visible") return; const l=LS.get(LAST,null);
+      if(CS.stamp()===LS.get(STAMP,"")) return; if(l&&Date.now()-l.at<600000) return; send(false) }catch(e){} };
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ try{ const l=LS.get(LAST,null); if(CS.stamp()!==LS.get(STAMP,"")&&!(l&&Date.now()-l.at<120000)) send(false) }catch(e){} } });
+    btn.addEventListener("click",async()=>{ if(btn.getAttribute("aria-busy")) return; btn.setAttribute("aria-busy","true"); say("Packing your data · 打包中…");
+      try{ await send(true) } finally{ btn.removeAttribute("aria-busy") } });
     return }
   /* offline app: pick up mydata.json, published by the scheduled task */
   const pick=window.wbPick=async(force)=>{ if(navigator.onLine===false) return {err:"offline"}; if(!/^https?:$/.test(location.protocol)) return {err:"local"};
@@ -4339,7 +4347,7 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
       say(n?`☁ Updated from claude.ai: ${n} new or newer items · 已从网页版更新 ${n} 项`:"☁ Up to date with claude.ai · 已与网页版一致");
       try{ window.__appSyncUI&&__appSyncUI() }catch(e){} return {n,at:o.at} }
     catch(e){ return {err:(e&&e.message)||"failed"} } };
-  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500));
+  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500)); setInterval(()=>{ if(document.visibilityState==="visible") pick() },600000);
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ const t=+pick.t||0; if(Date.now()-t>60000){ pick.t=Date.now(); pick() } } })
 })();
 /* ===== Offline app sync bar (8 Dec 2026, WORKFLOW §144) ===== */
@@ -7446,4 +7454,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 752caf127202 -->
+<!-- shell d8bb045c6bb6 -->
