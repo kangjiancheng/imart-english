@@ -4354,10 +4354,14 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
   const pick=window.wbPick=async(force)=>{ if(navigator.onLine===false) return {err:"offline"}; if(!/^https?:$/.test(location.protocol)) return {err:"local"};
     try{ /* §153: the copy task writes mydata.json to the repo's "data" branch (no Pages rebuild); read it straight from
            raw.githubusercontent.com, falling back to the copy beside the app */
-      let r=null; try{ /* §154: ask GitHub for the newest commit of "data" and read that exact version (raw's branch URL can lag up to 5 min) */
-        let u="https://raw.githubusercontent.com/kangjiancheng/imart-english/data/mydata.json?t="+Date.now();
-        try{ const c=await fetch("https://api.github.com/repos/kangjiancheng/imart-english/commits/data?t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github.sha"}}); if(c.ok){ const sh=(await c.text()).trim(); if(/^[0-9a-f]{40}$/.test(sh)) u="https://raw.githubusercontent.com/kangjiancheng/imart-english/"+sh+"/mydata.json" } }catch(e){}
-        r=await fetch(u,{cache:"no-store"}); if(!r.ok) r=null }catch(e){ r=null }
+      let r=null; try{ /* §155: ask GitHub which commit of "data" is newest (cache "no-cache": the browser revalidates with its ETag, so an unchanged answer is a free 304),
+           download only when it changed, and read that exact version (raw's branch URL can lag up to 5 min) */
+        let u="https://raw.githubusercontent.com/kangjiancheng/imart-english/data/mydata.json?t="+Date.now(), sh="";
+        try{ if(Date.now()<(pick.apiOff||0)) throw 0;           const c=await fetch("https://api.github.com/repos/kangjiancheng/imart-english/commits/data",{cache:"no-cache",headers:{Accept:"application/vnd.github.sha"}});
+          if(c.ok){ const t=(await c.text()).trim(); if(/^[0-9a-f]{40}$/.test(t)) sh=t } else pick.apiOff=Date.now()+600000 }catch(e){}
+        if(sh){ if(sh===pick.sha&&!force) return {n:0,same:true}; u="https://raw.githubusercontent.com/kangjiancheng/imart-english/"+sh+"/mydata.json" }
+        else if(!force&&Date.now()-(pick.rawAt||0)<180000) return {n:0,same:true};
+        pick.rawAt=Date.now(); r=await fetch(u,{cache:"no-store"}); if(!r.ok) r=null; else if(sh) pick.sha=sh }catch(e){ r=null }
       if(!r) r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(r.status===404) return {err:"none"}; if(!r.ok) return {err:"HTTP "+r.status}; const o=await r.json();
       if(!o||o.app!=="ielts-word-bank"||!o.cs||!(o.at>0)) return {err:"bad"};
       const last=+LS.get(GOT,0)||0; note(`Data from claude.ai · 网页版数据: ${when(o.at)}`); if(o.at<=last&&!force) return {n:0,at:o.at,same:true};
@@ -4366,7 +4370,7 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
       say(n?`☁ Updated from claude.ai: ${n} new or newer items · 已从网页版更新 ${n} 项`:"☁ Up to date with claude.ai · 已与网页版一致");
       try{ window.__appSyncUI&&__appSyncUI() }catch(e){} return {n,at:o.at} }
     catch(e){ return {err:(e&&e.message)||"failed"} } };
-  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500)); setInterval(()=>{ if(document.visibilityState==="visible") pick() },180000);
+  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500)); setInterval(()=>{ if(document.visibilityState==="visible") pick() },60000);
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ const t=+pick.t||0; if(Date.now()-t>20000){ pick.t=Date.now(); pick() } } })
 })();
 /* ===== Offline app sync bar (8 Dec 2026, WORKFLOW §144) ===== */
@@ -7473,4 +7477,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell f13aa28f3445 -->
+<!-- shell 0b66c986db86 -->
