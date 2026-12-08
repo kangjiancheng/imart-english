@@ -362,13 +362,13 @@ body.no-more[data-ex="all"] .item:not(.xopen) .l2 .exk:not(.k-sp):not(.k-wr){dis
 body.no-col .item:not(.xopen) .k-col,body.no-col .card:not(.xopen) .b-col,body.no-pat .item:not(.xopen) .k-pat,body.no-pat .card:not(.xopen) .b-pat,body.no-rel .item:not(.xopen) .k-rel,body.no-rel .card:not(.xopen) .b-rel{display:none!important}
 .xclose .k-col,.xclose .k-pat,.xclose .k-rel,.xclose .b-col,.xclose .b-pat,.xclose .b-rel,.item.xclose>.itbox,.card.xclose .itbox{display:none!important}
 .item,.card{position:relative}
-.xmore{all:unset;cursor:pointer;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:6;display:grid;place-items:center;width:44px;height:20px;border-radius:999px;color:var(--muted);border:1px solid var(--line);background:color-mix(in srgb,var(--paper) 35%,transparent);opacity:0;pointer-events:none;transition:opacity .15s}
-.item:hover .xmore,.card:hover .xmore,.xmore:focus-visible,.xmore[aria-expanded="true"]:hover{opacity:1;pointer-events:auto}
+.xmore{all:unset;cursor:pointer;position:absolute;left:50%;bottom:2px;transform:translateX(-50%);z-index:6;display:grid;place-items:center;width:44px;height:20px;border-radius:6px;color:var(--muted);border:0;background:transparent;opacity:0;pointer-events:none;transition:opacity .15s,color .15s}
+.item:hover .xmore,.card:hover .xmore,.xmore:focus-visible,.xmore[aria-expanded="true"]:hover{opacity:.45;pointer-events:auto}
 .xmore svg{width:16px;height:16px;transition:transform .28s cubic-bezier(.25,.8,.25,1)}
 .xmore[aria-expanded="true"] svg{transform:rotate(180deg)}
-.xmore:hover{color:var(--accent);border-color:var(--accent);background:var(--paper)}
+.item .xmore:hover,.card .xmore:hover{opacity:.8}
 .xmore:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media (hover:none){.xmore{opacity:.75;pointer-events:auto}}
+@media (hover:none){.xmore{opacity:.4;pointer-events:auto}}
 .cx{font-size:10.5px;margin-left:3px;opacity:.7;text-decoration:none;display:inline-block}
 .kd{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);opacity:.8}
 .l2 .k-col,.l2 .k-pat{margin-top:1px}
@@ -3253,7 +3253,7 @@ function colLine(w){ const C=colArr(w); if(!C.length) return "";
 const XO={};
 function xParts(w){const a=[]; {const E=w.ex||{}; const n=["work","life","news"].filter(k=>E[k]).length; if(n) a.push(["more",n,n>1?"more examples":"more example"])}const c=colArr(w).length,p=(w.pat||[]).length,r=(w.rel||[]).length;if(c)a.push(["col",c,"collocations"]);if(p)a.push(["pat",p,"patterns"]);if(r)a.push(["rel",r,"related"]);const t=(w.it||[]).length;if(t)a.push(["it",t,"IELTS tips"]);return a}
 function xShown(el,w){const st=XO[el.dataset.id]; if(st==="o") return true; if(st==="c") return false; return xParts(w).some(x=>!document.body.classList.contains("no-"+x[0]))}
-function xBtn(w){const P=xParts(w); if(!P.length) return ""; const t=P.map(x=>x[1]+" "+x[2]).join(" · "); return `<button class="xmore" data-xm="1" aria-expanded="false" data-t="${t}" title="Show more: ${t}" aria-label="Show more: ${t}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}
+function xBtn(w){const P=xParts(w); if(!P.length) return ""; const t=P.map(x=>x[1]+" "+x[2]).join(" · "); return `<button class="xmore" data-xm="1" aria-expanded="false" data-t="${t}" title="Show more: ${t}" aria-label="Show more: ${t}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6.5 8 10 13 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>`}
 function xSync(root){(root||document).querySelectorAll(".xmore").forEach(b=>{const el=b.closest("[data-id]");const [g,i]=el.dataset.id.split(":").map(Number);const sh=xShown(el,DATA[g].words[i]);const l=(sh?"Show less":"Show more")+": "+b.dataset.t;b.title=l;b.setAttribute("aria-label",l);b.setAttribute("aria-expanded",sh)})}
 /* ⌄ / ⌃ open & close with motion (17 Nov 2026): the row eases to its new height; on open the new lines fade in,
    on close they stay on screen and fade out while the row shrinks over them. Reduced-motion users get the instant switch. */
@@ -7477,4 +7477,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 0b66c986db86 -->
+<!-- shell afaf048cd7ea -->
