@@ -2715,7 +2715,7 @@ details.tcd.flash > summary{background:color-mix(in srgb,var(--accent) 12%,trans
 .rlplayer>.rlcol:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .rlplayer>.rlcol:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .rlplayer>.rlcol svg{display:block;transform:none!important;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-</style>
+.appsync{font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:2px}.appsync button{font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}.appsync button[aria-busy]{opacity:.6}.appsync .apmsg{color:var(--ink)}</style>
 
 <div class="wrap">
   <header class="top">
@@ -2778,6 +2778,7 @@ details.tcd.flash > summary{background:color-mix(in srgb,var(--accent) 12%,trans
     <div class="stats" id="stats"></div>
     <div class="btnrow"><div class="seg" id="modeSeg" aria-label="Page mode"><button data-v="learn" aria-pressed="true">📖 Learn</button><button data-v="dict" aria-pressed="false">🔎 Dictionary</button></div><span class="dym" id="modeHint">Learn: tracks, review and progress. Dictionary: just look words up.</span></div>
     <div class="meta" id="sync" style="font-size:12.5px;color:var(--muted)"></div>
+    <div class="meta appsync" id="appsync" hidden><span class="apst"></span> <button type="button" data-as="sync">↻ Sync now · 立即同步</button> <button type="button" data-as="dl">⬇ Download again · 重新下载</button> <span class="apmsg" aria-live="polite"></span></div>
     <details class="wboff" id="wboff" hidden><summary></summary><div class="wboffb"></div></details>
     <details class="wboff wbio" id="wbio"><summary>⇅ My data · 我的数据：export / import 导出 / 导入</summary><div class="wboffb"><div>Saves your learned marks, sidebar pins, favorite conversations, Ask history, word notes, study cards, where you left off and your Inbox in one file, so you can move them between this page and the offline app. Import merges: for each item the newer copy wins, nothing is duplicated.<br><span class="dym">把已学标记、侧边栏置顶、收藏对话、划词提问记录、单词笔记、学习卡、学习位置和收件箱存成一个文件，在网页版和离线版之间搬运。导入会合并：同一项保留较新的，不会重复。</span></div><div><button type="button" data-io="ex">⬇ Export · 导出</button> <button type="button" data-io="im">⬆ Import · 导入</button> <button type="button" data-io="push" hidden>☁ Send to offline app · 同步到离线版</button><input type="file" id="wbioF" accept=".json,application/json" hidden></div><div class="wbios" aria-live="polite"></div><div class="wbiop dym" hidden></div></div></details>
   </header>
@@ -3025,7 +3026,7 @@ function wbOffDraw(){ const el=document.getElementById("wboff"); if(!el||window.
   const E=WBL.est;
   const gb=n=>n>=1073741824?(n/1073741824).toFixed(1)+" GB":mb(n);
   h+=`<div style="opacity:.8">${E&&E.quota?`Space used on this device: ${gb(E.usage||0)}${E.quota<1e13?` of about ${gb(E.quota)} the browser allows`:""}. `:""}${WBL.persist?"🔒 Protected: the browser keeps it even when the device is low on space.":"The browser may clear it if the device runs low on space; it is then saved again on your next visit."}</div>`+
-    `<div style="opacity:.8">Opening the page still needs claude.ai; once it is open, everything saved here works with a slow connection or none. 打开页面仍需联网；打开后，已保存的内容在网络很慢或断网时照常可用。</div>`;
+    (window.__APP?`<div style="opacity:.8">This app opens with no connection, and everything saved here works offline. 本应用断网也能打开，已保存的内容离线照常可用。</div>`:`<div style="opacity:.8">Opening the page still needs claude.ai; once it is open, everything saved here works with a slow connection or none. 打开页面仍需联网；打开后，已保存的内容在网络很慢或断网时照常可用。</div>`);
   const b=el.querySelector(".wboffb"); if(b.innerHTML!==h) b.innerHTML=h }
 function wbOffEst(){ try{ const S=navigator.storage; if(S&&S.estimate) S.estimate().then(e=>{ WBL.est=e; wbOffUI() }).catch(()=>{}) }catch(e){} }
 window.wbSaveAudio=async()=>{ if(window.__WB||AS.on) return; AS.on=true; AS.stop=false; AS.fail=0;
@@ -4329,16 +4330,40 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
       finally{ btn.removeAttribute("aria-busy") } });
     return }
   /* offline app: pick up mydata.json, published by the scheduled task */
-  const pick=async()=>{ if(navigator.onLine===false||!/^https?:$/.test(location.protocol)) return;
-    try{ const r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return; const o=await r.json();
-      if(!o||o.app!=="ielts-word-bank"||!o.cs||!(o.at>0)) return;
-      const last=+LS.get(GOT,0)||0; note(`Data from claude.ai · 网页版数据: ${when(o.at)}`); if(o.at<=last) return;
+  const pick=window.wbPick=async(force)=>{ if(navigator.onLine===false) return {err:"offline"}; if(!/^https?:$/.test(location.protocol)) return {err:"local"};
+    try{ const r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(r.status===404) return {err:"none"}; if(!r.ok) return {err:"HTTP "+r.status}; const o=await r.json();
+      if(!o||o.app!=="ielts-word-bank"||!o.cs||!(o.at>0)) return {err:"bad"};
+      const last=+LS.get(GOT,0)||0; note(`Data from claude.ai · 网页版数据: ${when(o.at)}`); if(o.at<=last&&!force) return {n:0,at:o.at,same:true};
       regAll(); let n=0; for(const name in o.cs){ const k=CS.load(name,o.cs[name]); if(k>0) n+=k }
       LS.set(GOT,o.at); try{ render(true) }catch(e){} try{ renderRail() }catch(e){}
-      say(n?`☁ Updated from claude.ai: ${n} new or newer items · 已从网页版更新 ${n} 项`:"☁ Up to date with claude.ai · 已与网页版一致") }
-    catch(e){} };
+      say(n?`☁ Updated from claude.ai: ${n} new or newer items · 已从网页版更新 ${n} 项`:"☁ Up to date with claude.ai · 已与网页版一致");
+      try{ window.__appSyncUI&&__appSyncUI() }catch(e){} return {n,at:o.at} }
+    catch(e){ return {err:(e&&e.message)||"failed"} } };
   addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500));
   document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ const t=+pick.t||0; if(Date.now()-t>60000){ pick.t=Date.now(); pick() } } })
+})();
+/* ===== Offline app sync bar (8 Dec 2026, WORKFLOW §144) ===== */
+(function appSync(){ const bar=document.getElementById("appsync"); if(!bar) return;
+  const app=!(window.claude&&typeof claude.use==="function")&&/^https?:$/.test(location.protocol); window.__APP=app; if(!app) return;
+  const sy=document.getElementById("sync"); if(sy) sy.hidden=true; bar.hidden=false;
+  const stEl=bar.querySelector(".apst"), msg=bar.querySelector(".apmsg"), bS=bar.querySelector('[data-as="sync"]'), bD=bar.querySelector('[data-as="dl"]');
+  const when=t=>{ try{ return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}) }catch(e){ return "" } };
+  const ui=window.__appSyncUI=()=>{ let at=0; try{ at=+JSON.parse(localStorage.getItem("wb-mydata-at")||"0")||0 }catch(e){}
+    stEl.textContent=at?`☁ Your data from claude.ai · 网页版数据: ${when(at)}`:"☁ Your data from claude.ai · 网页版数据: not synced yet · 尚未同步" };
+  ui();
+  const ERR={offline:"No connection · 无网络", none:"Nothing sent yet: on claude.ai tap ⇅ My data › ☁ Send to offline app · 网页版还没发送过数据", bad:"The data file is damaged · 数据文件有问题", local:"Open the app from its web address · 请用网址打开"};
+  bS.addEventListener("click",async()=>{ if(bS.getAttribute("aria-busy")) return; bS.setAttribute("aria-busy","true"); msg.textContent="Syncing · 同步中…";
+    try{ const r=await (window.wbPick?wbPick(true):Promise.resolve({err:"failed"}));
+      msg.textContent=r&&r.err?"⚠ "+(ERR[r.err]||r.err):`✅ ${r.n} new or newer items · 更新了 ${r.n} 项 (${when(r.at)})`; ui() }
+    finally{ bS.removeAttribute("aria-busy") } });
+  let armed=0;
+  bD.addEventListener("click",async()=>{ if(navigator.onLine===false){ msg.textContent="⚠ "+ERR.offline+": connect first · 请先联网"; return }
+    if(Date.now()-armed>5000){ armed=Date.now(); msg.textContent="Tap again to download all word data again (your marks, pins and saved audio are kept) · 再点一次确认重新下载全部词库数据（标记、置顶和已存音频会保留）"; return }
+    bD.setAttribute("aria-busy","true"); msg.textContent="Clearing the saved copies · 清除缓存中…";
+    try{ if(window.caches){ const ks=await caches.keys(); await Promise.all(ks.filter(k=>/^wb-shell-/.test(k)).map(k=>caches.delete(k))) } }catch(e){}
+    try{ await new Promise(res=>{ const rq=indexedDB.deleteDatabase("wb-cache"); rq.onsuccess=rq.onerror=rq.onblocked=()=>res(); setTimeout(res,3000) }) }catch(e){}
+    try{ const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration(); if(reg) await reg.update() }catch(e){}
+    msg.textContent="Reloading · 重新加载…"; setTimeout(()=>location.reload(),300) });
 })();
 
 /* ===== Task 1 charts: draws model.charts[] specs (core.json) as inline SVG figures in the chart-style kit ===== */
@@ -7421,4 +7446,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 6815cd091795 -->
+<!-- shell 752caf127202 -->
