@@ -4304,10 +4304,10 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
        pointer document data/users/<uid>/offpush = {id, sha, at, n}; the task "Word Bank: copy my data to the offline
        app" (run by hand) copies it to the offline app. No connector, no prompts. The button only does the same at once. */
     let A=null, COL=null, M=null, busy=false, FST="", pendT=0;
-    const FIRE="wb-fire-at", GAP=900000, ab=box.querySelector('button[data-io="allow"]');
+    const FIRE="wb-fire-at", GAP=120000, ab=box.querySelector('button[data-io="allow"]');
     /* §149: after each save, start the copy task through the "Claude Code Remote" connector (at most every 15 min;
        a later change waits for the gap). Needs a one-time Allow; where this view cannot ask, the Allow button shows. */
-    const fire=async(manual)=>{ if(!M) return; const last=+LS.get(FIRE,0)||0, wait=GAP-(Date.now()-last);
+    const fire=async(manual,gap)=>{ if(!M) return; const last=+LS.get(FIRE,0)||0, wait=(gap||GAP)-(Date.now()-last);
       if(!manual&&wait>0){ clearTimeout(pendT); pendT=setTimeout(()=>fire(false),wait+1000); FST="wait"; showLast(); return }
       try{ await M.callTool(SRV,"fire_trigger",{trigger_id:TRIG,text:"automatic copy started by the Word Bank page"}); LS.set(FIRE,Date.now()); FST="ok"; ab.hidden=true }
       catch(err){ const c=err&&err.code; FST=/approval_required|consent_required|not_in_manifest|server_not_connected|not_granted|selection_required|needs_reauth/.test(c||"")?"need":"err"; if(FST==="need") ab.hidden=false;
@@ -4315,17 +4315,17 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
       showLast() };
     const STAMP="wb-push-stamp";
     const showLast=()=>{ const l=LS.get(LAST,null), f=+LS.get(FIRE,0)||0;
-      const t2=FST==="need"?" — automatic copy needs your permission (✅ Allow) · 自动同步需要授权":FST==="err"?" — the automatic copy could not start; it retries on the next save · 自动同步未能启动，下次保存时重试":FST==="wait"?" — copies to the offline app automatically in a few minutes · 几分钟内自动同步到离线版":f?` — sent to the offline app ${when(f)}; it shows there about 3–5 minutes later · 已发往离线版，约 3–5 分钟后可见`:"";
+      const t2=FST==="need"?" — automatic copy needs your permission (✅ Allow) · 自动同步需要授权":FST==="err"?" — the automatic copy could not start; it retries on the next save · 自动同步未能启动，下次保存时重试":FST==="wait"?" — copies to the offline app automatically within 2 minutes · 2 分钟内自动同步到离线版":f?` — sent to the offline app ${when(f)}; it shows there about 1–2 minutes later · 已发往离线版，约 1–2 分钟后可见`:"";
       note(l?`Saved · 已保存: ${when(l.at)}${t2}`:"") };
     (async()=>{ try{ A=await claude.use("assets") }catch(e){ A=null }
       try{ const db=await claude.use("db"), u=await claude.use("user"), uid=u?await u.id():null; if(db&&uid) COL=db.collection("data/users/"+uid) }catch(e){ COL=null }
       try{ M=await claude.use("mcp") }catch(e){ M=null }
-      if(A&&COL){ btn.hidden=false; btn.textContent="☁ Sync to offline app now · 立即同步到离线版"; showLast(); setTimeout(()=>auto(),20000); setInterval(()=>auto(),120000) } })();
+      if(A&&COL){ btn.hidden=false; btn.textContent="☁ Sync to offline app now · 立即同步到离线版"; showLast(); setTimeout(()=>auto(),20000); setInterval(()=>auto(),30000) } })();
     const u32=n=>new Uint8Array([n>>>24&255,n>>>16&255,n>>>8&255,n&255]);
     const cat=parts=>{ let n=0; parts.forEach(p=>n+=p.length); const u=new Uint8Array(n); let o=0; parts.forEach(p=>{ u.set(p,o); o+=p.length }); return u };
     const asc=t=>new TextEncoder().encode(t);
     const mbox=(t,p)=>cat([u32(8+p.length),asc(t),p]);
-    const send=async(manual)=>{ if(!A||!COL) return false; if(busy){ if(manual) say("Already saving, one moment · 正在保存，请稍候…"); return false } busy=true;
+    const send=async(manual,gap)=>{ if(!A||!COL) return false; if(busy){ if(manual) say("Already saving, one moment · 正在保存，请稍候…"); return false } busy=true;
       try{ regAll(); const stamp=CS.stamp(); const cs=CS.dump(); let n=0; for(const k in cs) n+=Object.keys(cs[k].items).length;
         const at=Date.now(), json=asc(JSON.stringify({app:"ielts-word-bank",kind:"my-data",v:1,at,from:"claude.ai",cs}));
         if(typeof CompressionStream!=="function") throw new Error("this browser cannot compress data; use ⬇ Export instead");
@@ -4337,15 +4337,15 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
         await COL.doc("offpush").set({id:r.id,sha,at,n,size:mp4.length});
         const ids=LS.get(KEEP,[]).filter(x=>x&&x!==r.id); ids.push(r.id);
         while(ids.length>3){ const old=ids.shift(); try{ await A.delete(old) }catch(e){} }
-        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); LS.set(STAMP,stamp); showLast(); await fire(manual);
-        if(manual&&FST==="ok") say(`✅ Saved ${n} items and started the copy: the offline app shows them in about 3–5 minutes (refresh it or tap ↻ Sync now there) · 已保存 ${n} 项并开始同步，约 3–5 分钟后离线版刷新即可看到`);
+        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); LS.set(STAMP,stamp); showLast(); await fire(manual,gap);
+        if(manual&&FST==="ok") say(`✅ Saved ${n} items and started the copy: the offline app shows them in about 1–2 minutes (refresh it or tap ↻ Sync now there) · 已保存 ${n} 项并开始同步，约 1–2 分钟后离线版刷新即可看到`);
         return true }
       catch(err){ const c=err&&err.code; if(manual) say(c==="too_large"?"⚠ The data is too large for one file; use ⬇ Export · 数据太大，请用导出":"⚠ Saving for the offline app failed · 保存失败: "+((err&&err.message)||err)); return false }
       finally{ busy=false } };
     /* automatic: when the synced data changed since the last copy, at most every 10 minutes */
     const auto=()=>{ try{ if(document.visibilityState!=="visible") return; const l=LS.get(LAST,null);
-      if(CS.stamp()===LS.get(STAMP,"")) return; if(l&&Date.now()-l.at<600000) return; send(false) }catch(e){} };
-    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ try{ const l=LS.get(LAST,null); if(CS.stamp()!==LS.get(STAMP,"")&&!(l&&Date.now()-l.at<120000)) send(false) }catch(e){} } });
+      if(CS.stamp()===LS.get(STAMP,"")) return; if(l&&Date.now()-l.at<45000) return; send(false) }catch(e){} };
+    document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ try{ const l=LS.get(LAST,null); if(CS.stamp()!==LS.get(STAMP,"")&&!(l&&Date.now()-l.at<10000)) send(false,45000); else if(FST==="wait") fire(false,45000) }catch(e){} } else if(document.visibilityState==="visible"&&FST==="wait"){ fire(false) } });
     ab.addEventListener("click",async()=>{ if(ab.getAttribute("aria-busy")) return; ab.setAttribute("aria-busy","true"); say("Asking for permission · 请求授权…"); try{ await fire(true); if(FST==="ok") say("✅ Automatic copy allowed and started · 已授权并开始同步") } finally{ ab.removeAttribute("aria-busy") } });
     btn.addEventListener("click",async()=>{ if(btn.getAttribute("aria-busy")) return; btn.setAttribute("aria-busy","true"); say("Packing your data · 打包中…");
       try{ await send(true) } finally{ btn.removeAttribute("aria-busy") } });
@@ -4354,7 +4354,10 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
   const pick=window.wbPick=async(force)=>{ if(navigator.onLine===false) return {err:"offline"}; if(!/^https?:$/.test(location.protocol)) return {err:"local"};
     try{ /* §153: the copy task writes mydata.json to the repo's "data" branch (no Pages rebuild); read it straight from
            raw.githubusercontent.com, falling back to the copy beside the app */
-      let r=null; try{ r=await fetch("https://raw.githubusercontent.com/kangjiancheng/imart-english/data/mydata.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) r=null }catch(e){ r=null }
+      let r=null; try{ /* §154: ask GitHub for the newest commit of "data" and read that exact version (raw's branch URL can lag up to 5 min) */
+        let u="https://raw.githubusercontent.com/kangjiancheng/imart-english/data/mydata.json?t="+Date.now();
+        try{ const c=await fetch("https://api.github.com/repos/kangjiancheng/imart-english/commits/data?t="+Date.now(),{cache:"no-store",headers:{Accept:"application/vnd.github.sha"}}); if(c.ok){ const sh=(await c.text()).trim(); if(/^[0-9a-f]{40}$/.test(sh)) u="https://raw.githubusercontent.com/kangjiancheng/imart-english/"+sh+"/mydata.json" } }catch(e){}
+        r=await fetch(u,{cache:"no-store"}); if(!r.ok) r=null }catch(e){ r=null }
       if(!r) r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(r.status===404) return {err:"none"}; if(!r.ok) return {err:"HTTP "+r.status}; const o=await r.json();
       if(!o||o.app!=="ielts-word-bank"||!o.cs||!(o.at>0)) return {err:"bad"};
       const last=+LS.get(GOT,0)||0; note(`Data from claude.ai · 网页版数据: ${when(o.at)}`); if(o.at<=last&&!force) return {n:0,at:o.at,same:true};
@@ -4363,8 +4366,8 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
       say(n?`☁ Updated from claude.ai: ${n} new or newer items · 已从网页版更新 ${n} 项`:"☁ Up to date with claude.ai · 已与网页版一致");
       try{ window.__appSyncUI&&__appSyncUI() }catch(e){} return {n,at:o.at} }
     catch(e){ return {err:(e&&e.message)||"failed"} } };
-  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500)); setInterval(()=>{ if(document.visibilityState==="visible") pick() },600000);
-  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ const t=+pick.t||0; if(Date.now()-t>60000){ pick.t=Date.now(); pick() } } })
+  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500)); setInterval(()=>{ if(document.visibilityState==="visible") pick() },180000);
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ const t=+pick.t||0; if(Date.now()-t>20000){ pick.t=Date.now(); pick() } } })
 })();
 /* ===== Offline app sync bar (8 Dec 2026, WORKFLOW §144) ===== */
 (function appSync(){ const bar=document.getElementById("appsync"); if(!bar) return;
@@ -7470,4 +7473,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 2abb7f9b357d -->
+<!-- shell f13aa28f3445 -->
