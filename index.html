@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:var(--sat,env(safe-area-inset-top,0px));padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:var(--sat,env(safe-area-inset-top,0px))}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>html.ipadapp{--sat:44px}html.ipadapp body::before{z-index:45}</style><script>(function(){try{var n=navigator,ipad=/iPad/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1),sa=n.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(ipad&&sa)document.documentElement.classList.add("ipadapp")}catch(e){}})()</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Word Bank"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><title>IELTS Word Bank</title></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Word Bank"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><title>IELTS Word Bank</title></head><body>
 <meta charset="utf-8">
 <title>IELTS Word Bank</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -27,7 +27,7 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{overflow-anchor:none;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat,env(safe-area-inset-top,0px));z-index:10;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
 .wrap{max-width:1240px;margin:0 auto;padding-block:26px 64px}
 h1,h2,h3,h4{font-family:var(--f-display);margin:0;line-height:1.15;text-wrap:balance}
 .eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
@@ -56,13 +56,13 @@ kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border
 /* sticky bar */
 .bar{position:relative;z-index:6;background:var(--bg);padding-block:8px 10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
 #barWrap,#bar{display:contents}
-.row1{display:flex;gap:8px;align-items:center;min-width:0;position:sticky;top:var(--sat,env(safe-area-inset-top,0px));z-index:40;background:var(--bg);padding-block:8px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.row1{display:flex;gap:8px;align-items:center;min-width:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:var(--bg);padding-block:8px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px))}
 .row1.stuck{box-shadow:0 6px 16px -8px rgba(10,20,40,.22)}
 .row1.stuck .fbtn{display:inline-block}
 .row1.stuck .cat{padding:4px 11px;font-size:13px}
 .row1 .cats{flex:1;min-width:0}
 .fbtn{display:none;flex:0 0 auto}
-.bar.float{position:fixed;top:var(--sat,env(safe-area-inset-top,0px));left:0;right:0;z-index:40;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));box-shadow:0 6px 18px rgba(10,20,40,.12)}
+.bar.float{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));box-shadow:0 6px 18px rgba(10,20,40,.12)}
 .bar.float > *{width:100%;max-width:1240px;margin-inline:auto}
 @keyframes barIn{from{transform:translateY(-100%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.bar.float{animation:none}}
@@ -78,7 +78,7 @@ kbd{font-family:var(--f-mono);font-size:12px;border:1px solid var(--line);border
 .cat[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .cat.mine[aria-pressed="false"]{border-color:var(--star);color:var(--star)}
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:2px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
-.tools.pin{position:sticky;top:calc(var(--sat,env(safe-area-inset-top,0px)) + var(--rowH,50px));z-index:39;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));box-shadow:0 8px 16px -10px rgba(10,20,40,.25)}
+.tools.pin{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--rowH,50px));z-index:39;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));box-shadow:0 8px 16px -10px rgba(10,20,40,.25)}
 .search{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--paper);min-width:0}
 .search.open{flex:1 1 260px;border-color:var(--accent)}
 .search.has-q:not(.open){border-color:var(--accent)}
@@ -577,7 +577,7 @@ body.norail.railpeek nav.rail::before{content:"";position:absolute;left:0;right:
 .rlhead h2 small{display:block;margin:4px 0 0}
 .rllinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .rllinks a{font-size:13px;color:var(--accent);border:1px solid var(--line);background:var(--paper);border-radius:99px;padding:2px 10px;text-decoration:none}
-.rlplayer{position:sticky;top:calc(var(--sat,env(safe-area-inset-top,0px)) + var(--rowH,50px) + 4px);z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;box-shadow:0 6px 16px -10px rgba(10,20,40,.35)}
+.rlplayer{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--rowH,50px) + 4px);z-index:20;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;box-shadow:0 6px 16px -10px rgba(10,20,40,.35)}
 .rlplayer audio{display:none}
 .rlbar{flex:1 1 340px;min-width:0;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:99px;padding:4px 12px 4px 6px;height:40px;box-sizing:border-box}
 .rlpp{all:unset;cursor:pointer;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--ink);flex:none}
@@ -605,7 +605,7 @@ body.norail.railpeek nav.rail::before{content:"";position:absolute;left:0;right:
 .rljump{position:fixed;left:50%;transform:translateX(-50%);z-index:30;display:inline-flex;align-items:center;gap:4px;padding:5px 14px;border-radius:99px;font-size:13px;color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 4px 14px -6px rgba(10,20,40,.25)}
 .rljump:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
 .rljump svg{display:none}
-.rljump.up{top:calc(var(--sat,env(safe-area-inset-top,0px)) + var(--rowH,50px) + 92px)}
+.rljump.up{top:calc(env(safe-area-inset-top,0px) + var(--rowH,50px) + 92px)}
 .rljump.down{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
 .rljt{font-weight:600}
 .rljump svg{width:16px;height:16px}
@@ -784,7 +784,7 @@ body.norail.railpeek nav.rail::before{content:"";position:absolute;left:0;right:
 .rlj:hover,.rlj:focus-visible,.rlt:hover{border-color:var(--accent)}
 @media (hover:none){.rlj{visibility:visible;opacity:1}}
 .rlt:hover{border-color:var(--accent)}
-.mplayer{margin:4px 0 2px;top:calc(var(--sat,env(safe-area-inset-top,0px)) + var(--rowH,50px) + 8px)}
+.mplayer{margin:4px 0 2px;top:calc(env(safe-area-inset-top,0px) + var(--rowH,50px) + 8px)}
 .mplayer .mvoice{flex:1 1 100%;font-size:12px;margin:-2px 0 0 8px}
 .conv .cl[data-t] .who .rlt{margin-top:4px}
 .conv .cl.now{background:var(--accent-soft);border-radius:8px;box-shadow:0 0 0 6px var(--accent-soft)}
