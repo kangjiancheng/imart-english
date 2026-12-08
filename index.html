@@ -4352,7 +4352,10 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
     return }
   /* offline app: pick up mydata.json, published by the scheduled task */
   const pick=window.wbPick=async(force)=>{ if(navigator.onLine===false) return {err:"offline"}; if(!/^https?:$/.test(location.protocol)) return {err:"local"};
-    try{ const r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(r.status===404) return {err:"none"}; if(!r.ok) return {err:"HTTP "+r.status}; const o=await r.json();
+    try{ /* §153: the copy task writes mydata.json to the repo's "data" branch (no Pages rebuild); read it straight from
+           raw.githubusercontent.com, falling back to the copy beside the app */
+      let r=null; try{ r=await fetch("https://raw.githubusercontent.com/kangjiancheng/imart-english/data/mydata.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) r=null }catch(e){ r=null }
+      if(!r) r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(r.status===404) return {err:"none"}; if(!r.ok) return {err:"HTTP "+r.status}; const o=await r.json();
       if(!o||o.app!=="ielts-word-bank"||!o.cs||!(o.at>0)) return {err:"bad"};
       const last=+LS.get(GOT,0)||0; note(`Data from claude.ai · 网页版数据: ${when(o.at)}`); if(o.at<=last&&!force) return {n:0,at:o.at,same:true};
       regAll(); let n=0; for(const name in o.cs){ const k=CS.load(name,o.cs[name]); if(k>0) n+=k }
@@ -7467,4 +7470,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 43f5904fc8f7 -->
+<!-- shell 2abb7f9b357d -->
