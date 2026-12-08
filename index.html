@@ -4301,11 +4301,11 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
   const onAI=!!(window.claude&&typeof claude.use==="function");
   if(onAI){
     /* Background copy (§147): whenever the synced data changes, pack it and leave it in the artifact's file store with a
-       pointer document data/users/<uid>/offpush = {id, sha, at, n}; the hourly scheduled task copies it to the
-       offline app. No connector, no prompts. The button only does the same at once. */
+       pointer document data/users/<uid>/offpush = {id, sha, at, n}; the task "Word Bank: copy my data to the offline
+       app" (run by hand) copies it to the offline app. No connector, no prompts. The button only does the same at once. */
     let A=null, COL=null, busy=false;
     const STAMP="wb-push-stamp";
-    const showLast=()=>{ const l=LS.get(LAST,null); note(l?`Saved for the offline app · 已保存供离线版同步: ${when(l.at)} — copied there by the hourly background task · 后台任务每小时自动同步到离线版`:"") };
+    const showLast=()=>{ const l=LS.get(LAST,null); note(l?`Saved for the offline app · 已保存供离线版同步: ${when(l.at)} — run the task "Word Bank: copy my data to the offline app" to copy it there · 运行定时任务里的「Word Bank: copy my data to the offline app」即可同步到离线版`:"") };
     (async()=>{ try{ A=await claude.use("assets") }catch(e){ A=null }
       try{ const db=await claude.use("db"), u=await claude.use("user"), uid=u?await u.id():null; if(db&&uid) COL=db.collection("data/users/"+uid) }catch(e){ COL=null }
       if(A&&COL){ btn.hidden=false; btn.textContent="☁ Sync to offline app now · 立即同步到离线版"; showLast(); setTimeout(()=>auto(),20000); setInterval(()=>auto(),120000) } })();
@@ -4326,7 +4326,7 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
         const ids=LS.get(KEEP,[]).filter(x=>x&&x!==r.id); ids.push(r.id);
         while(ids.length>3){ const old=ids.shift(); try{ await A.delete(old) }catch(e){} }
         LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); LS.set(STAMP,stamp); showLast();
-        if(manual) say(`✅ Saved ${n} items for the offline app. The background task copies them within the hour; then the app picks them up the next time it opens online. · 已保存 ${n} 项，后台任务一小时内同步到离线版。`);
+        if(manual) say(`✅ Saved ${n} items for the offline app. Run the task "Word Bank: copy my data to the offline app" to copy them; the app picks them up the next time it opens online. · 已保存 ${n} 项，运行该任务即可同步到离线版。`);
         return true }
       catch(err){ const c=err&&err.code; if(manual) say(c==="too_large"?"⚠ The data is too large for one file; use ⬇ Export · 数据太大，请用导出":"⚠ Saving for the offline app failed · 保存失败: "+((err&&err.message)||err)); return false }
       finally{ busy=false } };
@@ -7454,4 +7454,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell d8bb045c6bb6 -->
+<!-- shell e0a6596327f2 -->
