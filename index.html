@@ -2779,7 +2779,7 @@ details.tcd.flash > summary{background:color-mix(in srgb,var(--accent) 12%,trans
     <div class="btnrow"><div class="seg" id="modeSeg" aria-label="Page mode"><button data-v="learn" aria-pressed="true">📖 Learn</button><button data-v="dict" aria-pressed="false">🔎 Dictionary</button></div><span class="dym" id="modeHint">Learn: tracks, review and progress. Dictionary: just look words up.</span></div>
     <div class="meta" id="sync" style="font-size:12.5px;color:var(--muted)"></div>
     <details class="wboff" id="wboff" hidden><summary></summary><div class="wboffb"></div></details>
-    <details class="wboff wbio" id="wbio"><summary>⇅ My data · 我的数据：export / import 导出 / 导入</summary><div class="wboffb"><div>Saves your learned marks, sidebar pins, favorite conversations, Ask history, word notes, study cards, where you left off and your Inbox in one file, so you can move them between this page and the offline app. Import merges: for each item the newer copy wins, nothing is duplicated.<br><span class="dym">把已学标记、侧边栏置顶、收藏对话、划词提问记录、单词笔记、学习卡、学习位置和收件箱存成一个文件，在网页版和离线版之间搬运。导入会合并：同一项保留较新的，不会重复。</span></div><div><button type="button" data-io="ex">⬇ Export · 导出</button> <button type="button" data-io="im">⬆ Import · 导入</button><input type="file" id="wbioF" accept=".json,application/json" hidden></div><div class="wbios" aria-live="polite"></div></div></details>
+    <details class="wboff wbio" id="wbio"><summary>⇅ My data · 我的数据：export / import 导出 / 导入</summary><div class="wboffb"><div>Saves your learned marks, sidebar pins, favorite conversations, Ask history, word notes, study cards, where you left off and your Inbox in one file, so you can move them between this page and the offline app. Import merges: for each item the newer copy wins, nothing is duplicated.<br><span class="dym">把已学标记、侧边栏置顶、收藏对话、划词提问记录、单词笔记、学习卡、学习位置和收件箱存成一个文件，在网页版和离线版之间搬运。导入会合并：同一项保留较新的，不会重复。</span></div><div><button type="button" data-io="ex">⬇ Export · 导出</button> <button type="button" data-io="im">⬆ Import · 导入</button> <button type="button" data-io="push" hidden>☁ Send to offline app · 同步到离线版</button><input type="file" id="wbioF" accept=".json,application/json" hidden></div><div class="wbios" aria-live="polite"></div><div class="wbiop dym" hidden></div></div></details>
   </header>
 
   <div id="barWrap">
@@ -4288,6 +4288,58 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
       const when=o.at?new Date(o.at).toLocaleString():"";
       say(n?`✅ Imported ${n} new or newer items · 已导入 ${n} 项新内容 (${when})`:`✅ Nothing new: everything in the file is already here · 文件里的内容这里都已有 (${when})`) }
     catch(err){ say("⚠ Import failed · 导入失败: "+((err&&err.message)||err)) } }) })();
+/* ===== ☁ Send to offline app + pick-up in the offline app (8 Dec 2026, WORKFLOW §143) ===== */
+(function wbPush(){ const box=document.getElementById("wbio"); if(!box) return;
+  const TRIG="trig_01AoSUjwG78spBvEPnvsCaTr", SRV="Claude Code Remote", MAG="WBMYDATA1\n", KEEP="wb-push-ids", LAST="wb-push-last", GOT="wb-mydata-at";
+  const btn=box.querySelector('button[data-io="push"]'), st=box.querySelector(".wbios"), info=box.querySelector(".wbiop");
+  const say=t=>{ st.textContent=t }, note=t=>{ info.textContent=t; info.hidden=!t };
+  const LS={get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } },set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }};
+  const when=t=>{ try{ return new Date(t).toLocaleString([], {month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"}) }catch(e){ return "" } };
+  const regAll=()=>{ try{ meFavSync() }catch(e){} };
+  const onAI=!!(window.claude&&typeof claude.use==="function");
+  if(onAI){
+    let A=null, M=null;
+    const showLast=()=>{ const l=LS.get(LAST,null); note(l?`Last sent to the offline app · 上次同步: ${when(l.at)}`:"") };
+    Promise.all([claude.use("assets").catch(()=>null), claude.use("mcp").catch(()=>null)]).then(([a,m])=>{ A=a; M=m; if(A&&M){ btn.hidden=false; showLast() } });
+    const u32=n=>new Uint8Array([n>>>24&255,n>>>16&255,n>>>8&255,n&255]);
+    const cat=parts=>{ let n=0; parts.forEach(p=>n+=p.length); const u=new Uint8Array(n); let o=0; parts.forEach(p=>{ u.set(p,o); o+=p.length }); return u };
+    const asc=t=>new TextEncoder().encode(t);
+    const mbox=(t,p)=>cat([u32(8+p.length),asc(t),p]);
+    btn.addEventListener("click",async()=>{ if(btn.getAttribute("aria-busy")) return; btn.setAttribute("aria-busy","true");
+      try{ regAll(); say("Packing your data · 打包中…"); const cs=CS.dump(); let n=0; for(const k in cs) n+=Object.keys(cs[k].items).length;
+        const at=Date.now(), json=asc(JSON.stringify({app:"ielts-word-bank",kind:"my-data",v:1,at,from:"claude.ai",cs}));
+        if(typeof CompressionStream!=="function") throw new Error("this browser cannot compress data; use ⬇ Export instead");
+        const gz=new Uint8Array(await new Response(new Blob([json]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer());
+        const mp4=cat([mbox("ftyp",cat([asc("isom"),u32(512),asc("isomiso2mp41")])),mbox("mdat",cat([asc(MAG),gz]))]);
+        const sha=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",mp4)),x=>x.toString(16).padStart(2,"0")).join("");
+        say(`Uploading ${(mp4.length/1024).toFixed(0)} KB · 上传中…`);
+        const r=await A.upload(new Blob([mp4],{type:"video/mp4"}),{type:"video/mp4"});
+        say("Starting the copy to the offline app · 正在启动同步…");
+        await M.callTool(SRV,"fire_trigger",{trigger_id:TRIG,text:`asset=${r.id} sha256=${sha} at=${at}`});
+        const ids=LS.get(KEEP,[]).filter(x=>x&&x!==r.id); ids.push(r.id);
+        while(ids.length>2){ const old=ids.shift(); try{ await A.delete(old) }catch(e){} }
+        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); showLast();
+        say(`✅ Sent ${n} items. The offline app shows them in about 3 minutes, the next time it opens online. · 已发送 ${n} 项，约 3 分钟后离线版联网打开即可看到。`) }
+      catch(err){ const c=err&&err.code;
+        say(c==="approval_required"||c==="consent_required"?"⚠ Claude asked for your approval: allow it, then tap again · 请在 Claude 的提示里允许后再点一次"
+          :c==="server_not_connected"||c==="not_in_manifest"?"⚠ The scheduled-task connector is not available here · 这里无法启动定时任务，请用 ⬇ 导出"
+          :c==="too_large"?"⚠ The data is too large to send in one file; use ⬇ Export · 数据太大，请用导出"
+          :c==="tool_error"?"⚠ The scheduled task could not start: "+((err&&err.message)||"")
+          :"⚠ Sending failed · 发送失败: "+((err&&err.message)||err)) }
+      finally{ btn.removeAttribute("aria-busy") } });
+    return }
+  /* offline app: pick up mydata.json, published by the scheduled task */
+  const pick=async()=>{ if(navigator.onLine===false||!/^https?:$/.test(location.protocol)) return;
+    try{ const r=await fetch("mydata.json?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return; const o=await r.json();
+      if(!o||o.app!=="ielts-word-bank"||!o.cs||!(o.at>0)) return;
+      const last=+LS.get(GOT,0)||0; note(`Data from claude.ai · 网页版数据: ${when(o.at)}`); if(o.at<=last) return;
+      regAll(); let n=0; for(const name in o.cs){ const k=CS.load(name,o.cs[name]); if(k>0) n+=k }
+      LS.set(GOT,o.at); try{ render(true) }catch(e){} try{ renderRail() }catch(e){}
+      say(n?`☁ Updated from claude.ai: ${n} new or newer items · 已从网页版更新 ${n} 项`:"☁ Up to date with claude.ai · 已与网页版一致") }
+    catch(e){} };
+  addEventListener("load",()=>setTimeout(pick,1500)); addEventListener("online",()=>setTimeout(pick,1500));
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ const t=+pick.t||0; if(Date.now()-t>60000){ pick.t=Date.now(); pick() } } })
+})();
 
 /* ===== Task 1 charts: draws model.charts[] specs (core.json) as inline SVG figures in the chart-style kit ===== */
 const WBC=(()=>{
@@ -7369,4 +7421,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell ffe1ea91cc7a -->
+<!-- shell 6815cd091795 -->
