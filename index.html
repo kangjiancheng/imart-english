@@ -2780,7 +2780,7 @@ details.tcd.flash > summary{background:color-mix(in srgb,var(--accent) 12%,trans
     <div class="meta" id="sync" style="font-size:12.5px;color:var(--muted)"></div>
     <div class="meta appsync" id="appsync" hidden><span class="apst"></span> <button type="button" data-as="sync">↻ Sync now · 立即同步</button> <button type="button" data-as="dl">⬇ Download again · 重新下载</button> <span class="apmsg" aria-live="polite"></span></div>
     <details class="wboff" id="wboff" hidden><summary></summary><div class="wboffb"></div></details>
-    <details class="wboff wbio" id="wbio"><summary>⇅ My data · 我的数据：export / import 导出 / 导入</summary><div class="wboffb"><div>Saves your learned marks, sidebar pins, favorite conversations, Ask history, word notes, study cards, where you left off and your Inbox in one file, so you can move them between this page and the offline app. Import merges: for each item the newer copy wins, nothing is duplicated.<br><span class="dym">把已学标记、侧边栏置顶、收藏对话、划词提问记录、单词笔记、学习卡、学习位置和收件箱存成一个文件，在网页版和离线版之间搬运。导入会合并：同一项保留较新的，不会重复。</span></div><div><button type="button" data-io="ex">⬇ Export · 导出</button> <button type="button" data-io="im">⬆ Import · 导入</button> <button type="button" data-io="push" hidden>☁ Send to offline app · 同步到离线版</button><input type="file" id="wbioF" accept=".json,application/json" hidden></div><div class="wbios" aria-live="polite"></div><div class="wbiop dym" hidden></div></div></details>
+    <details class="wboff wbio" id="wbio"><summary>⇅ My data · 我的数据：export / import 导出 / 导入</summary><div class="wboffb"><div>Saves your learned marks, sidebar pins, favorite conversations, Ask history, word notes, study cards, where you left off and your Inbox in one file, so you can move them between this page and the offline app. Import merges: for each item the newer copy wins, nothing is duplicated.<br><span class="dym">把已学标记、侧边栏置顶、收藏对话、划词提问记录、单词笔记、学习卡、学习位置和收件箱存成一个文件，在网页版和离线版之间搬运。导入会合并：同一项保留较新的，不会重复。</span></div><div><button type="button" data-io="ex">⬇ Export · 导出</button> <button type="button" data-io="im">⬆ Import · 导入</button> <button type="button" data-io="push" hidden>☁ Send to offline app · 同步到离线版</button> <button type="button" data-io="allow" hidden>✅ Allow automatic copy · 允许自动同步</button><input type="file" id="wbioF" accept=".json,application/json" hidden></div><div class="wbios" aria-live="polite"></div><div class="wbiop dym" hidden></div></div></details>
   </header>
 
   <div id="barWrap">
@@ -4303,11 +4303,23 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
     /* Background copy (§147): whenever the synced data changes, pack it and leave it in the artifact's file store with a
        pointer document data/users/<uid>/offpush = {id, sha, at, n}; the task "Word Bank: copy my data to the offline
        app" (run by hand) copies it to the offline app. No connector, no prompts. The button only does the same at once. */
-    let A=null, COL=null, busy=false;
+    let A=null, COL=null, M=null, busy=false, FST="", pendT=0;
+    const FIRE="wb-fire-at", GAP=900000, ab=box.querySelector('button[data-io="allow"]');
+    /* §149: after each save, start the copy task through the "Claude Code Remote" connector (at most every 15 min;
+       a later change waits for the gap). Needs a one-time Allow; where this view cannot ask, the Allow button shows. */
+    const fire=async(manual)=>{ if(!M) return; const last=+LS.get(FIRE,0)||0, wait=GAP-(Date.now()-last);
+      if(!manual&&wait>0){ clearTimeout(pendT); pendT=setTimeout(()=>fire(false),wait+1000); FST="wait"; showLast(); return }
+      try{ await M.callTool(SRV,"fire_trigger",{trigger_id:TRIG,text:"automatic copy started by the Word Bank page"}); LS.set(FIRE,Date.now()); FST="ok"; ab.hidden=true }
+      catch(err){ const c=err&&err.code; FST=/approval_required|consent_required|not_in_manifest|server_not_connected|not_granted|selection_required|needs_reauth/.test(c||"")?"need":"err"; if(FST==="need") ab.hidden=false;
+        if(manual) say(FST==="need"?"⚠ Automatic copy needs your permission: tap ✅ Allow automatic copy (if no prompt appears here, open the Word Bank on claude.ai in a computer browser once and allow it there) · 自动同步需要授权":"⚠ Could not start the copy · 无法启动同步: "+((err&&err.message)||c||"")) }
+      showLast() };
     const STAMP="wb-push-stamp";
-    const showLast=()=>{ const l=LS.get(LAST,null); note(l?`Saved for the offline app · 已保存供离线版同步: ${when(l.at)} — run the task "Word Bank: copy my data to the offline app" to copy it there · 运行定时任务里的「Word Bank: copy my data to the offline app」即可同步到离线版`:"") };
+    const showLast=()=>{ const l=LS.get(LAST,null), f=+LS.get(FIRE,0)||0;
+      const t2=FST==="need"?" — automatic copy needs your permission (✅ Allow) · 自动同步需要授权":FST==="err"?" — the automatic copy could not start; it retries on the next save · 自动同步未能启动，下次保存时重试":FST==="wait"?" — copies to the offline app automatically in a few minutes · 几分钟内自动同步到离线版":f?` — sent to the offline app ${when(f)}; it shows there about 3–5 minutes later · 已发往离线版，约 3–5 分钟后可见`:"";
+      note(l?`Saved · 已保存: ${when(l.at)}${t2}`:"") };
     (async()=>{ try{ A=await claude.use("assets") }catch(e){ A=null }
       try{ const db=await claude.use("db"), u=await claude.use("user"), uid=u?await u.id():null; if(db&&uid) COL=db.collection("data/users/"+uid) }catch(e){ COL=null }
+      try{ M=await claude.use("mcp") }catch(e){ M=null }
       if(A&&COL){ btn.hidden=false; btn.textContent="☁ Sync to offline app now · 立即同步到离线版"; showLast(); setTimeout(()=>auto(),20000); setInterval(()=>auto(),120000) } })();
     const u32=n=>new Uint8Array([n>>>24&255,n>>>16&255,n>>>8&255,n&255]);
     const cat=parts=>{ let n=0; parts.forEach(p=>n+=p.length); const u=new Uint8Array(n); let o=0; parts.forEach(p=>{ u.set(p,o); o+=p.length }); return u };
@@ -4325,8 +4337,8 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
         await COL.doc("offpush").set({id:r.id,sha,at,n,size:mp4.length});
         const ids=LS.get(KEEP,[]).filter(x=>x&&x!==r.id); ids.push(r.id);
         while(ids.length>3){ const old=ids.shift(); try{ await A.delete(old) }catch(e){} }
-        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); LS.set(STAMP,stamp); showLast();
-        if(manual) say(`✅ Saved ${n} items for the offline app. Run the task "Word Bank: copy my data to the offline app" to copy them; the app picks them up the next time it opens online. · 已保存 ${n} 项，运行该任务即可同步到离线版。`);
+        LS.set(KEEP,ids); LS.set(LAST,{at,n,id:r.id}); LS.set(STAMP,stamp); showLast(); await fire(manual);
+        if(manual&&FST==="ok") say(`✅ Saved ${n} items and started the copy: the offline app shows them in about 3–5 minutes (refresh it or tap ↻ Sync now there) · 已保存 ${n} 项并开始同步，约 3–5 分钟后离线版刷新即可看到`);
         return true }
       catch(err){ const c=err&&err.code; if(manual) say(c==="too_large"?"⚠ The data is too large for one file; use ⬇ Export · 数据太大，请用导出":"⚠ Saving for the offline app failed · 保存失败: "+((err&&err.message)||err)); return false }
       finally{ busy=false } };
@@ -4334,6 +4346,7 @@ for(let i=0;i<6;i++) CS.reg("askh"+i,()=>{const o={};for(const k in HIST)if(CS.h
     const auto=()=>{ try{ if(document.visibilityState!=="visible") return; const l=LS.get(LAST,null);
       if(CS.stamp()===LS.get(STAMP,"")) return; if(l&&Date.now()-l.at<600000) return; send(false) }catch(e){} };
     document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"){ try{ const l=LS.get(LAST,null); if(CS.stamp()!==LS.get(STAMP,"")&&!(l&&Date.now()-l.at<120000)) send(false) }catch(e){} } });
+    ab.addEventListener("click",async()=>{ if(ab.getAttribute("aria-busy")) return; ab.setAttribute("aria-busy","true"); say("Asking for permission · 请求授权…"); try{ await fire(true); if(FST==="ok") say("✅ Automatic copy allowed and started · 已授权并开始同步") } finally{ ab.removeAttribute("aria-busy") } });
     btn.addEventListener("click",async()=>{ if(btn.getAttribute("aria-busy")) return; btn.setAttribute("aria-busy","true"); say("Packing your data · 打包中…");
       try{ await send(true) } finally{ btn.removeAttribute("aria-busy") } });
     return }
@@ -7454,4 +7467,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 2d333aa37eb7 -->
+<!-- shell 43f5904fc8f7 -->
