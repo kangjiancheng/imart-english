@@ -4621,6 +4621,8 @@ addEventListener("scroll",mxKeep,{passive:true}); addEventListener("resize",mxKe
    listeners use ETADD. */
 let MXMO=0; const MXPLAY=HTMLMediaElement.prototype.play, MXPAUSE=HTMLMediaElement.prototype.pause, MXLOAD=HTMLMediaElement.prototype.load, MXCT=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,"currentTime"), ETADD=EventTarget.prototype.addEventListener;
 const AUP=new Map(), AUDOCK=document.createElement("div"); AUDOCK.id="audock"; AUDOCK.hidden=true; document.body.append(AUDOCK);
+/* §158: iPhone / iPad (WebKit), for background audio */
+const IOSWK=(()=>{ try{ const n=navigator; return /iP(ad|hone|od)/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1) }catch(e){ return false } })();
 let AUCAP=400;   /* saved audio files kept in this browser (about 2 MB each; 190 model answers + podcasts on 11 Nov 2026) */
 const AUDB=(()=>{ let p=null;
   const open=()=>p||(p=new Promise(res=>{ try{ if(!window.indexedDB||window.__WB) return res(null); const rq=indexedDB.open("wb-audio",1);
@@ -4682,6 +4684,9 @@ function auLoad(A){ if(!A||A._ld||!A._want||A._gone) return; const src=A.dataset
   if(window.__WB||location.protocol==="file:"){ L.mode="native"; L.done=true; A.src=src; ready(); return }
   AUDB.get(src).then(u=>{ if(A._gone) return;
     if(u){ L.mode="saved"; A._u8=u; L.done=true; L.total=L.got=u.length; setBlob(u); ev(); wbAu(src,"saved copy",u.length); return }
+    /* §158: on iOS a plain MP3 file (offline app) is played by the browser itself, which keeps going in the background;
+       the copy is still downloaded and saved alongside */
+    const mm0=auAt(src); if(IOSWK&&mm0&&!mm0[1]){ L.mode="native"; A.src=auUrl(src); ready(); return auStream(src,L,c=>{ parts.push(c); ev() }).then(()=>finish(join())) }
     const mse=!!(window.MediaSource&&MediaSource.isTypeSupported&&MediaSource.isTypeSupported("audio/mpeg"));
     if(!mse){ L.mode="full"; return auStream(src,L,c=>{ parts.push(c); ev() }).then(()=>{ const u=join(); setBlob(u); finish(u) }) }
     L.mode="stream"; const ms=new MediaSource(), q=[]; let sb=null, bad=false, ended=false;
@@ -4758,7 +4763,8 @@ function auInit(A,id){ A._au=1; A._id=id; if(!A.dataset.src) A.dataset.src=A.get
   ETADD.call(A,"playing",()=>{ A._tch=1 });
   ETADD.call(A,"timeupdate",()=>{ if((!A.paused||(A._want&&!A._full))&&Math.abs(A.currentTime-ps)>=3) keep() });
   ETADD.call(A,"pause",()=>keep(true)); ETADD.call(A,"seeked",()=>{ keep(true); if(A._us){ const u=A._us; setTimeout(()=>{ if(A._us===u) A._us=0 },400) } });
-  ETADD.call(A,"ended",()=>{ if(!A.loop) AUPOS.set(A._id,0,true); gpEnded(A) }); ETADD.call(A,"timeupdate",()=>{ gpNear(A); gpSleepCheck(A) }) }
+  ETADD.call(A,"ended",()=>{ if(!A.loop) AUPOS.set(A._id,0,true); gpEnded(A) });
+  ["playing","pause","seeked","durationchange","ratechange"].forEach(evn=>ETADD.call(A,evn,()=>{ if(GP.cur===A) gpPosMS(A) })); ETADD.call(A,"timeupdate",()=>{ gpNear(A); gpSleepCheck(A) }) }
 /* give a page player its pooled audio: ph = the <audio> just rendered inside P */
 function auAdopt(ph,P,id,model){ const src=ph.dataset.src||ph.getAttribute("src")||""; let A=AUP.get(src);
   if(!A){ A=ph; AUP.set(src,A); auInit(A,id); if(model){ A.dataset.dur=P.dataset.dur||0; auPrep(A) } else auKeep(A); auPos0(A) }
@@ -4888,10 +4894,10 @@ function gpPlay(id,o){ o=o||{}; const A=gpAudio(id); if(!A) return; A._pf=0; if(
 function gpOnPage(id){ try{ if(id.startsWith("rl:")){ const it=state.cat==="listen"&&rlCur(); return !!(it&&it.id===id.slice(3)&&document.querySelector(".rlplayer")) }
   return state.cat==="tracks"&&state.unit===id.slice(0,id.lastIndexOf("#"))&&[...document.querySelectorAll(".mplayer")].some(p=>p.dataset.mau===id) }catch(e){ return false } }
 function gpToggle(){ const A=GP.cur; if(!A||A._gone){ if(GP.id) gpPlay(GP.id); return } if(auOn(A)) A.pause(); else { const p=A.play(); if(p&&p.catch) p.catch(()=>{}) } gpDraw() }
-function gpStep(d,auto){ const q=gpQueue(); if(!q.length) return; let n=q.indexOf(GP.id)+d; if(n>=q.length){ if(auto&&GP.mode!=="all") return gpDraw(); n=0 } if(n<0) n=q.length-1; gpPlay(q[n],{restart:true}) }
+function gpStep(d,auto){ if(gpBgStep(d,auto)) return; const q=gpQueue(); if(!q.length) return; let n=q.indexOf(GP.id)+d; if(n>=q.length){ if(auto&&GP.mode!=="all") return gpDraw(); n=0 } if(n<0) n=q.length-1; gpPlay(q[n],{restart:true}) }
 function gpEnded(A){ if(A!==GP.cur) return; if(GSL.end){ gpSleepSet(0); return gpDraw() } if(GSL.at&&Date.now()>=GSL.at){ gpSleepSet(0); return gpDraw() } if(GP.mode==="stop") return gpDraw(); gpStep(1,true) }
 /* near the end of a track: start loading the next one so it begins without a wait */
-function gpNear(A){ if(A!==GP.cur||A._pf||A.loop||GP.mode==="stop") return; const d=A.duration; if(!(d>0)||d-A.currentTime>25) return; A._pf=1;
+function gpNear(A){ if(A!==GP.cur||A._pf||A.loop||GP.mode==="stop") return; const d=A.duration; if(!(d>0)||d-A.currentTime>(IOSWK?60:25)) return; A._pf=1;
   const q=gpQueue(); let n=q.indexOf(GP.id)+1; if(n>=q.length){ if(GP.mode!=="all") return; n=0 } if(q[n]===GP.id) return; const B=gpAudio(q[n]); if(B&&B._want) auLoad(B) }
 function gpGo(id){ if(!id) return; navMark();
   if(id.startsWith("rl:")){ const rid=id.slice(3); if(!(state.cat==="listen"&&rlCur()&&rlCur().id===rid)){ closeSearch(true,true); state.cat="listen"; state.group=null; state.sub=null; state.rlk="all"; state.rl=rid; rlSave(); saveView(); render() }
@@ -4941,6 +4947,26 @@ function gpDel(id){ GP.list=GP.list.filter(x=>x!==id); gpSave(); gpDraw(); if(GP
 function gpMove(i,j){ if(i===j||i<0||j<0||i>=GP.list.length||j>=GP.list.length) return; const x=GP.list.splice(i,1)[0]; GP.list.splice(j,0,x); gpSave(); gpListPaint() }
 function gpMS(){ try{ const m=gpMeta(GP.id); if(m&&"mediaSession" in navigator&&window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:m.title,artist:m.sub,album:"IELTS Word Bank"}) }catch(e){} }
 try{ const S=navigator.mediaSession; if(S){ S.setActionHandler("play",()=>{ const A=GP.cur; if(A&&!auOn(A)) gpToggle() }); S.setActionHandler("pause",()=>{ const A=GP.cur; if(A&&auOn(A)) gpToggle() }); S.setActionHandler("previoustrack",()=>gpStep(-1)); S.setActionHandler("nexttrack",()=>gpStep(1)) } }catch(e){}
+/* §158: in the background iOS / iPadOS refuse to start a different <audio> element, so the next track stayed silent while
+   the player showed "playing". There the next track plays on the element that was playing (A._bor remembers whose it
+   is); gpBgBack() hands it to the track's own element at the same second once the page is visible again. */
+function gpBgUrl(B){ if(B._u8) return URL.createObjectURL(new Blob([B._u8],{type:"audio/mpeg"})); const s=B.dataset.src, mm=s&&auAt(s); return mm&&!mm[1]?auUrl(s):null }
+function gpBgStep(d,auto){ const A=GP.cur; if(!IOSWK||document.visibilityState!=="hidden"||!A||A._gone) return false;
+  const q=gpQueue(); if(!q.length) return false; let n=q.indexOf(GP.id)+d; if(n>=q.length){ if(auto&&GP.mode!=="all") return false; n=0 } if(n<0) n=q.length-1;
+  const id=q[n]; if(id===GP.id) return false; const B=gpAudio(id); if(!B||B===A) return false; const url=gpBgUrl(B); if(!url) return false;
+  if(!A._bor) A._bor={id:A._id}; if(A._rurl){ const o=A._rurl; setTimeout(()=>{ try{ URL.revokeObjectURL(o) }catch(e){} },3000) } A._rurl=url.startsWith("blob:")?url:null;
+  const rate=B.playbackRate||1; A._bor.cur=id; A._id=id; A._pf=0; A._tch=1; A.loop=false; A.src=url; A.playbackRate=rate;
+  ETADD.call(A,"loadedmetadata",()=>{ A.playbackRate=rate },{once:true});
+  GP.id=id; const p=MXPLAY.call(A); if(p&&p.catch) p.catch(()=>{}); gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw(); return true }
+function gpBgBack(){ const A=GP.cur; if(!A||!A._bor||document.visibilityState!=="visible") return; const b=A._bor, id=b.cur; A._bor=null;
+  const t=MXCT.get.call(A), pl=!A.paused&&!A.ended, rate=A.playbackRate; A._tch=0; MXPAUSE.call(A); A._id=b.id; A._pf=0;
+  const old=A._url, u=A._u8; if(u){ A._url=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"})); A.src=A._url; if(old) setTimeout(()=>{ try{ URL.revokeObjectURL(old) }catch(e){} },3000) } else A.src=auUrl(A.dataset.src);
+  if(A._rurl){ const o=A._rurl; A._rurl=null; setTimeout(()=>{ try{ URL.revokeObjectURL(o) }catch(e){} },3000) }
+  const B=gpAudio(id); if(!B) return gpDraw(); B.playbackRate=rate; B.currentTime=t; GP.cur=B; GP.id=id; B._tch=1;
+  if(pl){ const p=B.play(); if(p&&p.catch) p.catch(()=>{}) } gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw() }
+document.addEventListener("visibilitychange",gpBgBack); addEventListener("pageshow",gpBgBack);
+/* §158: lock screen / Control Center show the real time and length */
+function gpPosMS(A){ try{ const S=navigator.mediaSession, d=A.duration, t=MXCT.get.call(A); if(S&&S.setPositionState&&isFinite(d)&&d>0&&isFinite(t)) S.setPositionState({duration:d,playbackRate:A.playbackRate||1,position:Math.min(Math.max(0,t),d)}) }catch(e){} }
 function gpDraw(){ if(GP.raf) return; GP.raf=requestAnimationFrame(()=>{ GP.raf=0; gpPaint() }) }
 const gpTxt=(el,t)=>{ if(el&&el.textContent!==t) el.textContent=t };
 /* title of the mini player; it scrolls in a loop while playing if it does not fit (12 Nov 2026, WORKFLOW §51) */
@@ -7477,4 +7503,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell afaf048cd7ea -->
+<!-- shell f1e768aaf8e4 -->
