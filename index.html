@@ -4886,14 +4886,15 @@ function gpAudio(id){ const m=gpMeta(id); if(!m) return null; let A=AUP.get(m.sr
 function gpNatural(id){ if(!id) return []; if(id.startsWith("rl:")) return (RL||[]).filter(x=>x.audio).map(x=>"rl:"+x.id);
   const U=UNITS[id.slice(0,id.lastIndexOf("#"))]; if(!U) return []; const q=[]; U.t.units.forEach(u=>(u.models||[]).forEach((m,mi)=>{ if(m.audio) q.push(u.id+"#"+mi) })); return q }
 function gpQueue(){ return GP.list.includes(GP.id)?GP.list.filter(x=>gpMeta(x)):gpNatural(GP.id) }
-function gpSetCur(A){ const ch=GP.cur!==A||GP.id!==A._id; GP.cur=A; GP.id=A._id; GP.hide=false; if(ch){ gpSave(); gpMS(); if(GP.open) gpListPaint() } gpDraw() }
-function gpPlay(id,o){ o=o||{}; const A=gpAudio(id); if(!A) return; A._pf=0; if(o.restart) A._tch=1;
+function gpSetCur(A){ if(GP.cur&&GP.cur!==A&&GP.cur._bor) gpBgRestore(GP.cur); const ch=GP.cur!==A||GP.id!==A._id; GP.cur=A; GP.id=A._id; GP.hide=false; if(ch){ gpSave(); gpMS(); if(GP.open) gpListPaint() } gpDraw() }
+function gpPlay(id,o){ o=o||{}; if(GP.cur&&GP.cur._bor) gpBgRestore(GP.cur); const A=gpAudio(id); if(!A) return; A._pf=0; if(o.restart) A._tch=1;
   if(o.restart||A.ended||(isFinite(A.duration)&&A.duration>0&&A.currentTime>=A.duration-0.3)) A.currentTime=0;
   GP.cur=A; GP.id=id; GP.hide=false; const p=A.play(); if(p&&p.catch) p.catch(()=>{}); gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw(); if(o.jump) gpGo(id) }
 /* is this track's own page the one that is open now (its player is on the page)? */
 function gpOnPage(id){ try{ if(id.startsWith("rl:")){ const it=state.cat==="listen"&&rlCur(); return !!(it&&it.id===id.slice(3)&&document.querySelector(".rlplayer")) }
   return state.cat==="tracks"&&state.unit===id.slice(0,id.lastIndexOf("#"))&&[...document.querySelectorAll(".mplayer")].some(p=>p.dataset.mau===id) }catch(e){ return false } }
-function gpToggle(){ const A=GP.cur; if(!A||A._gone){ if(GP.id) gpPlay(GP.id); return } if(auOn(A)) A.pause(); else { const p=A.play(); if(p&&p.catch) p.catch(()=>{}) } gpDraw() }
+function gpToggle(){ if(GP.cur&&GP.cur._bor){ const was=!GP.cur.paused&&!GP.cur.ended, B=gpBgBack(); if(B&&!was){ const p=B.play(); if(p&&p.catch) p.catch(()=>{}) } gpDraw(); return }
+  const A=GP.cur; if(!A||A._gone){ if(GP.id) gpPlay(GP.id); return } if(auOn(A)) A.pause(); else { const p=A.play(); if(p&&p.catch) p.catch(()=>{}) } gpDraw() }
 function gpStep(d,auto){ if(gpBgStep(d,auto)) return; const q=gpQueue(); if(!q.length) return; let n=q.indexOf(GP.id)+d; if(n>=q.length){ if(auto&&GP.mode!=="all") return gpDraw(); n=0 } if(n<0) n=q.length-1; gpPlay(q[n],{restart:true}) }
 function gpEnded(A){ if(A!==GP.cur) return; if(GSL.end){ gpSleepSet(0); return gpDraw() } if(GSL.at&&Date.now()>=GSL.at){ gpSleepSet(0); return gpDraw() } if(GP.mode==="stop") return gpDraw(); gpStep(1,true) }
 /* near the end of a track: start loading the next one so it begins without a wait */
@@ -4946,7 +4947,7 @@ GRM.addEventListener("keydown",e=>{ const L=[...GRM.querySelectorAll("button:not
 function gpDel(id){ GP.list=GP.list.filter(x=>x!==id); gpSave(); gpDraw(); if(GP.open) gpListPaint() }
 function gpMove(i,j){ if(i===j||i<0||j<0||i>=GP.list.length||j>=GP.list.length) return; const x=GP.list.splice(i,1)[0]; GP.list.splice(j,0,x); gpSave(); gpListPaint() }
 function gpMS(){ try{ const m=gpMeta(GP.id); if(m&&"mediaSession" in navigator&&window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:m.title,artist:m.sub,album:"IELTS Word Bank"}) }catch(e){} }
-try{ const S=navigator.mediaSession; if(S){ S.setActionHandler("play",()=>{ const A=GP.cur; if(A&&!auOn(A)) gpToggle() }); S.setActionHandler("pause",()=>{ const A=GP.cur; if(A&&auOn(A)) gpToggle() }); S.setActionHandler("previoustrack",()=>gpStep(-1)); S.setActionHandler("nexttrack",()=>gpStep(1)) } }catch(e){}
+try{ const S=navigator.mediaSession; if(S){ S.setActionHandler("play",()=>gpMSPlay(true)); S.setActionHandler("pause",()=>gpMSPlay(false)); S.setActionHandler("previoustrack",()=>gpStep(-1)); S.setActionHandler("nexttrack",()=>gpStep(1)) } }catch(e){}
 /* §158: in the background iOS / iPadOS refuse to start a different <audio> element, so the next track stayed silent while
    the player showed "playing". There the next track plays on the element that was playing (A._bor remembers whose it
    is); gpBgBack() hands it to the track's own element at the same second once the page is visible again. */
@@ -4958,15 +4959,22 @@ function gpBgStep(d,auto){ const A=GP.cur; if(!IOSWK||document.visibilityState!=
   const rate=B.playbackRate||1; A._bor.cur=id; A._id=id; A._pf=0; A._tch=1; A.loop=false; A.src=url; A.playbackRate=rate;
   ETADD.call(A,"loadedmetadata",()=>{ A.playbackRate=rate },{once:true});
   GP.id=id; const p=MXPLAY.call(A); if(p&&p.catch) p.catch(()=>{}); gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw(); return true }
-function gpBgBack(){ const A=GP.cur; if(!A||!A._bor||document.visibilityState!=="visible") return; const b=A._bor, id=b.cur; A._bor=null;
-  const t=MXCT.get.call(A), pl=!A.paused&&!A.ended, rate=A.playbackRate; A._tch=0; MXPAUSE.call(A); A._id=b.id; A._pf=0;
+/* give a borrowed element its own track back; returns {id, t, rate} of the track it was playing */
+function gpBgRestore(A){ const b=A&&A._bor; if(!b) return null; A._bor=null; const id=b.cur, t=MXCT.get.call(A), rate=A.playbackRate; A._tch=0; MXPAUSE.call(A); A._id=b.id; A._pf=0;
   const old=A._url, u=A._u8; if(u){ A._url=URL.createObjectURL(new Blob([u],{type:"audio/mpeg"})); A.src=A._url; if(old) setTimeout(()=>{ try{ URL.revokeObjectURL(old) }catch(e){} },3000) } else A.src=auUrl(A.dataset.src);
-  if(A._rurl){ const o=A._rurl; A._rurl=null; setTimeout(()=>{ try{ URL.revokeObjectURL(o) }catch(e){} },3000) }
-  const B=gpAudio(id); if(!B) return gpDraw(); B.playbackRate=rate; B.currentTime=t; GP.cur=B; GP.id=id; B._tch=1;
-  if(pl){ const p=B.play(); if(p&&p.catch) p.catch(()=>{}) } gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw() }
+  if(A._rurl){ const o=A._rurl; A._rurl=null; setTimeout(()=>{ try{ URL.revokeObjectURL(o) }catch(e){} },3000) } return {id,t,rate} }
+/* §159: hand the playing track to its own element, paused at the same second (the caller plays it inside a tap).
+   With an event (page shown again) only when the borrowed element is paused: one that is playing keeps playing. */
+function gpBgBack(ev){ const A=GP.cur; if(!A||!A._bor) return null; if(ev&&(document.visibilityState!=="visible"||(!A.paused&&!A.ended))) return null;
+  const r=gpBgRestore(A); const B=r&&gpAudio(r.id); if(!B){ gpDraw(); return null } B.playbackRate=r.rate; B.currentTime=r.t; B._tch=1; GP.cur=B; GP.id=r.id;
+  gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw(); return B }
 document.addEventListener("visibilitychange",gpBgBack); addEventListener("pageshow",gpBgBack);
+/* §159: lock screen / Control Center play and pause act on the current element directly */
+function gpMSPlay(on){ let A=GP.cur; if(!A||A._gone){ if(on&&GP.id) gpPlay(GP.id); return }
+  if(on){ if(!A.paused&&A._full!==false) return gpPosMS(A); const p=A.play(); if(p&&p.catch) p.catch(()=>{}) }
+  else { if(A._want&&!A._full) A._want.play=false; if(A._wait) A._wait.play=false; A.pause() } gpDraw() }
 /* §158: lock screen / Control Center show the real time and length */
-function gpPosMS(A){ try{ const S=navigator.mediaSession, d=A.duration, t=MXCT.get.call(A); if(S&&S.setPositionState&&isFinite(d)&&d>0&&isFinite(t)) S.setPositionState({duration:d,playbackRate:A.playbackRate||1,position:Math.min(Math.max(0,t),d)}) }catch(e){} }
+function gpPosMS(A){ try{ const S=navigator.mediaSession, d=A.duration, t=MXCT.get.call(A); if(S) S.playbackState=A.paused?"paused":"playing"; if(S&&S.setPositionState&&isFinite(d)&&d>0&&isFinite(t)) S.setPositionState({duration:d,playbackRate:A.playbackRate||1,position:Math.min(Math.max(0,t),d)}) }catch(e){} }
 function gpDraw(){ if(GP.raf) return; GP.raf=requestAnimationFrame(()=>{ GP.raf=0; gpPaint() }) }
 const gpTxt=(el,t)=>{ if(el&&el.textContent!==t) el.textContent=t };
 /* title of the mini player; it scrolls in a loop while playing if it does not fit (12 Nov 2026, WORKFLOW §51) */
@@ -7503,4 +7511,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell f1e768aaf8e4 -->
+<!-- shell ba9ebc232b2e -->
