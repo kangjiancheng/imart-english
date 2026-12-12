@@ -1,6 +1,6 @@
 /* IELTS Word Bank service worker (WORKFLOW §142): keeps the page itself so the app opens offline.
    Data JSON and audio are kept by the page in IndexedDB; this worker only passes them through. */
-const V = "wb-shell-ba9ebc232b2e";
+const V = "wb-shell-5e33411a1cc3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-180.png", "icon-192.png", "icon-512.png", "fonts/fonts.css", "fonts/atkinson-hyperlegible-latin-400-italic.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/familjen-grotesk-latin-600-normal.woff2", "fonts/familjen-grotesk-latin-700-normal.woff2", "fonts/jetbrains-mono-latin-400-normal.woff2", "fonts/jetbrains-mono-latin-600-normal.woff2", "fonts/noto-sans-latin-400-normal.woff2", "fonts/noto-sans-latin-500-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())) });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("wb-shell-") && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
