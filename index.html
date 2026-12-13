@@ -4891,7 +4891,7 @@ function gpAudio(id){ const m=gpMeta(id); if(!m) return null; let A=AUP.get(m.sr
 function gpNatural(id){ if(!id) return []; if(id.startsWith("rl:")) return (RL||[]).filter(x=>x.audio).map(x=>"rl:"+x.id);
   if(id.startsWith("cv:")){ const U=UNITS[id.slice(3)]; return U?U.t.units.filter(u=>u.conv&&u.conv.audio).map(u=>"cv:"+u.id):[] }
   if(id.startsWith("tc:")){ const q=[]; try{ for(const g in TC||{}) for(const sec in TC[g]) TC[g][sec].forEach((c,ci)=>{ if(c.audio) q.push("tc:"+g+"|"+sec+"|"+ci) }) }catch(e){} return q }
-  const U=UNITS[id.slice(0,id.lastIndexOf("#"))]; if(!U) return []; const q=[]; U.t.units.forEach(u=>(u.models||[]).forEach((m,mi)=>{ if(m.audio) q.push(u.id+"#"+mi) })); return q }
+  if(id.indexOf("#")<0) return [id]; const U=UNITS[id.slice(0,id.lastIndexOf("#"))]; if(!U) return []; const q=[]; U.t.units.forEach(u=>(u.models||[]).forEach((m,mi)=>{ if(m.audio) q.push(u.id+"#"+mi) })); return q }
 function gpQueue(){ return GP.list.includes(GP.id)?GP.list.filter(x=>gpMeta(x)):gpNatural(GP.id) }
 function gpSetCur(A){ if(GP.cur&&GP.cur!==A&&GP.cur._bor) gpBgRestore(GP.cur); const ch=GP.cur!==A||GP.id!==A._id; GP.cur=A; GP.id=A._id; GP.hide=false; if(ch){ gpSave(); gpMS(); if(GP.open) gpListPaint() } gpDraw() }
 function gpPlay(id,o){ o=o||{}; if(GP.cur&&GP.cur._bor) gpBgRestore(GP.cur); const A=gpAudio(id); if(!A) return; A._pf=0; if(o.restart) A._tch=1;
@@ -4899,7 +4899,8 @@ function gpPlay(id,o){ o=o||{}; if(GP.cur&&GP.cur._bor) gpBgRestore(GP.cur); con
   GP.cur=A; GP.id=id; GP.hide=false; const p=A.play(); if(p&&p.catch) p.catch(()=>{}); gpSave(); gpMS(); if(GP.open) gpListPaint(); gpDraw(); if(o.jump) gpGo(id) }
 /* is this track's own page the one that is open now (its player is on the page)? */
 function gpOnPage(id){ try{ if(id.startsWith("rl:")){ const it=state.cat==="listen"&&rlCur(); return !!(it&&it.id===id.slice(3)&&document.querySelector(".rlplayer")) }
-  return state.cat==="tracks"&&state.unit===id.slice(0,id.lastIndexOf("#"))&&[...document.querySelectorAll(".mplayer")].some(p=>p.dataset.mau===id) }catch(e){ return false } }
+  if(id.startsWith("tc:")) return [...document.querySelectorAll(".mplayer")].some(p=>p.dataset.mau===id);
+  return state.cat==="tracks"&&state.unit===(id.startsWith("cv:")?id.slice(3):id.slice(0,id.lastIndexOf("#")))&&[...document.querySelectorAll(".mplayer")].some(p=>p.dataset.mau===id) }catch(e){ return false } }
 function gpToggle(){ if(GP.cur&&GP.cur._bor){ const was=!GP.cur.paused&&!GP.cur.ended, B=gpBgBack(); if(B&&!was){ const p=B.play(); if(p&&p.catch) p.catch(()=>{}) } gpDraw(); return }
   const A=GP.cur; if(!A||A._gone){ if(GP.id) gpPlay(GP.id); return } if(auOn(A)) A.pause(); else { const p=A.play(); if(p&&p.catch) p.catch(()=>{}) } gpDraw() }
 function gpStep(d,auto){ if(gpBgStep(d,auto)) return; const q=gpQueue(); if(!q.length) return; let n=q.indexOf(GP.id)+d; if(n>=q.length){ if(auto&&GP.mode!=="all") return gpDraw(); n=0 } if(n<0) n=q.length-1; gpPlay(q[n],{restart:true}) }
@@ -4910,7 +4911,8 @@ function gpNear(A){ if(A!==GP.cur||A._pf||A.loop||GP.mode==="stop") return; cons
 function gpGo(id){ if(!id) return; navMark();
   if(id.startsWith("rl:")){ const rid=id.slice(3); if(!(state.cat==="listen"&&rlCur()&&rlCur().id===rid)){ closeSearch(true,true); state.cat="listen"; state.group=null; state.sub=null; state.rlk="all"; state.rl=rid; rlSave(); saveView(); render() }
     setTimeout(()=>{ auBackOff(); if(auBack(id)===true) return; const P=document.querySelector("#rlAudio"); const c=P&&P.closest(".rlplayer"); if(c) scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-stickyH()-60),behavior:"auto"}) },120); return }
-  const uid=id.slice(0,id.lastIndexOf("#")), find=()=>[...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===id);
+  if(id.startsWith("tc:")){ try{ tcGo(id.slice(3)) }catch(e){} setTimeout(()=>{ const P=[...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===id); if(!P) return; mBind(P); auBackOff(); auBack(id) },700); return }
+  const uid=id.startsWith("cv:")?id.slice(3):id.slice(0,id.lastIndexOf("#")), find=()=>[...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===id);
   if(!find()||state.unit!==uid) openUnit(uid);
   setTimeout(()=>{ const P=find(); if(!P) return; mBind(P); auBackOff(); if(auBack(id)===true) return; const c=P.closest(".conv")||P; scrollTo({top:Math.max(0,c.getBoundingClientRect().top+scrollY-stickyH()-12),behavior:"auto"}) },140) }
 function gpModeNow(){ const A=GP.cur; return (A&&!A._gone?A.loop:(GP.id&&!GP.id.startsWith("rl:")?MLOOP:false))?"one":GP.mode }
@@ -4999,14 +5001,18 @@ function gpPaint(){ const m=gpMeta(GP.id), show=!!m&&!GP.hide; const was=G.hidde
   const mo=gpModeNow(); document.querySelectorAll("#gp .gpmode,#gpl .gpmode").forEach(mb=>{ if(mb.dataset.m!==mo){ mb.dataset.m=mo; mb.innerHTML=GPM[mo][2]; mb.title="Play mode: "+GPM[mo][0]+" · "+GPM[mo][1]+" (tap to change)"; mb.setAttribute("aria-label",mb.title) } }); gpTxt(GL.querySelector(".gpmlab"),GPM[mo][1]);
   gpTxt(G.querySelector(".gplist em"),GP.list.length?String(GP.list.length):"");
   if(GP.open){ GL.querySelectorAll("li[data-id]").forEach(li=>{ const now=li.dataset.id===GP.id; li.classList.toggle("now",now); li.classList.toggle("playing",now&&on) }) } }
+/* §161: which group "Next" follows, for every kind of track id */
+function gpGrp(id){ try{ if(id.startsWith("rl:")) return "Read & Listen"; if(id.startsWith("tc:")) return "Topics conversations";
+  if(id.startsWith("cv:")){ const U=UNITS[id.slice(3)]; return (U&&U.t.title)||"this track" }
+  const U=UNITS[id.slice(0,id.lastIndexOf("#"))]; return (U&&U.t.title)||"this track" }catch(e){ return "this track" } }
 function gpListPaint(){ gpRowClose(); gpSleepClose(); const L=GP.list.map(id=>[id,gpMeta(id)]), tot=L.reduce((a,x)=>a+((x[1]&&x[1].dur)||0),0), mo=gpModeNow(), cur=gpMeta(GP.id), inl=GP.list.includes(GP.id), nat=cur?gpNatural(GP.id):[];
-  const grp=cur?(cur.model?(UNITS[GP.id.slice(0,GP.id.lastIndexOf("#"))].t.title||"this track"):"Read & Listen"):"", sc=(GL.querySelector(".gprows")||{}).scrollTop||0;
+  const grp=cur?gpGrp(GP.id):"", sc=(GL.querySelector(".gprows")||{}).scrollTop||0;
   const IC={up:GPS('<path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/>',1),dn:GPS('<path d="M12 5v13M6.5 12.5L12 18l5.5-5.5"/>',1),x:GPS('<path d="M7 7l10 10M17 7L7 17"/>',1)};
   GL.innerHTML=`<div class="gplh"><div class="gplt"><b>Playlist</b></div><button class="gpb gpmode" type="button" data-gp="mode" data-m="${mo}" title="Play mode: ${GPM[mo][0]} · ${GPM[mo][1]} (tap to change)" aria-label="Play mode: ${GPM[mo][0]} · ${GPM[mo][1]} (tap to change)">${GPM[mo][2]}</button><span class="gpmlab" aria-hidden="true">${GPM[mo][1]}</span><button class="gpsleep${gpSleepOn()?" on":""}" type="button" data-gp="sleep" aria-haspopup="menu" aria-expanded="false" title="Sleep timer: stop playing after a set time" aria-label="Sleep timer">${GPS('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',1)}<span class="gpslt">${gpSleepTxt()}</span></button>${L.length?`<span class="gpln">${L.length} · ${rlFmt(tot)}</span>`:""}<button class="gpmini gplx" type="button" data-gp="list" title="Close · 关闭" aria-label="Close the playlist">${IC.x}</button></div>
 ${cur&&!inl&&L.length?`<p class="gpnote">The audio playing now is not in the playlist, so Next follows ${esc(grp)} in unit order. Press ▶ on a row to play from the playlist.<span class="zh">当前音频不在播放列表中，“下一段”会按 ${esc(grp)} 的单元顺序播放；点某一行的 ▶ 即可从列表播放。</span></p>`:""}
 ${L.length?`<ol class="gprows">${L.map(([id,m],i)=>`<li data-id="${esc(id)}" data-i="${i}" draggable="true" class="${id===GP.id?"now":""}"><span class="gpgrip" title="Drag to reorder · 拖动排序" aria-hidden="true">${GPDOTS}</span><span class="gpn">${i+1}</span><button class="gpplay" type="button" data-gpplay="${esc(id)}" title="Play now" aria-label="Play now"${m?"":" disabled"}>${GPPP}</button><button class="gpr" type="button" data-gpgo="${esc(id)}" title="Go to this audio on the page · 跳转到这段音频（不播放）"><b>${esc(m?m.title:id)}</b><span>${m?esc(m.sub)+" · "+rlFmt(m.dur):"not available · 已不存在"}</span></button><span class="gpacts"><button class="gpmini gprowb" type="button" data-gprow="${i}" data-gpid="${esc(id)}" aria-haspopup="menu" aria-expanded="false" title="More" aria-label="More options: move up, move down, remove">${GPS('<circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/>')}</button></span></li>`).join("")}</ol>`
   :`<div class="gpempty"><b>Nothing here yet</b><p>Press <b>＋ Add audio</b> below to pick several at once, or open <kbd>⋯</kbd> on any audio player and choose <b>Add to playlist</b>.</p><p class="zh">播放列表还是空的。点下面的「＋ 添加音频」批量勾选，或在任意播放器上点 ⋯ →「加入播放列表」。</p></div>`}
-<div class="gplf">${cur&&!inl?`<button class="rlb" type="button" data-gp="addcur">＋ This audio</button>`:""}<button class="rlb gppick" type="button" data-gp="pick" aria-haspopup="dialog" title="Choose Writing, Speaking or podcast audio to add">＋ Add audio</button>${L.length?`<button class="rlb gpclr" type="button" data-gp="clear" aria-haspopup="dialog" title="Remove every audio from the playlist">Clear all</button>`:""}</div>`;
+<div class="gplf">${cur&&!inl?`<button class="rlb" type="button" data-gp="addcur">＋ This audio</button>`:""}<button class="rlb gppick" type="button" data-gp="pick" aria-haspopup="dialog" title="Choose Writing, Speaking, podcast or conversation audio to add">＋ Add audio</button>${L.length?`<button class="rlb gpclr" type="button" data-gp="clear" aria-haspopup="dialog" title="Remove every audio from the playlist">Clear all</button>`:""}</div>`;
   const R=GL.querySelector(".gprows"); if(R){ R.scrollTop=sc; const n=R.querySelector("li.now"); if(n&&!sc) n.scrollIntoView({block:"nearest"}) } gpPlace(); gpDraw() }
 /* where the player sits: the default corner, or where it was dragged to (kept inside the window) */
 /* small screens: the player is pinned to the bottom edge (12 Nov 2026, WORKFLOW §49); the width limit is the same as in the CSS */
@@ -5092,10 +5098,15 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&!GK.hidden){ e.sto
 /* ---------- "＋ Add audio" picker (WORKFLOW §28): a popup with Writing / Speaking / Podcasts tabs; tick rows, then add
    them all to the playlist. Rows already in the playlist are ticked and locked. Opened by data-gp="pick". ---------- */
 const GK=document.createElement("div"); GK.id="gpk"; GK.hidden=true; document.body.append(GK);
-const GPK={tab:"w",used:false,sel:new Set(),f:{w:"all",s:"all",p:"all"},it:{w:[],s:[],p:[]},last:-1};
-const GPKT=[["w","Writing","写作"],["s","Speaking","口语"],["p","Podcasts","播客"]];
-const GPKF={ w:[["all","All","全部"],["t2","Task 2","大作文"],["t1","Task 1","小作文"],["le","Letters","书信"]], s:[["all","All","全部"],["p1","Part 1",""],["p2","Part 2",""],["p3","Part 3",""]] };
+const GPK={tab:"w",used:false,sel:new Set(),f:{w:"all",s:"all",p:"all",c:"all"},it:{w:[],s:[],p:[],c:[]},last:-1};
+const GPKT=[["w","Writing","写作"],["s","Speaking","口语"],["p","Podcasts","播客"],["c","Conversations","对话"]];
+const GPKF={ w:[["all","All","全部"],["t2","Task 2","大作文"],["t1","Task 1","小作文"],["le","Letters","书信"]], s:[["all","All","全部"],["p1","Part 1",""],["p2","Part 2",""],["p3","Part 3",""]], c:[["all","All","全部"],["cv","Tracks","学习路线"],["tc","Topics","话题"]] };
 function gpkItems(tab){ const out=[];
+  if(tab==="c"){ let n=0; (CORE||[]).forEach(t=>t.units.forEach(u=>{ const c=u.conv; if(c&&c.audio) out.push({id:"cv:"+u.id,n:++n,title:c.title||u.title||"",sub:(t.title||"")+" "+(u._ix+1)+" · "+(u.title||""),dur:c.duration||0,k:"cv"}) }));
+    let T=null; try{ T=TC }catch(e){}
+    if(T){ for(const g in T) for(const sec in T[g]) T[g][sec].forEach((c,ci)=>{ if(!c.audio) return; const G=(typeof DATA!=="undefined"&&DATA||[]).find(x=>x.id===g);
+      out.push({id:"tc:"+g+"|"+sec+"|"+ci,n:++n,title:c.title||"",sub:(G?G.title:"Topics")+(sec?" · "+sec:""),dur:c.duration||0,k:"tc"}) }) }
+    return out }
   if(tab==="p"){ (RL||[]).forEach((x,i)=>{ if(x.audio) out.push({id:"rl:"+x.id,n:i+1,title:x.title||"",sub:x.source||(typeof RLKS!=="undefined"&&RLKS[x.kind]?RLKS[x.kind][0]:"")||"Read & Listen",dur:x.duration||0,k:x.kind||""}) }); return out }
   const tr=(CORE||[]).find(t=>t.id===(tab==="w"?"writing":"speaking")); if(!tr) return out;
   tr.units.forEach(u=>(u.models||[]).forEach((m,mi)=>{ if(!m.audio) return;
@@ -5105,7 +5116,8 @@ function gpkVisible(){ const f=GPK.f[GPK.tab]; return GPK.it[GPK.tab].filter(x=>
 function gpkPaint(){ const tab=GPK.tab; GPKT.forEach(t=>{ GPK.it[t[0]]=gpkItems(t[0]) }); const all=GPK.it[tab]; let f=GPK.f[tab];
   let F=GPKF[tab]||[]; if(tab==="p"){ const ks=[...new Set(all.map(x=>x.k))]; F=ks.length>1?[["all","All","全部"]].concat(ks.map(k=>[k,(typeof RLKS!=="undefined"&&RLKS[k]?RLKS[k][0]:k),""])):[] }
   F=F.filter(c=>c[0]==="all"||all.some(x=>x.k===c[0])); if(!F.some(c=>c[0]===f)) f=GPK.f[tab]="all";
-  const L=gpkVisible(), wait=tab==="p"&&!RL, X=GPS('<path d="M7 7l10 10M17 7L7 17"/>',1);
+  let tcw=false; try{ tcw=tab==="c"&&!TC }catch(e){ tcw=tab==="c" } if(tcw){ try{ loadTC().then(()=>{ if(!GK.hidden) gpkPaint() }).catch(()=>{}) }catch(e){} }
+  const L=gpkVisible(), wait=(tab==="p"&&!RL)||tcw, X=GPS('<path d="M7 7l10 10M17 7L7 17"/>',1);
   if(wait){ try{ loadRL().then(()=>{ if(!GK.hidden) gpkPaint() }).catch(()=>{}) }catch(e){} }
   const sc=(GK.querySelector(".gpkl")||{}).scrollTop||0, keep=GK.dataset.tab===tab+"/"+f; GK.dataset.tab=tab+"/"+f; GPK.last=-1;
   GK.innerHTML=`<div class="gpkbg" data-gpk="close"></div><div class="gpkd" role="dialog" aria-modal="true" aria-label="Add to playlist · 添加到播放列表">
@@ -7519,4 +7531,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 5e33411a1cc3 -->
+<!-- shell d0395042f6cf -->
