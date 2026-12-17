@@ -50422,6 +50422,445 @@
      "zh": "text editor behavior 按“和文字交互的方式”（点单词、选中文字）来理解，而不是编辑文字，因为你的截图展示的就是这些。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-17-3",
+   "src": "chat/2026-12-17-3",
+   "g": "dev-requests",
+   "date": "2026-12-17",
+   "ctx": "Asking for a review and fixes of the full-screen playing room",
+   "ctxz": "请对全屏“播放室”做检查并修复问题",
+   "reg": "Instruction · AI agent",
+   "orig": "Help me review the plain room. This room seems like many issues, including the interactives and the control panel behavior and the render layout of the page, and the conversation content. I like to make this playing room more focused on the audio trend, description, conversation, read, and like the similar to the music play. I need the playroom more focus uncontrolled session and of the transcription. I make the play living room conversation contents, render layouts, and styles sent to the original related unit or topics conversation styles, and include the interaction behavior like draw, underline, words, phrases, or tap the underline words to show more information and explanation. Also, you can help me improve or optimize or enhance the playroom. Make this playroom interactive, behavior and readability more better. There may be aggressive sign in active issues between the playroom and the original conversation, or other side issues that I still can find.",
+   "fixed": "Help me review the playing room. It seems to have many issues: the interactions, how the control panel behaves, the page layout, and the conversation content. I'd like the playing room to focus more on the audio track, the text and the conversation, and to work more like a music player. I want it to focus on the controls and the transcript. Please make the conversation content, layout and styles in the playing room match the original unit or topic conversation, including interactions like the dotted underlines on words and phrases, which you can tap to see more information and explanations. You can also improve, optimize or enhance the playing room so its interactions and readability are better. There may also be sync issues between the playing room and the original conversation, or other issues I haven't found yet.",
+   "zh": "帮我检查一下播放室。它好像有很多问题：交互、控制面板的表现、页面布局，还有对话内容。我希望播放室更专注于音轨、文字和对话，用起来更像音乐播放器。我希望它把重点放在控制区和文稿上。请让播放室里的对话内容、布局和样式和原来单元或话题里的对话一致，包括单词和短语下面的虚线，点一下就能看到更多信息和解释。你也可以改进、优化或增强播放室，让它的交互和可读性更好。播放室和原来的对话之间可能还有同步问题，或者其他我还没发现的问题。",
+   "best": {
+    "en": "Can you review the playing room? The controls, the layout and the transcript all need work. Make it feel like a music player, with the transcript looking and working exactly like the original conversation, dotted words and tap cards included. Then fix anything that's out of sync with the page.",
+    "zh": "你能检查一下播放室吗？控制区、布局和文稿都需要改。让它用起来像音乐播放器，文稿的样子和用法要和原来的对话完全一样，包括虚线单词和点开的卡片。然后修好和页面不同步的地方。",
+    "note": "Four short sentences: ask, name the problem areas, say the goal, then the last task. Each sentence has one job.",
+    "notez": "四个短句：提出请求、点出问题区域、说明目标、最后一项任务。每句只做一件事。"
+   },
+   "fixes": [
+    {
+     "bad": "the plain room",
+     "good": "the playing room",
+     "at": "the playing room",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Plain room\" is a voice-typing slip. Pick one name and use it every time: you also wrote \"playing room\", \"playroom\" and \"play living room\".",
+     "zh": "plain room 是语音输入的错。选一个名字一直用：你还写了 playing room、playroom 和 play living room。"
+    },
+    {
+     "bad": "This room seems like many issues",
+     "good": "It seems to have many issues",
+     "at": "It seems to have many issues",
+     "tag": "Verb pattern",
+     "tagz": "动词句型",
+     "en": "\"Seem like\" needs a whole clause (\"seems like it has …\"). With a noun, use \"seem to have\": it seems to have many issues.",
+     "zh": "seem like 后面要接完整的句子（seems like it has …）。接名词时用 seem to have：it seems to have many issues。"
+    },
+    {
+     "bad": "I like to make",
+     "good": "I'd like",
+     "at": "I'd like",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"I like to …\" is something you enjoy in general. For what you want now, say \"I'd like …\" (I would like).",
+     "zh": "I like to … 表示平时喜欢做的事。表达现在想要的，用 I'd like …（I would like）。"
+    },
+    {
+     "bad": "like the similar to the",
+     "good": "like a music player",
+     "at": "like a music player",
+     "tag": "Double comparison",
+     "tagz": "重复比较",
+     "en": "\"Like\" and \"similar to\" mean the same thing, so use one. And the object is a \"music player\", not a \"music play\".",
+     "zh": "like 和 similar to 意思一样，只用一个。另外要说 music player（音乐播放器），不是 music play。"
+    },
+    {
+     "bad": "the transcription",
+     "good": "the transcript",
+     "at": "the transcript",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "A \"transcript\" is the text you read. \"Transcription\" is the act of writing speech down.",
+     "zh": "transcript 是你读的文字稿。transcription 是把语音写下来的过程。"
+    },
+    {
+     "bad": "I make the play living room",
+     "good": "Please make …",
+     "at": "Please make",
+     "tag": "Verb pattern",
+     "tagz": "动词句型",
+     "en": "To ask for a change, start with \"Please make …\". \"Make X match Y\" says two things should look the same; \"sent to\" doesn't fit here.",
+     "zh": "提出修改要求时用 Please make … 开头。make X match Y 表示让两样东西一致；sent to（发送给）放在这里不对。"
+    },
+    {
+     "bad": "more better",
+     "good": "better",
+     "at": "are better",
+     "tag": "Comparative",
+     "tagz": "比较级",
+     "en": "\"Better\" is already the comparative of \"good\", so \"more better\" is wrong. Say \"better\" or \"much better\".",
+     "zh": "better 本身就是 good 的比较级，more better 是错的。说 better 或 much better。"
+    },
+    {
+     "bad": "that I still can find",
+     "good": "I haven't found yet",
+     "at": "I haven't found yet",
+     "tag": "Negative",
+     "tagz": "否定",
+     "en": "You mean problems you have NOT found yet, so the sentence needs a negative: \"other issues I haven't found yet\".",
+     "zh": "你指的是还没发现的问题，所以句子要用否定：other issues I haven't found yet。"
+    }
+   ],
+   "px": [
+    {
+     "p": "playing room",
+     "zh": "播放室（全屏播放器）",
+     "note": "Your own name for the full-screen player; keep using the same name.",
+     "notez": "你给全屏播放器起的名字；要一直用同一个叫法。",
+     "ctx": "The full-screen view that opens from the play bar.",
+     "ctxz": "从底部播放条打开的全屏界面。",
+     "ex": "The playing room should open where the audio is now.",
+     "exz": "播放室打开时应该定位到正在播放的地方。",
+     "alt": [
+      [
+       "full-screen player",
+       "clear",
+       "全屏播放器"
+      ],
+      [
+       "Now Playing screen",
+       "Apple style",
+       "正在播放页面"
+      ]
+     ]
+    },
+    {
+     "p": "seems to have",
+     "zh": "似乎有",
+     "note": "seem to + verb: a soft way to say what you think is true.",
+     "notez": "seem to + 动词：委婉地说出你的判断。",
+     "ctx": "You think the room has many problems.",
+     "ctxz": "你觉得播放室有很多问题。",
+     "ex": "The build seems to have a memory leak.",
+     "exz": "这个版本似乎有内存泄漏。",
+     "alt": [
+      [
+       "looks like it has",
+       "casual",
+       "看起来有"
+      ],
+      [
+       "appears to have",
+       "formal",
+       "似乎有"
+      ]
+     ]
+    },
+    {
+     "p": "audio track",
+     "zh": "音轨",
+     "note": "One recording that plays from start to end.",
+     "notez": "从头播到尾的一段录音。",
+     "ctx": "The conversation or answer that is playing.",
+     "ctxz": "正在播放的对话或答案。",
+     "ex": "Each model answer has its own audio track.",
+     "exz": "每篇范文都有自己的音轨。",
+     "alt": [
+      [
+       "recording",
+       "plain",
+       "录音"
+      ],
+      [
+       "track",
+       "short",
+       "曲目"
+      ]
+     ]
+    },
+    {
+     "p": "work more like",
+     "zh": "用起来更像",
+     "note": "work like = behave like; good for describing how a product should feel.",
+     "notez": "work like = 表现得像；适合描述产品该有的使用感受。",
+     "ctx": "The room should behave like a music app.",
+     "ctxz": "播放室应该像音乐应用那样使用。",
+     "ex": "The search box should work more like Google's.",
+     "exz": "搜索框应该用起来更像 Google 的。",
+     "alt": [
+      [
+       "feel more like",
+       "casual",
+       "感觉更像"
+      ],
+      [
+       "behave like",
+       "neutral",
+       "表现得像"
+      ]
+     ]
+    },
+    {
+     "p": "match the original",
+     "zh": "和原来的一致",
+     "note": "make X match Y: X should look or work the same as Y.",
+     "notez": "make X match Y：让 X 和 Y 看起来或用起来一样。",
+     "ctx": "The transcript must look like the one on the unit page.",
+     "ctxz": "文稿要和单元页面上的一样。",
+     "ex": "Make the icons match the original design.",
+     "exz": "让图标和原设计保持一致。",
+     "alt": [
+      [
+       "be the same as",
+       "plain",
+       "和……一样"
+      ],
+      [
+       "mirror",
+       "formal",
+       "照搬"
+      ]
+     ]
+    },
+    {
+     "p": "dotted underlines",
+     "zh": "虚线下划线",
+     "note": "Lines of dots under a word; in apps they often mean \"tap for more\".",
+     "notez": "单词下面的点状线；在应用里通常表示“点一下看更多”。",
+     "ctx": "The marks under words that open a card.",
+     "ctxz": "单词下面可以点开卡片的标记。",
+     "ex": "Words with dotted underlines show a card when you tap them.",
+     "exz": "带虚线下划线的单词点一下会弹出卡片。",
+     "alt": [
+      [
+       "dotted words",
+       "short",
+       "虚线单词"
+      ],
+      [
+       "underlined links",
+       "general",
+       "带下划线的链接"
+      ]
+     ]
+    },
+    {
+     "p": "out of sync",
+     "zh": "不同步",
+     "note": "Two things that should change together but don't.",
+     "notez": "本该一起变化的两样东西没有一起变。",
+     "ctx": "The player and the page show different states.",
+     "ctxz": "播放器和页面显示的状态不一样。",
+     "ex": "The subtitles are out of sync with the video.",
+     "exz": "字幕和视频不同步。",
+     "alt": [
+      [
+       "not in sync",
+       "plain",
+       "不同步"
+      ],
+      [
+       "mismatched",
+       "neutral",
+       "对不上"
+      ]
+     ],
+     "tip": "The opposite is \"in sync\": keep the two views in sync.",
+     "tipz": "反义是 in sync：keep the two views in sync（让两个界面保持同步）。"
+    },
+    {
+     "p": "sync issues",
+     "zh": "同步问题",
+     "note": "Bugs where two parts show different data or states.",
+     "notez": "两部分显示的数据或状态不一致的问题。",
+     "ctx": "The room and the page may disagree.",
+     "ctxz": "播放室和页面可能对不上。",
+     "ex": "We fixed the sync issues between the app and the website.",
+     "exz": "我们修好了应用和网站之间的同步问题。",
+     "alt": [
+      [
+       "sync bugs",
+       "dev",
+       "同步 bug"
+      ],
+      [
+       "state mismatches",
+       "technical",
+       "状态不一致"
+      ]
+     ]
+    },
+    {
+     "p": "haven't found yet",
+     "zh": "还没发现",
+     "note": "Present perfect + yet: something that may still happen.",
+     "notez": "现在完成时 + yet：可能之后会发生的事。",
+     "ctx": "Problems that may exist but you have not seen.",
+     "ctxz": "可能存在但你还没看到的问题。",
+     "ex": "There may be bugs we haven't found yet.",
+     "exz": "可能还有我们没发现的 bug。",
+     "alt": [
+      [
+       "haven't spotted yet",
+       "casual",
+       "还没注意到"
+      ],
+      [
+       "haven't noticed",
+       "plain",
+       "没注意到"
+      ]
+     ]
+    },
+    {
+     "p": "need work",
+     "zh": "需要改进",
+     "note": "A polite, common way to say something is not good enough yet.",
+     "notez": "礼貌又常用的说法，表示还不够好。",
+     "ctx": "The controls, layout and transcript are not ready.",
+     "ctxz": "控制区、布局和文稿都还不够好。",
+     "ex": "The onboarding screens still need work.",
+     "exz": "引导页还需要改进。",
+     "alt": [
+      [
+       "need improving",
+       "neutral",
+       "需要改进"
+      ],
+      [
+       "aren't there yet",
+       "casual",
+       "还不到位"
+      ]
+     ]
+    },
+    {
+     "p": "feel off",
+     "zh": "感觉不对劲",
+     "note": "Something seems wrong, even if you can't name it exactly.",
+     "notez": "说不清哪里不对，但感觉有问题。",
+     "ctx": "Many parts of the room seem wrong.",
+     "ctxz": "播放室很多地方感觉不对。",
+     "ex": "The animations feel off on older phones.",
+     "exz": "在旧手机上动画感觉不太对。",
+     "alt": [
+      [
+       "seem wrong",
+       "plain",
+       "看起来不对"
+      ],
+      [
+       "are a bit off",
+       "casual",
+       "有点不对劲"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "The playing room needs work. Fix the controls and the layout, and make the transcript look and behave like the original conversation.",
+     "zh": "播放室需要改进。修好控制区和布局，让文稿的样子和表现跟原来的对话一样。",
+     "use": "A short instruction to an AI agent.",
+     "usez": "给 AI 助手的简短指令。"
+    },
+    {
+     "label": "Task list",
+     "labelz": "任务清单",
+     "en": "Review the playing room: fix the control panel, match the transcript styles and tap cards to the unit page, make it feel like a music player, and check for sync issues.",
+     "zh": "检查播放室：修好控制面板，让文稿样式和点开的卡片跟单元页面一致，让它用起来像音乐播放器，再检查同步问题。",
+     "use": "When you want every task listed in one line.",
+     "usez": "想把所有任务列在一句里时用。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随口聊",
+     "en": "A lot of things feel off in the playing room. Can you go through it and clean it up?",
+     "zh": "播放室里很多地方感觉不对劲。你能整体过一遍、收拾一下吗？",
+     "use": "A quick message to a teammate.",
+     "usez": "发给队友的快速消息。"
+    },
+    {
+     "label": "Give the goal",
+     "labelz": "说明目标",
+     "en": "I want the playing room to feel like a music player: the audio and the transcript come first, and everything else stays out of the way.",
+     "zh": "我希望播放室用起来像音乐播放器：音频和文稿放在第一位，其他东西别挡路。",
+     "use": "When the goal matters more than the details.",
+     "usez": "目标比细节更重要时用。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you take a look at the playing room? I think the controls and the layout could be better, and the transcript should match the original conversation.",
+     "zh": "你能看一下播放室吗？我觉得控制区和布局还可以更好，文稿也应该和原来的对话一致。",
+     "use": "Asking a designer or a colleague.",
+     "usez": "请设计师或同事帮忙时用。"
+    },
+    {
+     "label": "Open-ended",
+     "labelz": "开放式",
+     "en": "Feel free to improve anything else in the playing room that makes it easier to read and use.",
+     "zh": "播放室里其他能让它更好读、更好用的地方，你也可以随意改进。",
+     "use": "Giving the other person room to make their own changes.",
+     "usez": "给对方自己发挥的空间时用。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "It seems to have [problems]: A, B and C.",
+     "zh": "它似乎有（问题）：A、B 和 C。",
+     "ex": "The login page seems to have two problems: slow loading and a broken link.",
+     "exz": "登录页似乎有两个问题：加载慢和一个失效的链接。"
+    },
+    {
+     "p": "I'd like X to work more like Y.",
+     "zh": "我希望 X 用起来更像 Y。",
+     "ex": "I'd like the settings page to work more like the iPhone's.",
+     "exz": "我希望设置页用起来更像 iPhone 的。"
+    },
+    {
+     "p": "Make X match Y, including Z.",
+     "zh": "让 X 和 Y 一致，包括 Z。",
+     "ex": "Make the dark theme match the light one, including the chart colors.",
+     "exz": "让深色主题和浅色主题一致，包括图表颜色。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Voice-typing slips: \"plain room\", \"audio trend\", \"uncontrolled session\" (= the controls), \"aggressive sign in active issues\" (= sync issues). Reread dictated text before sending.",
+     "zh": "语音输入的错：plain room、audio trend、uncontrolled session（= the controls）、aggressive sign in active issues（= sync issues）。语音输入后发出前要再读一遍。"
+    },
+    {
+     "en": "Verb patterns: \"seems like many issues\" → seems to have; \"I like to make\" → I'd like; \"I make … sent to\" → Please make … match (fixes 2, 3, 6).",
+     "zh": "动词句型：seems like many issues → seems to have；I like to make → I'd like；I make … sent to → Please make … match（修改 2、3、6）。"
+    },
+    {
+     "en": "Comparisons: \"like the similar to\" and \"more better\" each compare twice; use one (fixes 4, 7).",
+     "zh": "比较：like the similar to 和 more better 都比较了两次，只用一个（修改 4、7）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The order of your message is good: what to review, what you want it to feel like, what must match, then extra ideas and possible hidden bugs.",
+     "zh": "你这段话的顺序很好：先说检查什么，再说想要的感觉、哪些要一致，最后是额外想法和可能隐藏的 bug。"
+    },
+    {
+     "ok": true,
+     "en": "\"Also, you can help me improve …\" and \"There may be … issues\" are natural, polite ways to give someone freedom and to warn about unknown problems.",
+     "zh": "Also, you can help me improve … 和 There may be … issues 都是自然、礼貌的说法，一个给对方发挥空间，一个提醒可能有未知问题。"
+    },
+    {
+     "ok": false,
+     "en": "Not every slip fits in the 8 numbered fixes: \"audio trend\" → audio track, \"uncontrolled session\" → the controls, \"aggressive sign in active issues\" → sync issues, \"interactives\" → interactions, \"draw\" → the dotted underlines. These are in the Fixed sentence and My mistakes.",
+     "zh": "8 个编号修改放不下所有错误：audio trend → audio track，uncontrolled session → the controls，aggressive sign in active issues → sync issues，interactives → interactions，draw → the dotted underlines。它们都改在了 Fixed 句子里，也列在了 My mistakes 里。"
+    }
+   ]
   }
  ],
  "sync": {

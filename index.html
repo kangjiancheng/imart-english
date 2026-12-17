@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>#ipband{display:none}html.ipadapp #ipband{display:block;position:fixed;top:0;left:0;right:0;height:max(12px,env(safe-area-inset-top,0px));background:var(--bg);z-index:39;pointer-events:none}</style><script>(function(){try{var n=navigator,ipad=/iPad/.test(n.userAgent)||(n.platform==="MacIntel"&&n.maxTouchPoints>1),sa=n.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);if(ipad&&sa)document.documentElement.classList.add("ipadapp")}catch(e){}})()</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Word Bank"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f141c" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><script>if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script><title>IELTS Word Bank</title></head><body><div id="ipband" aria-hidden="true"></div>
 <meta charset="utf-8">
 <title>IELTS Word Bank</title>
+<meta name="claude:search" content="An IELTS vocabulary bank and English study reader with word groups, unit and topic conversations, model essays and podcasts. Learners read bilingual English–Chinese transcripts, tap dotted words for meaning cards, follow the audio with a highlighted line or a full-screen music-player-style room, and keep their own corrected sentences. Category tabs on top, a group sidebar and word cards, like a dictionary combined with a language-learning reader.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Layout: an exam-prep word bank. Category tabs + sticky filters on top, group rail on the left, word cards in a two-column grid. Headwords get a highlighter mark in examples. */
@@ -2731,8 +2732,8 @@ body.fson .amlay{z-index:49}
 #fsp.fsL{grid-template:auto minmax(0,1fr)/400px minmax(0,1fr);grid-template-areas:"ct hd" "ct tx"}
 #fsp.fsL.fsnoside{grid-template-columns:0 minmax(0,1fr)}
 #fsp.fsL.fsnoside .fsct{visibility:hidden}
-#fsp button{font:inherit;color:inherit;cursor:pointer}
-#fsp svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fsp button:where(:not(.fstx *)){font:inherit;color:inherit;cursor:pointer}   /* §166: the player's own buttons only — the transcript keeps the page's button styles */
+#fsp svg:where(:not(.fstx *)){fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #fsp .fsb{width:44px;height:44px;border:0;background:none;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
 #fsp .fsb:hover{background:var(--accent-soft)}
 #fsp .fsb svg{width:24px;height:24px}
@@ -2768,16 +2769,26 @@ body.fson .amlay{z-index:49}
 .fshmt{font:400 13px var(--f-mono);color:var(--muted)}
 .fsbody{grid-area:tx;position:relative;min-height:0}
 .fstx{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:18px max(18px,calc((100% - 820px)/2)) 40px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none}
-.fstx > .conv.fsin{margin:0;border:0;box-shadow:none;background:none;padding:0}
-.fstx > .conv.fsin > :not(.cl){display:none!important}
+/* §166: the block keeps the page's card look; its scene / question stay on top (the description of what you hear) */
+.fstx .conv.fsin{margin:0}
+.fstx .conv.fsin > :not(.cl,.scene,.cprompt){display:none!important}
+.fstx .conv.fsin > .scene{margin-bottom:4px}
 .fstx .fsin .rlplayer{display:none!important}
-.fstx > .ctpiq.fsin{margin:0}
+.fstx .ctpiq.fsin{margin:0}
+/* §166: the page's parents of the block are copied as empty shells (classes, style, data-*), so rules like .ctpp .tr and the
+   colour --c still apply; the shells themselves draw nothing */
+.fstx .fssh{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;columns:auto!important;max-width:none!important;min-width:0!important;width:auto!important;height:auto!important;min-height:0!important;position:static!important;transform:none!important;overflow:visible!important;outline:0!important;gap:0!important}
+.fstx .fssh::before,.fstx .fssh::after{display:none!important}
+.fstx .fssh[data-fsid="rl-text"] .say{display:none}
+.fstx.fsnozh .tr,.fstx.fsnozh .zh,.fstx.fsnozh .zhonly{display:none}
 .fswait{font:400 14px var(--f-mono);color:var(--muted);text-align:center;margin-top:30vh}
 .fsback{position:absolute;right:18px;bottom:16px;z-index:4;border:0;background:var(--ink);color:var(--bg)!important;border-radius:999px;padding:0 16px;height:40px;font:600 13px var(--f-mono)!important;display:none;align-items:center;gap:6px;box-shadow:0 8px 20px rgba(10,20,40,.25)}
 .fsback.on{display:inline-flex}
 .fsback svg{width:16px;height:16px}
 .fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
-#fsp:not(.fsL) .fsct{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:5;max-width:860px;margin:0 auto;border-radius:24px;background:color-mix(in srgb,var(--paper) 88%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--line) 75%,transparent);box-shadow:0 18px 44px rgba(10,20,40,.18);padding:2px 22px 16px}
+/* §166: portrait controls = a sheet docked to the bottom edge (no text showing under it), content centred like the text */
+#fsp:not(.fsL) .fsct{position:fixed;left:0;right:0;bottom:0;z-index:5;gap:10px;border-radius:22px 22px 0 0;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 -12px 32px rgba(10,20,40,.10);padding:2px max(20px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(20px,calc((100% - 780px)/2),env(safe-area-inset-left,0px))}
+#fsp:not(.fsL) .fsct::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:34px;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 92%,transparent));pointer-events:none}
 #fsp.fsL .fsct{border-right:1px solid var(--line);padding:12px 24px 20px;overflow:hidden}
 .fsgrab{display:flex;justify-content:center;align-items:center;height:24px;touch-action:none}
 .fsgrab i{width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent);cursor:pointer}
@@ -2819,6 +2830,7 @@ body.fson .amlay{z-index:49}
 #fsp .fschip{height:40px;border:1px solid var(--line);background:var(--paper);border-radius:999px;display:inline-flex;align-items:center;gap:6px;padding:0 13px;font:600 13px var(--f-mono);flex:none;white-space:nowrap}
 #fsp .fschip svg{width:18px;height:18px}
 #fsp .fschip[aria-pressed=true]{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+#fsp .fschip em:empty{display:none}
 #fsp .fschip em{font-style:normal;background:var(--accent);color:var(--paper);border-radius:999px;padding:1px 6px;font-size:11px}
 .fsvol{display:inline-flex;align-items:center;gap:6px;color:var(--muted);margin-left:auto}
 .fsvol input{width:84px;accent-color:var(--muted)}
@@ -2826,10 +2838,11 @@ body.fson .amlay{z-index:49}
 .fsmini{display:none;align-items:center;gap:6px}
 .fsmini > span{flex:1;min-width:0}
 .fsmini b{display:block;font:700 15px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fsmini small{font:400 12px var(--f-mono);color:var(--muted)}
-.fsthin{display:none;height:3px;margin:0 -16px 8px;background:var(--line);overflow:hidden}
+.fsmini small{display:block;font:400 12px var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsthin{display:none;position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 2px 2px;background:var(--line);overflow:hidden}
 .fsthin i{display:block;height:100%;background:var(--accent)}
-#fsp.fscol:not(.fsL) .fsct{padding:0 14px 10px;gap:0;overflow:hidden}
+#fsp.fscol:not(.fsL) .fsct{padding-top:9px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 9px);gap:0}
+#fsp.fscol:not(.fsL) .fsct::before{height:24px}
 #fsp.fscol:not(.fsL) .fsct > *{display:none}
 #fsp.fscol:not(.fsL) .fsct > .fsthin,#fsp.fscol:not(.fsL) .fsct > .fsmini{display:flex}
 #fsp .fsmini .fsfol[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
@@ -2837,7 +2850,7 @@ body.fson .amlay{z-index:49}
 #fspm .fsmh{font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);padding:6px 10px 2px}
 #fspm button[aria-checked=true]{color:var(--accent);font-weight:700}
 #fspm button[aria-checked=true]::after{content:"✓";margin-left:auto;padding-left:12px}
-@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{padding:2px 12px 14px} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
+@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL):not(.fscol) .fsct{padding-left:12px;padding-right:12px} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
 @media (prefers-reduced-motion:reduce){ #fsp{animation:none} }
 </style>
 
@@ -5848,8 +5861,18 @@ function fspFind(id){ if(!id) return null;
   const P=[...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===id); return P?(P.closest(".ctpiq")||P.closest(".conv")):null }
 function fspPlayer(){ const id=FSP.id; if(!id) return null; if(id.startsWith("rl:")) return document.querySelector("#rlAudio")?document.querySelector("#rlAudio").closest(".rlplayer"):null;
   return [...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===id)||null }
-function fspAttach(h){ FSP.host=h; FSP.ph=document.createComment("fsp"); h.before(FSP.ph); h.classList.add("fsin"); FSTX.textContent=""; FSTX.append(h);
+/* §166: copy the block's page parents (up to #main) as empty shells, so the page's descendant rules and inherited colours
+   (.ctpp .tr, --c of the IELTS corner, .tcd …) look the same here. Ids become data-fsid; nothing else of them is shown. */
+function fspShell(h){ const L=[]; let a=h.parentElement; while(a&&a!==document.body&&a.id!=="main"&&a!==FSTX) { L.push(a); a=a.parentElement }
+  let root=null, cur=null; for(let i=L.length-1;i>=0;i--){ const s=document.createElement("div"), o=L[i];
+    for(const at of o.attributes){ const n=at.name; if(n==="id") s.dataset.fsid=at.value; else if(!/^(on|hidden$|open$|tabindex$|role$|aria-)/.test(n)) try{ s.setAttribute(n,at.value) }catch(e){} }
+    s.classList.add("fssh"); s._fsrc=o; if(cur) cur.append(s); else root=s; cur=s }
+  return {root,inner:cur} }
+function fspShellSync(){ FSTX.querySelectorAll(".fssh").forEach(s=>{ if(s._fsrc) s.className=s._fsrc.className+" fssh" }) }
+function fspAttach(h){ FSP.host=h; FSP.ph=document.createComment("fsp"); h.before(FSP.ph); h.classList.add("fsin"); FSTX.textContent="";
+  const S=fspShell(h); if(S.root){ S.inner.append(h); FSTX.append(S.root) } else FSTX.append(h);
   const P=fspPlayer(); FSP.P=P; if(P&&P.classList.contains("mplayer")) try{ mBind(P) }catch(e){}
+  { const A=fsA(); if(A&&P&&P.classList.contains("mplayer")&&!h.querySelector(".cl.now,.iseg.now")&&A.currentTime>0) try{ A.dispatchEvent(new Event("seeked")) }catch(e){} }   /* §166: paused or restored audio: still mark (and show) the line it is at */
   FSP.rows=[...h.querySelectorAll(".cl[data-t],.iseg[data-t]")];
   const lab=r=>{ const w=r.querySelector(".who.para"); return w&&w.firstChild&&w.firstChild.nodeType===3?w.firstChild.textContent.trim():"" };
   FSP.secs=FSP.rows.length<=12&&FSP.rows.every(r=>lab(r))?FSP.rows.map(r=>({t:+r.dataset.t,n:lab(r)})):[];
@@ -5873,7 +5896,7 @@ function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); f
 /* keep the open block when the page is rebuilt; close if the page now shows something else */
 { const R0=render; render=function(k){ if(!FSP.open||FSP.busy||!FSP.host) return R0(k); fspReturn(); const r=R0(k); const h=fspFind(FSP.id); if(h) fspAttach(h); else fspClose("nav"); return r } }
 function fspLayout(){ FSX.classList.toggle("fsL",FSLQ.matches); if(FSP.tab==="q"&&!FSLQ.matches){ FSP.tab="tr"; fsQ(".fsq").hidden=true; FSTX.style.visibility="" } FSX.classList.toggle("fsnoside",FSLQ.matches&&!FSP.side); FSX.classList.toggle("fscol",FSP.col); fspPad(); requestAnimationFrame(()=>requestAnimationFrame(()=>fspAm(true))) }
-function fspPad(){ const c=fsQ(".fsct"), h=FSX.classList.contains("fsL")?0:c.offsetHeight+12; FSTX.style.paddingBottom=(h+40)+"px"; fsQ(".fsback").style.bottom=(h+12)+"px"; fspAm() }
+function fspPad(){ const c=fsQ(".fsct"), h=FSX.classList.contains("fsL")?0:c.offsetHeight; FSTX.style.paddingBottom=(h+40)+"px"; fsQ(".fsback").style.bottom=(h+12)+"px"; fspAm() }
 /* the Ask-history ✨ layer (body-level, document coordinates): re-place it as the text scrolls, and clip it to the visible text */
 function fspAm(re){ const L=document.querySelector(".amlay"); if(!L) return; if(!FSP.open){ L.style.clipPath=""; return }
   if(FSP.tab==="q"&&FSX.classList.contains("fsL")){ L.style.clipPath="polygon(0 0,0 0,0 0)"; return }
@@ -5883,6 +5906,9 @@ function fspAm(re){ const L=document.querySelector(".amlay"); if(!L) return; if(
 { let am=0; const re=()=>{ if(!FSP.open) return; cancelAnimationFrame(am); am=requestAnimationFrame(()=>fspAm(true)) }; FSTX.addEventListener("scroll",re,{passive:true}); addEventListener("scroll",re,{passive:true}) }
 FSLQ.addEventListener("change",()=>{ if(FSP.open) fspLayout() });
 new ResizeObserver(()=>{ if(FSP.open) fspPad() }).observe(fsQ(".fsct"));
+/* §166: while the player is open, window scrolls are ignored: the page's own Follow / seek / 中 handlers would otherwise move
+   the page behind (and the ✨ layer) under the player. Closing restores or sets the page position itself. */
+{ const so=window.scrollTo.bind(window), sb=window.scrollBy.bind(window); window.scrollTo=function(...a){ if(document.body.classList.contains("fson")) return; return so(...a) }; window.scrollBy=function(...a){ if(document.body.classList.contains("fson")) return; return sb(...a) } }
 /* follow along inside the overlay (the page's own Follow scrolls the window) */
 function fspFollow(now){ if(!FSP.open||!FSP.host) return; const A=fsA(), fol=fspFolOn(); if(!fol||(FSP.uf&&!now)) return; if(!now&&(!A||A.paused)) return;
   const r=FSP.host.querySelector(".cl.now,.iseg.now"); if(!r) return; const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=FSX.classList.contains("fsL")?0:fsQ(".fsct").offsetHeight;
@@ -5909,7 +5935,7 @@ function fspPaint(){ if(!FSP.open) return; if(GP.id&&GP.id!==FSP.id&&!FSP.busy){
   const sl=fsQ(".fsslp"); sl.setAttribute("aria-pressed",gpSleepOn()); gpTxt(sl.querySelector("span"),gpSleepTxt());
   const mu=!!A&&A.muted, vb=fsQ(".fsmute"); if(vb.dataset.m!==String(mu)){ vb.dataset.m=mu; vb.innerHTML=fsS(mu?"mute":"vol") } const vi=fsQ(".fsvol input"); if(document.activeElement!==vi) vi.value=Math.round((A?A.volume:1)*100);
   gpTxt(fsQ(".fsn"),String(GP.list.length||"")); fsQ(".fsn").hidden=!GP.list.length;
-  const zb=fsQ(".fszh"), h=FSP.host; zb.setAttribute("aria-pressed",!(document.body.classList.contains("hide-zh")||(h&&h.classList.contains("cnozh"))||FSTX.classList.contains("fsnozh")));
+  const zb=fsQ(".fszh"), h=FSP.host; zb.setAttribute("aria-pressed",!(document.body.classList.contains("hide-zh")||(h&&(h.classList.contains("cnozh")||!!h.closest(".cnozh")))||FSTX.classList.contains("fsnozh")));
   const k=FSP.secs.reduce((a,s,i)=>t+0.3>=s.t?i:a,0); fsQA(".fssecs button").forEach((b,i)=>b.classList.toggle("now",i===k&&(t>0||on)));
   const q=gpQueue(), n=q.indexOf(FSP.id), nx=n>=0&&n+1<q.length?gpMeta(q[n+1]):(GP.mode==="all"&&q.length>1?gpMeta(q[0]):null), ne=fsQ(".fsnext"), nt=nx?nx.title:"";
   if(ne.dataset.t!==nt){ ne.dataset.t=nt; ne.innerHTML=nx?`<em>UP NEXT</em><b>${esc(nx.title)}</b><span>${rlFmt(nx.dur||0)}</span>`:"" }
@@ -5945,7 +5971,8 @@ function fspAct(k,b){ const A=fsA();
   if(k==="col"){ FSP.col=!FSP.col; fspSave(); fspLayout(); return }
   if(k==="side"){ FSP.side=!FSP.side; fspSave(); fspLayout(); return }
   if(k==="aa"){ FSP.fz=(FSP.fz+1)%FSZ.length; fspSave(); FSTX.style.zoom=FSZ[FSP.fz]; return setTimeout(()=>fspAm(true),60) }
-  if(k==="zh"){ const h=FSP.host, z=h&&h.querySelector(":scope > .cvzh"); if(z) z.click(); else FSTX.classList.toggle("fsnozh"); return fspPaint() }
+  if(k==="zh"){ const h=FSP.host, own=h&&h.querySelector(":scope > .cvzh"), cv=!own&&FSP.ph&&FSP.ph.parentNode&&FSP.ph.parentNode.closest?FSP.ph.parentNode.closest(".conv"):null, z=own||(cv&&cv.querySelector(":scope > .cvzh"));
+    if(z) z.click(); else FSTX.classList.toggle("fsnozh"); fspShellSync(); setTimeout(()=>fspAm(true),60); return fspPaint() }
   if(k==="spd"){ const P=FSP.P||fspPlayer(), s=P&&P.querySelector("select"), cur=A?A.playbackRate:MRATE, L=s?[...s.options].map(o=>+o.value):MSPEEDS;
     return fspMenu(FSM.hidden,b,"SPEED · 语速",L.map(r=>[rFmt(r),Math.abs(r-cur)<.001,()=>fspRate(r)])) }
   if(k==="sleep") return fspMenu(FSM.hidden,b,"SLEEP TIMER · 定时停止",GSLOPT.map(([m,t])=>[t,gpSleepOn()?GSL.min===m:m===0,()=>gpSleepSet(m)]));
@@ -7841,4 +7868,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 8cdd853c3cde -->
+<!-- shell 0c4b6c6b2dee -->
