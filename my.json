@@ -49464,6 +49464,964 @@
      "zh": "follow-up 说的是时间（之后的步骤），不是页面位置。表示位置用 below、above、further down。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-17-1",
+   "src": "chat/2026-12-17-1",
+   "g": "dev-requests",
+   "date": "2026-12-17",
+   "ctx": "Asking Claude to design a full-screen audio player prototype",
+   "ctxz": "让 Claude 设计一个全屏音频播放器的原型",
+   "reg": "Request · AI agent",
+   "orig": "Could you help me in plan the play living room to improve and enhance the audio playing capability, enrich the audio operation action functions, like playing a music, have many action behavior. First, add a maximum button icon next to the playlist icon at the button play bar. Click the maximum icon, then open or toggle to the playing living room and then the content text fully replicate the audio transcription contents sent to the corresponding conversations in the related topic conversation contents. We can continue to edit the transcription in the play in living room. Similar completely sent to editor in the conversation sections, like draw or select content text to analysis or show the pop-up words content when hover or click the related words phrases. The living room structure render layout divided into top and bottom two sections. The top is the above part is the audio transcription content, and the bottom part section is the action tools buttons that combine the top playing tools and the current bottom playing tools into one section area in the living room button. The living room buttons sections should support to collapse down to show more transcription content when playing, for user can read more content. Then we need to support the iPad horizontal render layout. The living room render split into left and right. Like the music play in the iPad mini. Firstly, you need help me create a prototype. Styles. Firstly, let me review. Don't create a future immediately.",
+   "fixed": "Could you help me plan a full-screen player that improves audio playback and adds more playback actions, like a music app? First, add a maximize icon next to the playlist icon on the bottom play bar. Tapping it opens the full-screen player, which shows the full transcript of the audio, exactly the same as in the matching conversation in its topic. I should be able to keep working with the transcript there, just like in the conversation sections: select text to analyze it, or hover over or tap a word or phrase to see its pop-up card. The full-screen player is divided into two parts: the transcript at the top and the controls at the bottom, which combine the top player tools and the current bottom bar into one area. The controls should collapse while audio is playing, so I can read more of the transcript. It also needs an iPad landscape layout, split into left and right, like Apple Music on the iPad mini. First, please create a prototype so I can review the design. Don't build the feature yet.",
+   "zh": "你能帮我规划一个全屏播放器吗？它要提升音频播放体验，并像音乐 App 一样加入更多播放操作。首先，在底部播放栏的播放列表图标旁加一个最大化图标。点它就打开全屏播放器，里面显示这段音频的完整文稿，和对应话题里那段对话完全一样。在全屏播放器里我还能继续用这份文稿，和在对话区一样：选中文字来分析，或者悬停/点击单词和短语查看弹出卡片。全屏播放器分成两部分：上面是文稿，下面是控制区，把原来顶部的播放工具和现在的底部播放栏合并成一个区域。播放时控制区要能收起来，这样我能读到更多文稿。它还需要支持 iPad 横屏布局，分成左右两栏，像 iPad mini 上的 Apple Music。请先做一个原型让我审一下设计，先不要开发这个功能。",
+   "best": {
+    "en": "Can you help me plan a full-screen player, like Apple Music's Now Playing screen? Add an expand icon next to the playlist icon on the bottom bar. Tapping it opens a full-screen view: the transcript on top, working exactly like the conversation view (select to analyze, tap or hover for word cards), and all the playback controls combined at the bottom. The controls should collapse while it plays so more of the transcript fits. On iPad in landscape, split it left and right, like Apple Music on the iPad mini. Just make a prototype for me to review first; don't build it yet.",
+    "zh": "你能帮我规划一个全屏播放器吗？类似 Apple Music 的“正在播放”页面。在底部栏的播放列表图标旁加一个展开图标。点它打开全屏视图：上面是文稿，用法和对话页完全一样（选中就能分析，点击或悬停看单词卡片），下面是合并后的全部播放控制。播放时控制区收起来，让文稿显示得更多。iPad 横屏时左右分栏，像 iPad mini 上的 Apple Music。先做个原型给我审，先别开发。",
+    "note": "It names the screen everyone knows (Now Playing), gives the layout in one sentence, and puts the key limit (prototype only) at the end in plain words.",
+    "notez": "用大家都熟悉的“Now Playing”页面来指代，一句话讲清布局，最后用简单的话说出关键限制（只做原型）。"
+   },
+   "fixes": [
+    {
+     "bad": "help me in plan",
+     "good": "help me plan",
+     "at": "help me plan",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "After \"help me\", use the base verb: help me plan, help me fix. No \"in\" and no \"to\" is needed.",
+     "zh": "help me 后面直接接动词原形：help me plan、help me fix。不用加 in，也不用加 to。"
+    },
+    {
+     "bad": "play living room",
+     "good": "full-screen player",
+     "at": "full-screen player",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "A \"living room\" is the room in a home with the sofa and TV. For an app screen that fills the display, say \"full-screen player\" or \"Now Playing screen\".",
+     "zh": "living room 是家里放沙发和电视的客厅。占满屏幕的播放页面要说 full-screen player 或 Now Playing screen。"
+    },
+    {
+     "bad": "playing a music",
+     "good": "like a music app",
+     "at": "like a music app",
+     "tag": "Article",
+     "tagz": "冠词",
+     "en": "\"Music\" is uncountable, so never \"a music\". You meant an app that plays music, so say \"like a music app\".",
+     "zh": "music 是不可数名词，不能说 a music。你想说的是播放音乐的 App，所以说 like a music app。"
+    },
+    {
+     "bad": "maximum button icon",
+     "good": "maximize icon",
+     "at": "maximize icon",
+     "tag": "Word form",
+     "tagz": "词形",
+     "en": "\"Maximum\" is a noun or adjective (the largest amount). The action of making a window full size is the verb \"maximize\": a maximize icon. \"Button icon\" repeats itself; \"icon\" or \"button\" is enough.",
+     "zh": "maximum 是名词或形容词（最大量）。把窗口变成全屏的动作是动词 maximize：a maximize icon。button icon 重复了，说 icon 或 button 一个就够。"
+    },
+    {
+     "bad": "button play bar",
+     "good": "bottom play bar",
+     "at": "bottom play bar",
+     "tag": "Spelling",
+     "tagz": "拼写",
+     "en": "\"Button\" (按钮) and \"bottom\" (底部) sound alike; here you mean the bar at the bottom. Same kind of slip at the end: \"future\" (未来) should be \"feature\" (功能).",
+     "zh": "button（按钮）和 bottom（底部）发音相近；这里指底部的栏。结尾也有同样的错：future（未来）应该是 feature（功能）。"
+    },
+    {
+     "bad": "sent to the corresponding",
+     "good": "exactly the same as in the matching",
+     "at": "exactly the same as in the matching",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Sent to\" means delivered to someone. To say two things look identical, use \"the same as\". It also reads as a voice-typing slip: check dictated text before sending.",
+     "zh": "sent to 是“发送给”。要说两个东西一模一样，用 the same as。这也像是语音输入出的错：语音打字后发之前要检查一遍。"
+    },
+    {
+     "bad": "to analysis",
+     "good": "to analyze",
+     "at": "to analyze",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "After \"to\" (for a purpose) you need a verb: to analyze. \"Analysis\" is the noun: run an analysis.",
+     "zh": "表示目的的 to 后面要接动词：to analyze。analysis 是名词：run an analysis。"
+    },
+    {
+     "bad": "for user can read",
+     "good": "so I can read",
+     "at": "so I can read",
+     "tag": "Conjunction",
+     "tagz": "连词",
+     "en": "\"For\" can't introduce a clause with a subject and verb. Use \"so (that)\" + clause: so I can read more. \"User\" also needs an article: the user.",
+     "zh": "for 后面不能接“主语+动词”的从句。用 so (that) + 从句：so I can read more。user 前面也要加冠词：the user。"
+    }
+   ],
+   "px": [
+    {
+     "p": "full-screen player",
+     "zh": "全屏播放器",
+     "note": "The usual name for a player view that fills the whole screen.",
+     "notez": "占满整个屏幕的播放界面的常用叫法。",
+     "ctx": "The new view that opens from the maximize icon.",
+     "ctxz": "点最大化图标后打开的新页面。",
+     "ex": "Swipe down to close the full-screen player.",
+     "exz": "向下滑动关闭全屏播放器。",
+     "alt": [
+      [
+       "Now Playing screen",
+       "Apple style",
+       "正在播放页面"
+      ],
+      [
+       "expanded player",
+       "neutral",
+       "展开的播放器"
+      ]
+     ]
+    },
+    {
+     "p": "help me plan",
+     "zh": "帮我规划",
+     "note": "help + someone + base verb, no \"to\" needed.",
+     "notez": "help + 人 + 动词原形，不需要 to。",
+     "ctx": "Asking Claude to think through the design with you.",
+     "ctxz": "请 Claude 和你一起想设计。",
+     "ex": "Can you help me plan the migration to the new API?",
+     "exz": "你能帮我规划迁移到新 API 的方案吗？",
+     "alt": [
+      [
+       "help me design",
+       "neutral",
+       "帮我设计"
+      ],
+      [
+       "help me think through",
+       "casual",
+       "帮我想清楚"
+      ]
+     ]
+    },
+    {
+     "p": "playback",
+     "zh": "播放（名词）",
+     "note": "The noun for playing audio or video: playback speed, playback controls.",
+     "notez": "播放音视频的名词：playback speed、playback controls。",
+     "ctx": "Everything about how the audio plays.",
+     "ctxz": "和音频怎么播放相关的一切。",
+     "ex": "Playback stops when the app goes to the background.",
+     "exz": "App 进入后台时播放就停了。",
+     "alt": [
+      [
+       "audio playing",
+       "plain",
+       "音频播放"
+      ]
+     ],
+     "tip": "Write it as one word: playback, not play back (that is the verb).",
+     "tipz": "名词写成一个词 playback；分开写 play back 是动词。"
+    },
+    {
+     "p": "exactly the same as",
+     "zh": "和……完全一样",
+     "note": "Stronger than \"the same as\"; use it when nothing may differ.",
+     "notez": "比 the same as 更强调，表示一点都不能差。",
+     "ctx": "The transcript must match the one in the conversation.",
+     "ctxz": "文稿要和对话里的那份完全一致。",
+     "ex": "The exported file should look exactly the same as the preview.",
+     "exz": "导出的文件应该和预览完全一样。",
+     "alt": [
+      [
+       "identical to",
+       "formal",
+       "与……相同"
+      ],
+      [
+       "just like",
+       "casual",
+       "就像"
+      ]
+     ]
+    },
+    {
+     "p": "pop-up card",
+     "zh": "弹出卡片",
+     "note": "A small card that appears over the page when you tap or hover.",
+     "notez": "点击或悬停时浮在页面上的小卡片。",
+     "ctx": "The word card you see when you tap a word.",
+     "ctxz": "点单词时出现的单词卡片。",
+     "ex": "Hover over a word to see its pop-up card.",
+     "exz": "把鼠标悬停在单词上查看它的弹出卡片。",
+     "alt": [
+      [
+       "popover",
+       "UI term",
+       "弹出层"
+      ],
+      [
+       "tooltip",
+       "smaller",
+       "提示框"
+      ]
+     ]
+    },
+    {
+     "p": "is divided into",
+     "zh": "被分成",
+     "note": "X is divided into two parts: a passive form, so it needs \"is\".",
+     "notez": "X is divided into two parts：被动语态，必须有 is。",
+     "ctx": "How the full-screen player is laid out.",
+     "ctxz": "全屏播放器的布局方式。",
+     "ex": "The settings page is divided into three tabs.",
+     "exz": "设置页分成三个标签页。",
+     "alt": [
+      [
+       "is split into",
+       "neutral",
+       "被分成"
+      ],
+      [
+       "has two parts",
+       "plain",
+       "有两部分"
+      ]
+     ]
+    },
+    {
+     "p": "collapse",
+     "zh": "收起；折叠",
+     "note": "In UI, a panel collapses (gets smaller or hides) and expands (opens again).",
+     "notez": "在界面里，面板 collapse 是收起，expand 是展开。",
+     "ctx": "The controls get smaller so the text has more room.",
+     "ctxz": "控制区变小，给文字更多空间。",
+     "ex": "Collapse the sidebar to see more of the code.",
+     "exz": "收起侧边栏，就能看到更多代码。",
+     "alt": [
+      [
+       "minimize",
+       "neutral",
+       "最小化"
+      ],
+      [
+       "hide",
+       "plain",
+       "隐藏"
+      ]
+     ]
+    },
+    {
+     "p": "landscape",
+     "zh": "横屏",
+     "note": "Landscape = wider than tall; portrait = taller than wide.",
+     "notez": "landscape 是横向（宽大于高）；portrait 是竖向。",
+     "ctx": "The iPad held sideways.",
+     "ctxz": "iPad 横着拿的时候。",
+     "ex": "The video app switches to landscape automatically.",
+     "exz": "这个视频 App 会自动切到横屏。",
+     "alt": [
+      [
+       "horizontal",
+       "plain",
+       "横向的"
+      ],
+      [
+       "sideways",
+       "casual",
+       "横着"
+      ]
+     ],
+     "tip": "\"Horizontal layout\" is understood, but designers and Apple say \"landscape\".",
+     "tipz": "horizontal layout 也能懂，但设计师和苹果都说 landscape。"
+    },
+    {
+     "p": "Now Playing screen",
+     "zh": "“正在播放”页面",
+     "note": "Apple's name for the big player screen; most people know it.",
+     "notez": "苹果对大播放页面的叫法，大多数人都知道。",
+     "ctx": "The look you want to copy.",
+     "ctxz": "你想参考的样子。",
+     "ex": "Tap the mini player to open the Now Playing screen.",
+     "exz": "点迷你播放器打开“正在播放”页面。",
+     "alt": [
+      [
+       "full-screen player",
+       "neutral",
+       "全屏播放器"
+      ]
+     ]
+    },
+    {
+     "p": "don't build it yet",
+     "zh": "先别开发",
+     "note": "\"Yet\" says you will build it later, just not now.",
+     "notez": "yet 表示以后会做，只是现在不做。",
+     "ctx": "You only want a design to review first.",
+     "ctxz": "你只想先看设计。",
+     "ex": "Write the plan, but don't build it yet.",
+     "exz": "先写方案，但先别开发。",
+     "alt": [
+      [
+       "hold off on building it",
+       "natural",
+       "先缓一缓开发"
+      ],
+      [
+       "design only for now",
+       "short",
+       "目前只做设计"
+      ]
+     ]
+    },
+    {
+     "p": "mock it up",
+     "zh": "做个样稿",
+     "note": "To mock something up is to make a quick visual draft of it.",
+     "notez": "mock something up 是快速做一个视觉草稿。",
+     "ctx": "Make a quick design before any code.",
+     "ctxz": "写代码前先快速做个设计。",
+     "ex": "Can you mock it up in Figma first?",
+     "exz": "你能先在 Figma 里做个样稿吗？",
+     "alt": [
+      [
+       "sketch it out",
+       "casual",
+       "画个草图"
+      ],
+      [
+       "make a mockup",
+       "neutral",
+       "做个模型稿"
+      ]
+     ]
+    },
+    {
+     "p": "put together",
+     "zh": "做出来；整理出",
+     "note": "Put together = make something from parts, often quickly.",
+     "notez": "put together 指把东西拼起来做成，常带“快速”的意思。",
+     "ctx": "Make the prototype.",
+     "ctxz": "做出原型。",
+     "ex": "I'll put together a short demo for Friday.",
+     "exz": "我周五前做一个简短的演示。",
+     "alt": [
+      [
+       "create",
+       "neutral",
+       "创建"
+      ],
+      [
+       "whip up",
+       "very casual",
+       "快速弄一个"
+      ]
+     ]
+    },
+    {
+     "p": "kind of like",
+     "zh": "有点像",
+     "note": "A casual way to compare without saying it's exactly the same.",
+     "notez": "口语里用来做比较，不说完全一样。",
+     "ctx": "Your idea is similar to Apple Music.",
+     "ctxz": "你的想法和 Apple Music 类似。",
+     "ex": "It works kind of like a to-do list, but for audio.",
+     "exz": "它有点像待办清单，只不过是给音频用的。",
+     "alt": [
+      [
+       "similar to",
+       "neutral",
+       "类似于"
+      ],
+      [
+       "a bit like",
+       "casual",
+       "有点像"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "Prototype only, no implementation: a full-screen Now Playing view opened from a new expand icon next to the playlist icon. Top: the full transcript, with the same text selection and word pop-ups as the conversation view. Bottom: one merged control area that can collapse during playback. iPad landscape: two columns, like Apple Music.",
+     "zh": "只做原型、不实现：从播放列表图标旁的新展开图标打开一个全屏“正在播放”页面。上方：完整文稿，选中文字和单词弹窗跟对话页一样。下方：合并后的控制区，播放时可收起。iPad 横屏：两栏，像 Apple Music。",
+     "use": "A clear spec for an AI coding agent.",
+     "usez": "给 AI 编程助手的清晰需求。"
+    },
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Let's design a full-screen player: an expand button next to the playlist button, the transcript on top and all the controls at the bottom. Can you mock it up first so I can review it?",
+     "zh": "我们来设计一个全屏播放器：播放列表按钮旁加一个展开按钮，上面是文稿，下面是全部控制。能先做个样稿让我看看吗？",
+     "use": "The short version, when the other person knows the app.",
+     "usez": "对方熟悉这个 App 时的简短版本。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Before we build anything, could you put together a prototype of a full-screen player so I can review the design?",
+     "zh": "在开发之前，你能做一个全屏播放器的原型让我审一下设计吗？",
+     "use": "Asking a designer or a colleague for a favor.",
+     "usez": "请设计师或同事帮忙时用。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随口聊",
+     "en": "Hey, I'm thinking about a full-screen player, kind of like Apple Music. Could you whip up a quick prototype before we build anything?",
+     "zh": "嘿，我在想做一个全屏播放器，有点像 Apple Music。开发前你能先快速弄个原型吗？",
+     "use": "A quick message to a teammate in Slack.",
+     "usez": "在 Slack 上给队友发的快速消息。"
+    },
+    {
+     "label": "Layout only",
+     "labelz": "只讲布局",
+     "en": "In portrait, the transcript fills the top and the controls sit at the bottom; in iPad landscape, the controls move to the left and the transcript scrolls on the right.",
+     "zh": "竖屏时文稿占上方，控制区在底部；iPad 横屏时控制区移到左边，文稿在右边滚动。",
+     "use": "When you only need to explain the layout.",
+     "usez": "只需要说明布局时用。"
+    },
+    {
+     "label": "Question form",
+     "labelz": "提问式",
+     "en": "What would a full-screen player look like if we merged both control bars and gave the transcript most of the screen?",
+     "zh": "如果把两个控制栏合并，把屏幕大部分留给文稿，全屏播放器会是什么样？",
+     "use": "Opening a design discussion instead of giving an order.",
+     "usez": "想开启设计讨论，而不是下指令时用。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Tapping X opens Y, which shows Z.",
+     "zh": "点 X 会打开 Y，Y 里显示 Z。",
+     "ex": "Tapping the bell opens the inbox, which shows your latest alerts.",
+     "exz": "点铃铛会打开收件箱，里面显示你最新的提醒。"
+    },
+    {
+     "p": "X should [do A] while [B], so I can [C].",
+     "zh": "X 应该在 B 的时候做 A，这样我就能 C。",
+     "ex": "The toolbar should hide while I scroll, so I can see more of the page.",
+     "exz": "滚动时工具栏应该隐藏，这样我能看到更多页面内容。"
+    },
+    {
+     "p": "Just [do A] first; don't [do B] yet.",
+     "zh": "先只做 A，B 先别做。",
+     "ex": "Just write the tests first; don't change the code yet.",
+     "exz": "先只写测试，代码先别改。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Missing verb: \"The living room structure render layout divided into…\" has no main verb; it needs \"is divided into\". \"The living room render split into…\" is the same.",
+     "zh": "缺少谓语动词：The living room structure render layout divided into… 没有主要动词，要用 is divided into。The living room render split into… 也一样。"
+    },
+    {
+     "en": "Noun or adjective where a verb is needed: \"to analysis\" → to analyze, \"maximum\" → maximize, \"help me in plan\" → help me plan (fixes 1, 4, 7).",
+     "zh": "该用动词的地方用了名词或形容词：to analysis → to analyze，maximum → maximize，help me in plan → help me plan（修改 1、4、7）。"
+    },
+    {
+     "en": "Long chains of nouns and run-on sentences (\"the action tools buttons that combine the top playing tools and the current bottom playing tools into one section area\"). Split long ideas into short sentences with one point each.",
+     "zh": "名词堆叠和长句连写（the action tools buttons that combine… into one section area）。把长的想法拆成几个短句，每句只讲一点。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "Your plan was clear and well ordered: entry button first, then the layout, the collapse behavior, the iPad landscape version, and finally \"prototype only\". That order is exactly right for a request like this.",
+     "zh": "你的计划很清楚，顺序也好：先说入口按钮，再说布局、收起行为、iPad 横屏版本，最后说“只做原型”。这种请求就该按这个顺序讲。"
+    },
+    {
+     "ok": false,
+     "en": "Several words look like voice-typing slips (living room, sent to, editor, Styles, future). They change the meaning, so reread dictated text before you send it.",
+     "zh": "好几个词像是语音输入的错（living room、sent to、editor、Styles、future）。它们会改变意思，所以语音输入后发出前要再读一遍。"
+    },
+    {
+     "ok": false,
+     "en": "\"We can continue to edit the transcription\" was read as \"keep working with the transcript\" (select, analyze, word cards), because the next sentence lists those actions. If you really mean typing changes into the text, say \"edit the text of the transcript\".",
+     "zh": "We can continue to edit the transcription 按“继续使用文稿”（选中、分析、单词卡片）来理解，因为下一句列的就是这些操作。如果你真的是指修改文稿文字，要说 edit the text of the transcript。"
+    },
+    {
+     "ok": false,
+     "en": "\"Firstly\" appears twice in two sentences. In a request, one plain \"First,\" is enough, and \"let me review\" works better as \"so I can review it\".",
+     "zh": "Firstly 在两句里出现了两次。请求里用一次简单的 First 就够了；let me review 改成 so I can review it 更顺。"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-17-2",
+   "src": "chat/2026-12-17-2",
+   "g": "dev-requests",
+   "date": "2026-12-17",
+   "ctx": "Asking for the full-screen player to match the page's transcript",
+   "ctxz": "要求全屏播放器和页面上的文稿保持一致",
+   "reg": "Instruction · AI agent",
+   "orig": "The play living room content styles and content conversation text editor behavior sent to the corresponding original transcription content operation behavior. so I can more easily smoother to read and understand the content when open in the play in room.",
+   "fixed": "In the full-screen player, the content styles and text interactions should be the same as in the original transcript, so I can read and understand the content more easily when I open the player.",
+   "zh": "在全屏播放器里，内容的样式和文字交互应该和原来的文稿一样，这样我打开播放器时能更轻松地阅读和理解内容。",
+   "best": {
+    "en": "Make the full-screen player look and work exactly like the original transcript on the page, so it's easier to read and follow.",
+    "zh": "让全屏播放器的样子和用法跟页面上的原文稿完全一样，这样更容易阅读和跟读。",
+    "note": "\"Look and work\" covers both styles and behavior in three short words, and \"exactly like\" says nothing should differ.",
+    "notez": "look and work 三个词就同时说了样式和行为，exactly like 表示一点都不能不同。"
+   },
+   "fixes": [
+    {
+     "bad": "The play living room",
+     "good": "In the full-screen player",
+     "at": "In the full-screen player",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "A \"living room\" is a room in a home. The screen you mean is the \"full-screen player\". \"In …\" also tells the reader where the rule applies.",
+     "zh": "living room 是家里的客厅。你指的页面是 full-screen player。用 In … 开头还能说明这条规则用在哪里。"
+    },
+    {
+     "bad": "content conversation text editor behavior",
+     "good": "text interactions",
+     "at": "text interactions",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "An \"editor\" is a tool for changing text. Tapping words and selecting text are \"interactions\". Four nouns in a row are also hard to follow.",
+     "zh": "editor 是修改文字的工具。点单词、选文字这些叫 interactions（交互）。四个名词连在一起也很难读懂。"
+    },
+    {
+     "bad": "sent to the corresponding",
+     "good": "should be the same as in",
+     "at": "should be the same as in",
+     "tag": "Missing verb",
+     "tagz": "缺少谓语",
+     "en": "The first sentence had no main verb. \"Should be the same as\" gives it one and says what you want. \"Sent to\" (发送给) looks like a voice-typing slip.",
+     "zh": "第一句没有主要动词。should be the same as 补上了动词，也说清了你的要求。sent to（发送给）像是语音输入的错。"
+    },
+    {
+     "bad": "original transcription content operation behavior",
+     "good": "the original transcript",
+     "at": "the original transcript",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "A \"transcript\" is the written text; \"transcription\" is the act of writing it down. \"Content operation behavior\" adds nouns but no meaning.",
+     "zh": "transcript 是写下来的文本；transcription 是转写这个过程。content operation behavior 只是堆名词，没增加意思。"
+    },
+    {
+     "bad": ". so",
+     "good": ", so",
+     "at": ", so",
+     "tag": "Punctuation",
+     "tagz": "标点",
+     "en": "\"So I can …\" finishes the same sentence, so join it with a comma. A new sentence would also need a capital letter.",
+     "zh": "so I can … 是同一个句子的后半部分，要用逗号连接。如果是新句子，开头也要大写。"
+    },
+    {
+     "bad": "more easily smoother",
+     "good": "more easily",
+     "at": "more easily",
+     "tag": "Word form",
+     "tagz": "词形",
+     "en": "Use one comparison: \"more easily\" or \"more smoothly\". \"Smoother\" is an adjective and can't describe the verb \"read\".",
+     "zh": "只用一个比较：more easily 或 more smoothly。smoother 是形容词，不能修饰动词 read。"
+    },
+    {
+     "bad": "when open in the play in room",
+     "good": "when I open the player",
+     "at": "when I open the player",
+     "tag": "Missing subject",
+     "tagz": "缺少主语",
+     "en": "\"Open\" needs a subject: who opens it? \"When I open the player\".",
+     "zh": "open 需要主语：谁打开？when I open the player。"
+    }
+   ],
+   "px": [
+    {
+     "p": "full-screen player",
+     "zh": "全屏播放器",
+     "note": "The usual name for a player view that fills the whole screen.",
+     "notez": "占满整个屏幕的播放界面的常用叫法。",
+     "ctx": "The new view you are designing.",
+     "ctxz": "你正在设计的新页面。",
+     "ex": "The full-screen player hides the browser bars.",
+     "exz": "全屏播放器会隐藏浏览器的工具栏。",
+     "alt": [
+      [
+       "Now Playing screen",
+       "Apple style",
+       "正在播放页面"
+      ],
+      [
+       "expanded player",
+       "neutral",
+       "展开的播放器"
+      ]
+     ]
+    },
+    {
+     "p": "text interactions",
+     "zh": "文字交互",
+     "note": "Everything a user does with text: tap, hover, select.",
+     "notez": "用户对文字的各种操作：点击、悬停、选中。",
+     "ctx": "Tapping words for cards and selecting text to analyze.",
+     "ctxz": "点单词看卡片、选文字做分析。",
+     "ex": "Keep the text interactions the same on phone and desktop.",
+     "exz": "手机和电脑上的文字交互要保持一致。",
+     "alt": [
+      [
+       "tap and select behavior",
+       "plain",
+       "点击和选择的行为"
+      ],
+      [
+       "interactions",
+       "short",
+       "交互"
+      ]
+     ]
+    },
+    {
+     "p": "the same as",
+     "zh": "和……一样",
+     "note": "Use \"the same as\", never \"the same like\".",
+     "notez": "要说 the same as，不要说 the same like。",
+     "ctx": "The player must match the transcript on the page.",
+     "ctxz": "播放器要和页面上的文稿一致。",
+     "ex": "The mobile menu should be the same as the desktop one.",
+     "exz": "手机菜单应该和电脑版一样。",
+     "alt": [
+      [
+       "identical to",
+       "formal",
+       "与……相同"
+      ],
+      [
+       "just like",
+       "casual",
+       "就像"
+      ]
+     ],
+     "tip": "\"Same\" almost always takes \"the\" and \"as\": the same as.",
+     "tipz": "same 几乎总要配 the 和 as：the same as。"
+    },
+    {
+     "p": "original transcript",
+     "zh": "原文稿",
+     "note": "The text version of audio, as it first appears on the page.",
+     "notez": "音频的文字版本，指页面上原有的那份。",
+     "ctx": "The essay text in the unit page.",
+     "ctxz": "单元页面上的范文文本。",
+     "ex": "Compare the subtitles with the original transcript.",
+     "exz": "把字幕和原文稿对比一下。",
+     "alt": [
+      [
+       "source text",
+       "neutral",
+       "原文"
+      ],
+      [
+       "the transcript on the page",
+       "plain",
+       "页面上的文稿"
+      ]
+     ],
+     "tip": "transcript = the text; transcription = writing it down.",
+     "tipz": "transcript 是文本；transcription 是转写这个过程。"
+    },
+    {
+     "p": "more easily",
+     "zh": "更容易地",
+     "note": "The comparative of the adverb \"easily\"; it describes a verb.",
+     "notez": "副词 easily 的比较级，用来修饰动词。",
+     "ctx": "Reading in the player should take less effort.",
+     "ctxz": "在播放器里读起来更省力。",
+     "ex": "With a bigger font I can read the code more easily.",
+     "exz": "字大一点，我读代码更轻松。",
+     "alt": [
+      [
+       "with less effort",
+       "neutral",
+       "更省力"
+      ],
+      [
+       "more smoothly",
+       "neutral",
+       "更顺畅"
+      ]
+     ]
+    },
+    {
+     "p": "look and work",
+     "zh": "外观和用法",
+     "note": "A short pair for both appearance and behavior.",
+     "notez": "一个短搭配，同时指外观和行为。",
+     "ctx": "Both the styles and the tap behavior.",
+     "ctxz": "既指样式也指点击行为。",
+     "ex": "The new button should look and work like the old one.",
+     "exz": "新按钮的样子和用法要和旧的一样。",
+     "alt": [
+      [
+       "look and behave",
+       "neutral",
+       "样子和行为"
+      ],
+      [
+       "styles and behavior",
+       "technical",
+       "样式和行为"
+      ]
+     ]
+    },
+    {
+     "p": "exactly like",
+     "zh": "完全像……",
+     "note": "Stronger than \"like\": nothing may differ.",
+     "notez": "比 like 更强调：一点都不能不同。",
+     "ctx": "No difference from the page's transcript.",
+     "ctxz": "和页面上的文稿没有任何差别。",
+     "ex": "The export should look exactly like the preview.",
+     "exz": "导出的文件要和预览完全一样。",
+     "alt": [
+      [
+       "exactly the same as",
+       "neutral",
+       "完全一样"
+      ],
+      [
+       "identical to",
+       "formal",
+       "相同"
+      ]
+     ]
+    },
+    {
+     "p": "easier to read and follow",
+     "zh": "更容易阅读和跟读",
+     "note": "\"Follow\" a text = keep up with it as audio plays.",
+     "notez": "follow a text 指随着音频跟着读。",
+     "ctx": "Reading along while the essay plays.",
+     "ctxz": "边播放边跟着读。",
+     "ex": "Short lines make subtitles easier to read and follow.",
+     "exz": "短行让字幕更容易阅读和跟上。",
+     "alt": [
+      [
+       "easier to keep up with",
+       "casual",
+       "更容易跟上"
+      ],
+      [
+       "more readable",
+       "neutral",
+       "更易读"
+      ]
+     ]
+    },
+    {
+     "p": "behave just like",
+     "zh": "表现得和……一样",
+     "note": "\"Behave\" is for how software reacts when you use it.",
+     "notez": "behave 用来说软件被使用时怎么反应。",
+     "ctx": "Tapping and selecting should work as on the page.",
+     "ctxz": "点击和选择要和页面上一样。",
+     "ex": "The preview should behave just like the live site.",
+     "exz": "预览的表现应该和正式站点一样。",
+     "alt": [
+      [
+       "work the same way as",
+       "plain",
+       "用法一样"
+      ],
+      [
+       "act like",
+       "casual",
+       "像……一样"
+      ]
+     ]
+    },
+    {
+     "p": "Reuse",
+     "zh": "复用",
+     "note": "To use the same code or design again instead of building it twice.",
+     "notez": "把同一份代码或设计再用一次，而不是重做。",
+     "ctx": "Use the page's existing styles in the player.",
+     "ctxz": "在播放器里直接用页面现有的样式。",
+     "ex": "Reuse the card component instead of copying it.",
+     "exz": "复用卡片组件，别复制一份。",
+     "alt": [
+      [
+       "share",
+       "neutral",
+       "共用"
+      ],
+      [
+       "use the same",
+       "plain",
+       "用同样的"
+      ]
+     ]
+    },
+    {
+     "p": "tap behavior",
+     "zh": "点击行为",
+     "note": "What happens when you tap something on a touch screen.",
+     "notez": "在触屏上点一下时会发生什么。",
+     "ctx": "Tapping a word opens its card.",
+     "ctxz": "点单词就打开它的卡片。",
+     "ex": "The tap behavior is different on iPad.",
+     "exz": "iPad 上的点击行为不一样。",
+     "alt": [
+      [
+       "what happens on tap",
+       "plain",
+       "点了会怎样"
+      ],
+      [
+       "touch interaction",
+       "technical",
+       "触摸交互"
+      ]
+     ]
+    },
+    {
+     "p": "way easier",
+     "zh": "容易得多",
+     "note": "\"Way\" + comparative is a casual \"much\".",
+     "notez": "way + 比较级是口语里的 much。",
+     "ctx": "Much easier to read.",
+     "ctxz": "读起来容易得多。",
+     "ex": "The new layout is way easier to use.",
+     "exz": "新布局用起来容易多了。",
+     "alt": [
+      [
+       "much easier",
+       "neutral",
+       "容易得多"
+      ],
+      [
+       "a lot easier",
+       "casual",
+       "简单多了"
+      ]
+     ],
+     "tip": "Use \"way\" this way only in casual chat, not in IELTS writing.",
+     "tipz": "way 这样用只适合聊天，雅思写作里不要用。"
+    },
+    {
+     "p": "match",
+     "zh": "与……一致",
+     "note": "X matches Y = X is the same as Y in style or content.",
+     "notez": "X matches Y 指 X 在样式或内容上和 Y 一致。",
+     "ctx": "The player should look the same as the transcript.",
+     "ctxz": "播放器要和文稿看起来一样。",
+     "ex": "Make the icon colors match the brand colors.",
+     "exz": "让图标颜色和品牌色一致。",
+     "alt": [
+      [
+       "be consistent with",
+       "formal",
+       "与……保持一致"
+      ],
+      [
+       "line up with",
+       "casual",
+       "对得上"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "The full-screen player should look and behave just like the transcript on the page.",
+     "zh": "全屏播放器的样子和表现应该和页面上的文稿一样。",
+     "use": "A short, clear instruction.",
+     "usez": "简短清楚的指令。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "Reuse the page's transcript styles and interactions (word pop-ups, text selection, section analysis) in the full-screen player.",
+     "zh": "在全屏播放器里复用页面文稿的样式和交互（单词弹窗、选中文字、段落分析）。",
+     "use": "A precise task for an AI coding agent.",
+     "usez": "给 AI 编程助手的精确任务。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you make the full-screen player match the original transcript's styles and interactions, so the content is easier to read and understand?",
+     "zh": "能不能让全屏播放器和原文稿的样式、交互保持一致，这样内容更容易阅读和理解？",
+     "use": "Asking a designer or a teammate.",
+     "usez": "请设计师或队友帮忙时用。"
+    },
+    {
+     "label": "Give the reason",
+     "labelz": "说明原因",
+     "en": "Please keep the same styles and tap behavior as the original transcript; it makes reading in the full-screen player much easier.",
+     "zh": "请保持和原文稿一样的样式和点击行为，这样在全屏播放器里阅读会轻松很多。",
+     "use": "When you want them to know why it matters.",
+     "usez": "想让对方知道为什么重要时用。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随口聊",
+     "en": "Can the full-screen view just copy how the transcript looks and works on the page? It'd be way easier to read.",
+     "zh": "全屏页面能不能直接照搬页面上文稿的样子和用法？那样读起来会容易得多。",
+     "use": "A quick Slack message.",
+     "usez": "Slack 上的快速消息。"
+    },
+    {
+     "label": "Short feedback",
+     "labelz": "简短反馈",
+     "en": "Same look, same interactions as the original transcript, please.",
+     "zh": "请和原文稿保持一样的样子、一样的交互。",
+     "use": "A one-line review comment.",
+     "usez": "一行的评审意见。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "X should be the same as Y, so I can Z.",
+     "zh": "X 应该和 Y 一样，这样我就能 Z。",
+     "ex": "The test data should be the same as production, so I can trust the results.",
+     "exz": "测试数据应该和生产环境一样，这样我才能相信结果。"
+    },
+    {
+     "p": "Make X look and work exactly like Y.",
+     "zh": "让 X 的样子和用法和 Y 完全一样。",
+     "ex": "Make the dark theme look and work exactly like the light one.",
+     "exz": "让深色主题的样子和用法和浅色主题完全一样。"
+    },
+    {
+     "p": "It's easier to [verb] when …",
+     "zh": "当……时更容易……",
+     "ex": "It's easier to review code when each change is small.",
+     "exz": "每次改动都很小的时候，代码更容易审。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Missing verb: the first sentence lists things but never says what should happen; add \"should be\" (fix 3).",
+     "zh": "缺少谓语：第一句列了一堆东西，却没说要怎样；要加 should be（修改 3）。"
+    },
+    {
+     "en": "Noun piles: \"content conversation text editor behavior\" and \"transcription content operation behavior\" (fixes 2, 4). Use one clear noun.",
+     "zh": "名词堆叠：content conversation text editor behavior 和 transcription content operation behavior（修改 2、4）。用一个清楚的名词就够了。"
+    },
+    {
+     "en": "Missing subject and double comparison: \"when open\" → when I open; \"more easily smoother\" → more easily (fixes 6, 7).",
+     "zh": "缺主语和重复比较：when open → when I open；more easily smoother → more easily（修改 6、7）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The purpose part, \"so I can read and understand the content\", is the right idea and the right pattern. It tells the reader why the change matters.",
+     "zh": "目的部分 so I can read and understand the content 思路和句型都对，告诉了对方这个改动为什么重要。"
+    },
+    {
+     "ok": false,
+     "en": "Same voice-typing slips as in your last card: \"living room\", \"sent to\", \"play in room\". Reread dictated text before sending.",
+     "zh": "和上一张卡片一样的语音输入错误：living room、sent to、play in room。语音输入后发出前要再读一遍。"
+    },
+    {
+     "ok": false,
+     "en": "\"Text editor behavior\" was read as the way you interact with text (tapping words, selecting), not editing it, because that is what your screenshots showed.",
+     "zh": "text editor behavior 按“和文字交互的方式”（点单词、选中文字）来理解，而不是编辑文字，因为你的截图展示的就是这些。"
+    }
+   ]
   }
  ],
  "sync": {
