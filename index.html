@@ -5965,8 +5965,11 @@ function fspMarks(){ const d=fspDur(); const tk=fsQ(".tks"), lb=fsQ(".fslab"), s
   lb.innerHTML=d>0?FSP.secs.map(s=>`<span style="left:${Math.min(s.t/d*100,88)}%">${esc(s.n)}</span>`).join(""):""; lb.hidden=!FSP.secs.length;
   sc.innerHTML=FSP.secs.length?`<span style="font:600 11px var(--f-mono);letter-spacing:.08em;color:var(--muted);padding:0 12px 2px">SECTIONS · 段落</span>`+FSP.secs.map((s,i)=>`<button type="button" data-fst="${s.t}"><i>${rlFmt(s.t)}</i>${esc(s.n)}</button>`).join(""):"" }
 function fspDur(){ const A=fsA(), m=gpMeta(FSP.id); return A&&isFinite(A.duration)&&A.duration>0?A.duration:(m&&m.dur)||0 }
+/* the time the bars show: the audio's, or a seek made before it could take one (§177) */
+function fspT(A){ const P=FSP.pt, c=A?(A.currentTime||0):0; if(!P) return c; if(P.id!==FSP.id){ FSP.pt=null; return c }
+  if(A&&(Math.abs(c-P.t)<1.5||(!A._fspw&&!A._want&&A.readyState>=1))){ FSP.pt=null; return c } return P.t }
 function fspPaint(){ if(!FSP.open) return; if(GP.id&&GP.id!==FSP.id&&!FSP.busy){ FSP.id=GP.id; FSP.uf=false; fspReturn(); fspLoad(GP.id) }
-  const A=fsA(), m=gpMeta(FSP.id)||{}, d=fspDur(), t=A?(A.currentTime||0):0, on=!!A&&auOn(A), pc=d>0?Math.min(100,t/d*100):0;
+  const A=fsA(), m=gpMeta(FSP.id)||{}, d=fspDur(), t=fspT(A), on=!!A&&auOn(A), pc=d>0?Math.min(100,t/d*100):0;
   FSX.classList.toggle("fsplay",on);
   fsQA(".fsti").forEach(e=>gpTxt(e,m.title||"")); gpTxt(fsQ(".fstt b"),m.title||""); gpTxt(fsQ(".fstt span"),m.sub||""); gpTxt(fsQ(".fscov small"),(m.sub||"").split(" · ")[0]); gpTxt(fsQ(".fscov span"),(m.sub||"").split(" · ").slice(1).join(" · ")||m.sub||"");
   fsQ(".fsseek .fl").style.width=pc+"%"; fsQ(".fsseek .kn").style.left=pc+"%"; fsQ(".fsthin i").style.width=pc+"%"; fsQ(".fsthin .kn").style.left=pc+"%"; fsQ(".fsthin").setAttribute("aria-valuenow",Math.round(pc)); fsQ(".fsseek").setAttribute("aria-valuenow",Math.round(pc));
@@ -5999,7 +6002,16 @@ function fspMenu(on,b,title,items){ if(!on){ FSM.hidden=true; return } FSM.inner
 FSM.addEventListener("click",e=>{ const b=e.target.closest("[data-fsm]"); if(!b) return; const it=FSM._it[+b.dataset.fsm]; FSM.hidden=true; it[2](); fspPaint() });
 document.addEventListener("pointerdown",e=>{ if(!FSM.hidden&&!FSM.contains(e.target)&&!e.target.closest("[data-fs=spd],[data-fs=sleep],[data-fs=more]")) FSM.hidden=true },true);
 function fspRate(r){ const P=FSP.P||fspPlayer(), s=P&&P.querySelector("select"); if(s&&[...s.options].some(o=>+o.value===r)){ s.value=String(r); s.dispatchEvent(new Event("change",{bubbles:true})) } const A=fsA(); if(A) A.playbackRate=r }
-function fspSeek(t){ const A=fsA()||(GP.id&&gpAudio(GP.id)); if(!A) return; try{ auBarSeek(A,Math.max(0,Math.min(fspDur()||1e9,t))) }catch(e){ A.currentTime=t } FSP.uf=false; fspPaint(); setTimeout(()=>fspFollow(true),60) }
+/* §177: seeking works before the audio has loaded. A plain audio element with no data yet ignores currentTime, and the
+   audio may not be the current one yet: keep the wanted time in FSP.pt (the bars show it), store it as the track's saved
+   position (AUPOS, which the page applies on loadedmetadata) and apply it ourselves when the metadata arrives. */
+function fspSeek(t){ const A=fsA()||(GP.id&&gpAudio(GP.id)); if(!A) return; t=Math.max(0,Math.min(fspDur()||1e9,t));
+  const cold=!A._want&&!(A.readyState>=1);
+  try{ auBarSeek(A,t) }catch(e){ try{ A.currentTime=t }catch(z){} }
+  if(cold||A!==fsA()){ FSP.pt={id:FSP.id,t}; try{ AUPOS.set(A._id,t,true) }catch(e){}
+    if(cold&&!A._fspw){ A._fspw=1; ETADD.call(A,"loadedmetadata",()=>{ A._fspw=0; const p=FSP.pt; if(p&&p.id===A._id){ try{ A.currentTime=p.t }catch(e){} } },{once:true}) } }
+  else FSP.pt=null;
+  FSP.uf=false; fspPaint(); setTimeout(()=>fspFollow(true),60) }
 function fspAct(k,b){ const A=fsA();
   if(k==="close") return fspClose();
   if(k==="go") return fspClose("go");
@@ -6007,7 +6019,7 @@ function fspAct(k,b){ const A=fsA();
   if(k==="pp"){ gpAct("pp"); FSP.uf=false; return setTimeout(fspPaint,30) }
   if(k==="prev"||k==="next") return gpAct(k);
   if(k==="rst"){ FSP.uf=false; if(A){ fspSeek(0); if(A.paused) gpAct("pp") } else { gpAct("pp"); setTimeout(()=>fspSeek(0),400) } return setTimeout(fspPaint,40) }   /* §170: back to 0:00 and play */
-  if(k==="b3"||k==="f3"){ if(A) fspSeek(A.currentTime+(k==="b3"?-3:3)); return }
+  if(k==="b3"||k==="f3"){ fspSeek(fspT(A)+(k==="b3"?-3:3)); return }
   if(k==="fol"){ const P=FSP.P||fspPlayer(), x=P&&P.querySelector(".rlfol"); if(x) x.click(); FSP.uf=false; fspPaint(); return fspFollow(true) }
   if(k==="back"){ FSP.uf=false; fspPaint(); return fspFollow(true) }
   if(k==="mode") return gpAct("mode");
@@ -7920,4 +7932,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 00a5cd89cfe1 -->
+<!-- shell ee36fd70b652 -->
