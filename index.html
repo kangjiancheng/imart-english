@@ -2724,7 +2724,7 @@ details.tcd.flash > summary{background:color-mix(in srgb,var(--accent) 12%,trans
 #gp.inrail .gprow > .gpmode{display:none}   /* §164: room for the title in the sidebar; play mode stays in the playlist panel and the full-screen player */
 body.fson{overflow:hidden}
 body.fson #gp,body.fson .totop{visibility:hidden}
-#fsp{position:fixed;inset:0;z-index:48;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"hd" "tx" "ct";background:var(--bg);color:var(--ink);font-family:var(--f-body);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);animation:fsup .32s cubic-bezier(.2,.8,.2,1)}
+#fsp{position:fixed;inset:0;z-index:48;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"hd" "tx";background:var(--bg);color:var(--ink);font-family:var(--f-body);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);animation:fsup .32s cubic-bezier(.2,.8,.2,1)}
 #fsp[hidden]{display:none}
 #fsp:focus{outline:none}
 @keyframes fsup{from{transform:translateY(40px);opacity:0}}
@@ -2787,21 +2787,21 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 .fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--fsctbg)}
 /* §168: the control area has its own soft ground — a light accent tint with a gentle top-to-bottom gradient — so it reads
    apart from the text, without floating */
-#fsp{--fsctbg:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,var(--bg)),color-mix(in srgb,var(--accent) 4%,var(--bg)) 70%)}
+#fsp{--fsctbg:var(--paper)}
 /* §169: Collapse / expand = a plain chevron on a small tab that sticks out ABOVE the panel's top edge at the right
    (same ground and hairline as the panel, no button border); it points down when open, up when collapsed */
-#fsp .fstog{position:absolute;right:26px;bottom:100%;width:60px;height:24px;margin-bottom:1px;padding:0;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 10%,var(--bg));display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:2}
+#fsp .fstog{position:absolute;right:26px;bottom:100%;width:60px;height:24px;margin-bottom:1px;padding:0;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-bottom:0;border-radius:12px 12px 0 0;background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:2}
 #fsp .fstog:hover{color:var(--accent)}
 #fsp .fstog svg{width:20px;height:20px;transition:transform .2s}
 #fsp.fscol .fstog svg{transform:rotate(180deg)}
 #fsp.fsL .fstog{display:none!important}
 #fsp:not(.fsL) .fsct{touch-action:none;z-index:3}
+#fsp .fstx{isolation:isolate}   /* §172: the ✨ layer inside the text stays under the floating card */
 /* §167: portrait controls = a flat bar in the layout's last row, drawn like the header (same ground, one hairline, square
    corners): the text ends above it and never runs under it */
-/* §171: portrait controls = a floating card pinned at the bottom: inset from the left, right and bottom edges (max
-   820 px wide, centred), rounded, soft shadow. It still sits in the layout's last grid row, so the text ends above it
-   and nothing shows under or beside it but the page ground */
-#fsp:not(.fsL) .fsct{gap:10px;position:relative;margin:8px max(14px,calc((100% - 820px)/2),env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,calc((100% - 820px)/2),env(safe-area-inset-left,0px));padding:14px 18px 12px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:22px;box-shadow:0 10px 30px -8px rgba(10,20,40,.22),0 2px 6px rgba(10,20,40,.06)}
+/* §172: portrait controls = a white card FLOATING OVER the text at the bottom, like the page's mini player (#gp): no band
+   or ground row around it, the text scrolls under it (FSTX bottom padding keeps the last line reachable) */
+#fsp:not(.fsL) .fsct{gap:10px;position:absolute;left:max(14px,calc((100% - 820px)/2),env(safe-area-inset-left,0px));right:max(14px,calc((100% - 820px)/2),env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 14px);margin:0;padding:14px 18px 12px;border:1px solid color-mix(in srgb,var(--line) 85%,transparent);border-radius:22px;background:color-mix(in srgb,var(--paper) 96%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 2px 6px rgba(10,20,40,.08),0 16px 40px -12px rgba(10,20,40,.42)}
 #fsp.fsL .fsct{border-right:1px solid var(--line);padding:12px 24px 20px;overflow:hidden}
 #fsp.fsL .fsmini,#fsp.fsL .fsthin{display:none!important}
 .fscov,.fssecs,.fsnext,.fsltop,.fsspc{display:none}
@@ -2887,7 +2887,7 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fspm .fsmh{font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);padding:6px 10px 2px}
 #fspm button[aria-checked=true]{color:var(--accent);font-weight:700}
 #fspm button[aria-checked=true]::after{content:"✓";margin-left:auto;padding-left:12px}
-@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{margin-left:8px;margin-right:8px;margin-bottom:max(8px,env(safe-area-inset-bottom,0px));padding-left:10px;padding-right:10px} #fsp.fscol:not(.fsL) .fsct{padding-left:6px;padding-right:6px} #fsp .fstog{right:20px} #fsp .fsedge span{display:none} #fsp .fsmini .fsm3,#fsp .fsmini .fsmode,#fsp .fsmini .fsspd,#fsp .fsmini [data-fs=go]{display:none} .fsmtime{flex:none;font-size:13px;padding-left:0} .fsmt2{margin-left:4px;padding-left:4px} #fsp .fsmini .fsb{width:38px} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini{justify-content:space-between} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
+@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);padding-left:10px;padding-right:10px} #fsp.fscol:not(.fsL) .fsct{padding-left:6px;padding-right:6px} #fsp .fstog{right:20px} #fsp .fsedge span{display:none} #fsp .fsmini .fsm3,#fsp .fsmini .fsmode,#fsp .fsmini .fsspd,#fsp .fsmini [data-fs=go]{display:none} .fsmtime{flex:none;font-size:13px;padding-left:0} .fsmt2{margin-left:4px;padding-left:4px} #fsp .fsmini .fsb{width:38px} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini{justify-content:space-between} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
 @media (prefers-reduced-motion:reduce){ #fsp{animation:none} }
 </style>
 
@@ -5935,7 +5935,9 @@ function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); f
 /* keep the open block when the page is rebuilt; close if the page now shows something else */
 { const R0=render; render=function(k){ if(!FSP.open||FSP.busy||!FSP.host) return R0(k); fspReturn(); const r=R0(k); const h=fspFind(FSP.id); if(h) fspAttach(h); else fspClose("nav"); return r } }
 function fspLayout(){ FSX.classList.toggle("fsL",FSLQ.matches); if(FSP.tab==="q"&&!FSLQ.matches){ FSP.tab="tr"; fsQ(".fsq").hidden=true; FSTX.style.visibility="" } FSX.classList.toggle("fsnoside",FSLQ.matches&&!FSP.side); FSX.classList.toggle("fscol",FSP.col); fspPad(); requestAnimationFrame(()=>requestAnimationFrame(()=>fspAm(true))) }
-function fspPad(){ FSTX.style.paddingBottom="40px"; fsQ(".fsback").style.bottom="16px"; requestAnimationFrame(()=>fspAm(true)) }
+/* §172: the card floats over the text: keep the last line able to scroll above it, and the Back-to-current pill above it */
+function fspOver(){ if(FSX.classList.contains("fsL")) return 0; const c=fsQ(".fsct").getBoundingClientRect(), b=FSTX.getBoundingClientRect(); return Math.max(0,Math.round(b.bottom-c.top)) }
+function fspPad(){ const h=fspOver(); FSTX.style.paddingBottom=(h+40)+"px"; fsQ(".fsback").style.bottom=(h+12)+"px"; requestAnimationFrame(()=>fspAm(true)) }
 /* §167: the Ask-history ✨ layer lives INSIDE the text scroller while the player is open (amPlace then uses FSTX's
    content coordinates), so the stars scroll with the words natively, like on the page, instead of being re-placed after
    every scroll (they used to jump). It goes back to <body> before FSTX is emptied and when the player closes. */
@@ -5953,7 +5955,7 @@ new ResizeObserver(()=>{ if(FSP.open) fspPad() }).observe(fsQ(".fsct"));
 { const so=window.scrollTo.bind(window), sb=window.scrollBy.bind(window); window.scrollTo=function(...a){ if(document.body.classList.contains("fson")) return; return so(...a) }; window.scrollBy=function(...a){ if(document.body.classList.contains("fson")) return; return sb(...a) } }
 /* follow along inside the overlay (the page's own Follow scrolls the window) */
 function fspFollow(now){ if(!FSP.open||!FSP.host) return; const A=fsA(), fol=fspFolOn(); if(!fol||(FSP.uf&&!now)) return; if(!now&&(!A||A.paused)) return;
-  const r=FSP.host.querySelector(".cl.now,.iseg.now"); if(!r) return; const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=0;
+  const r=FSP.host.querySelector(".cl.now,.iseg.now"); if(!r) return; const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=fspOver();
   if(!now&&y.top>=b.top+40&&y.top<=b.bottom-pad-140) return; FSP.prog=Date.now(); FSTX.scrollTo({top:Math.max(0,FSTX.scrollTop+y.top-b.top-Math.min(140,b.height*.16)),behavior:now||GPRM.matches?"auto":"smooth"}) }
 function fspFolOn(){ const P=FSP.P||fspPlayer(), b=P&&P.querySelector(".rlfol"); return b?b.getAttribute("aria-pressed")!=="false":true }
 const fspUser=()=>{ if(Date.now()-FSP.prog<700) return; const A=fsA(); if(A&&!A.paused&&fspFolOn()&&!FSP.uf){ FSP.uf=true; fspPaint() } };
@@ -7919,4 +7921,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 34b8b8ff1486 -->
+<!-- shell d35bb7572bd4 -->
