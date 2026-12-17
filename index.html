@@ -2724,8 +2724,7 @@ details.tcd.flash > summary{background:color-mix(in srgb,var(--accent) 12%,trans
 #gp.inrail .gprow > .gpmode{display:none}   /* §164: room for the title in the sidebar; play mode stays in the playlist panel and the full-screen player */
 body.fson{overflow:hidden}
 body.fson #gp,body.fson .totop{visibility:hidden}
-body.fson .amlay{z-index:49}
-#fsp{position:fixed;inset:0;z-index:48;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"hd" "tx";background:var(--bg);color:var(--ink);font-family:var(--f-body);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);animation:fsup .32s cubic-bezier(.2,.8,.2,1)}
+#fsp{position:fixed;inset:0;z-index:48;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"hd" "tx" "ct";background:var(--bg);color:var(--ink);font-family:var(--f-body);padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);animation:fsup .32s cubic-bezier(.2,.8,.2,1)}
 #fsp[hidden]{display:none}
 #fsp:focus{outline:none}
 @keyframes fsup{from{transform:translateY(40px);opacity:0}}
@@ -2785,14 +2784,12 @@ body.fson .amlay{z-index:49}
 .fsback{position:absolute;right:18px;bottom:16px;z-index:4;border:0;background:var(--ink);color:var(--bg)!important;border-radius:999px;padding:0 16px;height:40px;font:600 13px var(--f-mono)!important;display:none;align-items:center;gap:6px;box-shadow:0 8px 20px rgba(10,20,40,.25)}
 .fsback.on{display:inline-flex}
 .fsback svg{width:16px;height:16px}
-.fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
-/* §166: portrait controls = a sheet docked to the bottom edge (no text showing under it), content centred like the text */
-#fsp:not(.fsL) .fsct{position:fixed;left:0;right:0;bottom:0;z-index:5;gap:10px;border-radius:22px 22px 0 0;background:color-mix(in srgb,var(--paper) 94%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent);box-shadow:0 -12px 32px rgba(10,20,40,.10);padding:2px max(20px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(20px,calc((100% - 780px)/2),env(safe-area-inset-left,0px))}
-#fsp:not(.fsL) .fsct::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:34px;background:linear-gradient(to bottom,transparent,color-mix(in srgb,var(--bg) 92%,transparent));pointer-events:none}
+.fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+/* §167: portrait controls = a flat bar in the layout's last row, drawn like the header (same ground, one hairline, square
+   corners): the text ends above it and never runs under it */
+#fsp:not(.fsL) .fsct{gap:10px;border-top:1px solid var(--line);background:var(--bg);padding:12px max(18px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(18px,calc((100% - 780px)/2),env(safe-area-inset-left,0px));position:relative}
 #fsp.fsL .fsct{border-right:1px solid var(--line);padding:12px 24px 20px;overflow:hidden}
-.fsgrab{display:flex;justify-content:center;align-items:center;height:24px;touch-action:none}
-.fsgrab i{width:44px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent);cursor:pointer}
-#fsp.fsL .fsgrab,#fsp.fsL .fsmini,#fsp.fsL .fsthin{display:none!important}
+#fsp.fsL .fsmini,#fsp.fsL .fsthin,#fsp.fsL .fscolb{display:none!important}
 .fscov,.fssecs,.fsnext,.fsltop,.fsspc{display:none}
 #fsp.fsL .fsltop{display:flex;align-items:center;gap:4px;margin-left:-10px}
 #fsp.fsL .fscov{display:grid;gap:5px;background:var(--accent-soft);border-radius:18px;padding:16px 18px}
@@ -2816,7 +2813,15 @@ body.fson .amlay{z-index:49}
 .fslab{position:relative;height:14px;font:600 10px var(--f-mono);letter-spacing:.05em;color:var(--muted);text-transform:uppercase;overflow:hidden}
 .fslab span{position:absolute;white-space:nowrap}
 .fstm{display:flex;justify-content:space-between;font:400 13px var(--f-mono);color:var(--muted)}
-.fstp{display:flex;align-items:center;justify-content:center;gap:14px}
+.fstp{display:flex;align-items:center;justify-content:center;gap:14px;position:relative;min-height:68px}
+/* §167: the two ends of the transport row — Collapse (left) and On page = jump to this text on its page (right) */
+#fsp .fsedge{position:absolute;top:50%;transform:translateY(-50%);height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f-mono);color:var(--muted)}
+#fsp .fsedge:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+#fsp .fsedge svg{width:18px;height:18px}
+#fsp .fscolb{left:0} #fsp .fstp .fsgo{right:0}
+#fsp.fsL .fstp .fsgo{position:static;transform:none;margin-left:2px;width:40px;padding:0;justify-content:center;flex:none}
+#fsp.fsL .fstp .fsgo span{display:none}
+#fsp.fsL .fstp{gap:8px;min-height:0}
 #fsp .fspp{width:68px;height:68px;border-radius:50%;border:0;background:var(--accent);color:var(--paper);display:inline-flex;align-items:center;justify-content:center;flex:none;padding:0}
 #fsp .fspp svg{width:30px;height:30px;fill:currentColor;stroke:none}
 #fsp .fspp .pa,#fsp.fsplay .fspp .pl{display:none}
@@ -2835,22 +2840,23 @@ body.fson .amlay{z-index:49}
 .fsvol{display:inline-flex;align-items:center;gap:6px;color:var(--muted);margin-left:auto}
 .fsvol input{width:84px;accent-color:var(--muted)}
 #fsp.fsL .fsvol{margin-left:0}
-.fsmini{display:none;align-items:center;gap:6px}
-.fsmini > span{flex:1;min-width:0}
+.fsmini{display:none;align-items:center;gap:6px;min-height:52px}
+.fsmini > span{flex:1;min-width:0;cursor:pointer}
 .fsmini b{display:block;font:700 15px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsmini small{display:block;font:400 12px var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fsthin{display:none;position:absolute;left:22px;right:22px;top:0;height:3px;border-radius:0 0 2px 2px;background:var(--line);overflow:hidden}
+.fsthin{display:none;position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--line);overflow:hidden}
 .fsthin i{display:block;height:100%;background:var(--accent)}
-#fsp.fscol:not(.fsL) .fsct{padding-top:9px;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 9px);gap:0}
-#fsp.fscol:not(.fsL) .fsct::before{height:24px}
+#fsp.fscol:not(.fsL) .fsct{padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom,0px));gap:0}
 #fsp.fscol:not(.fsL) .fsct > *{display:none}
 #fsp.fscol:not(.fsL) .fsct > .fsthin,#fsp.fscol:not(.fsL) .fsct > .fsmini{display:flex}
 #fsp .fsmini .fsfol[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+#fsp .fsmini .fsexp{border:1px solid var(--line);background:var(--paper);width:auto;padding:0 12px;gap:6px;font:600 13px var(--f-mono);color:var(--muted)}
+#fsp .fsmini .fsexp svg{width:18px;height:18px}
 #fspm{z-index:61}
 #fspm .fsmh{font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);padding:6px 10px 2px}
 #fspm button[aria-checked=true]{color:var(--accent);font-weight:700}
 #fspm button[aria-checked=true]::after{content:"✓";margin-left:auto;padding-left:12px}
-@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL):not(.fscol) .fsct{padding-left:12px;padding-right:12px} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
+@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{padding-left:12px;padding-right:12px} #fsp .fsedge span,#fsp .fsmini .fsexp span{display:none} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini .fsexp{width:44px;padding:0;justify-content:center} #fsp .fsmini .fsfol,#fsp .fsmini [data-fs=b3],#fsp .fsmini [data-fs=f3]{display:none} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
 @media (prefers-reduced-motion:reduce){ #fsp{animation:none} }
 </style>
 
@@ -5835,6 +5841,7 @@ const FSI={down:'<path d="M6 9l6 6 6-6"/>',up:'<path d="M6 15l6-6 6 6"/>',more:'
  moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',list:'<path d="M4 6.5h11M4 12h11M4 17.5h6"/><path d="M16.5 14.2v6.4l5-3.2z" fill="currentColor" stroke="none"/>',
  vol:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
  mute:'<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>',
+ go:'<path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 13.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5.5"/>',
  max:'<path d="M14 4h6v6"/><path d="M10 20H4v-6"/><path d="M20 4l-6.5 6.5"/><path d="M4 20l6.5-6.5"/>'};
 const fsS=(n,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`:""}>${FSI[n]}</svg>`;
 const FSPP='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
@@ -5842,14 +5849,13 @@ const FSX=document.createElement("div"); FSX.id="fsp"; FSX.hidden=true; FSX.setA
 FSX.innerHTML=`<div class="fshd"><button class="fsb fsclose" type="button" data-fs="close" aria-label="Back to the page" title="Back to the page · 返回页面">${fsS("down")}</button><button class="fsb fsside" type="button" data-fs="side" aria-label="Show or hide the player column" title="Show or hide the player column · 显示/隐藏播放栏">${fsS("side")}</button><span class="fshm"><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><span class="fshmt"></span></span><div class="fstt"><b></b><span></span></div><span class="fstabs" role="tablist" aria-label="Show"><button class="fschip" type="button" role="tab" data-fs="tabtr" aria-selected="true">Transcript</button><button class="fschip" type="button" role="tab" data-fs="tabq" aria-selected="false">${fsS("list")}Up next<em class="fsqn"></em></button></span><button class="fsb fszh" type="button" data-fs="zh" aria-pressed="true" aria-label="Show or hide Chinese" title="Chinese · 中文">中</button><button class="fsb fsaa" type="button" data-fs="aa" aria-label="Text size" title="Text size · 字号">Aa</button><button class="fsb" type="button" data-fs="more" aria-haspopup="menu" aria-label="More" title="More · 更多">${fsS("more")}</button></div>
 <div class="fsbody"><div class="fsq" hidden role="list" aria-label="Up next"></div><button class="fsback" type="button" data-fs="back">${fsS("fol")}Back to current · 回到当前</button></div>
 <div class="fsct"><div class="fsthin"><i></i></div>
-<div class="fsmini"><span><b class="fsti"></b><small class="fsmt"></small></span><button class="fsb" type="button" data-fs="b3" aria-label="Back 3 seconds">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb" type="button" data-fs="f3" aria-label="Forward 3 seconds">${fsS("f3")}</button><button class="fsb fsfol" type="button" data-fs="fol" aria-label="Follow along">${fsS("fol")}</button><button class="fsb" type="button" data-fs="col" aria-label="Show all controls" title="Show all controls · 展开">${fsS("up")}</button></div>
+<div class="fsmini"><span data-fs="col" role="button" tabindex="0" aria-label="Show all controls" title="Show all controls · 展开控制区"><b class="fsti"></b><small class="fsmt"></small></span><button class="fsb" type="button" data-fs="b3" aria-label="Back 3 seconds">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb" type="button" data-fs="f3" aria-label="Forward 3 seconds">${fsS("f3")}</button><button class="fsb fsfol" type="button" data-fs="fol" aria-label="Follow along">${fsS("fol")}</button><button class="fsb" type="button" data-fs="go" aria-label="Go to this text on its page" title="On the page · 在原文中查看">${fsS("go")}</button><button class="fsb fsexp" type="button" data-fs="col" aria-label="Show all controls" title="Show all controls · 展开控制区">${fsS("up")}<span>Controls</span></button></div>
 <div class="fsltop"><button class="fsb" type="button" data-fs="close" aria-label="Back to the page" title="Back to the page · 返回页面">${fsS("down")}</button><span style="flex:1;font:600 11px var(--f-mono);letter-spacing:.08em;color:var(--muted)">NOW PLAYING · 正在播放</span></div>
 <div class="fscov"><small></small><b class="fsti"></b><span></span></div>
 <div class="fssecs"></div>
-<div class="fsgrab"><i data-fs="col" role="button" tabindex="0" aria-label="Collapse the controls (tap or drag down)" title="Collapse · 收起"></i></div>
 <div class="fsspc"></div><div class="fsnext"></div>
 <div><div class="fsseek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"><span class="bf"></span></span><span class="fl"></span><span class="tks"></span><span class="kn"></span></div><div class="fslab"></div><div class="fstm"><span class="t0">0:00</span><span class="t1">0:00</span></div></div>
-<div class="fstp"><button class="fsb" type="button" data-fs="prev" aria-label="Previous, or back to the start" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsbig" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsbig" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button></div>
+<div class="fstp"><button class="fsedge fscolb" type="button" data-fs="col" aria-label="Collapse the controls" title="Collapse the controls · 收起控制区">${fsS("down")}<span>Collapse</span></button><button class="fsb" type="button" data-fs="prev" aria-label="Previous, or back to the start" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsbig" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsbig" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button><button class="fsedge fsgo" type="button" data-fs="go" aria-label="Go to this text on its page" title="Go to this text on its page · 在原文中查看">${fsS("go")}<span>On page</span></button></div>
 <div class="fstools"><button class="fschip fsspd" type="button" data-fs="spd" aria-haspopup="menu" aria-label="Playback speed">1.0×</button><button class="fschip fsfol" type="button" data-fs="fol" aria-label="Follow along" title="Follow along · 跟随高亮">${fsS("fol")}<span class="fsl">Follow</span></button><button class="fschip fsmode" type="button" data-fs="mode"></button><button class="fschip fsslp" type="button" data-fs="sleep" aria-haspopup="menu" aria-label="Sleep timer" title="Sleep timer · 定时停止">${fsS("moon")}<span></span></button><span class="fsvol"><button class="fsb fsmute" type="button" data-fs="mute" aria-label="Mute" style="width:36px;height:36px"></button><input type="range" min="0" max="100" value="100" aria-label="Volume"></span><button class="fschip" type="button" data-fs="list" aria-label="Playlist" title="Playlist · 播放列表">${fsS("list")}<span class="fsl">Playlist</span><em class="fsn"></em></button></div></div>`;
 FSX.querySelector(".fsbody").prepend(FSTX); document.body.append(FSX);
 const FSM=document.createElement("div"); FSM.id="fspm"; FSM.className="tabmenu"; FSM.hidden=true; FSM.setAttribute("role","menu"); document.body.append(FSM);
@@ -5869,24 +5875,24 @@ function fspShell(h){ const L=[]; let a=h.parentElement; while(a&&a!==document.b
     s.classList.add("fssh"); s._fsrc=o; if(cur) cur.append(s); else root=s; cur=s }
   return {root,inner:cur} }
 function fspShellSync(){ FSTX.querySelectorAll(".fssh").forEach(s=>{ if(s._fsrc) s.className=s._fsrc.className+" fssh" }) }
-function fspAttach(h){ FSP.host=h; FSP.ph=document.createComment("fsp"); h.before(FSP.ph); h.classList.add("fsin"); FSTX.textContent="";
-  const S=fspShell(h); if(S.root){ S.inner.append(h); FSTX.append(S.root) } else FSTX.append(h);
+function fspAttach(h){ FSP.host=h; FSP.ph=document.createComment("fsp"); h.before(FSP.ph); h.classList.add("fsin"); fspClear();
+  const S=fspShell(h), W=document.createElement("div"); W.className="fszm"; W.style.zoom=FSZ[FSP.fz]; if(S.root){ S.inner.append(h); W.append(S.root) } else W.append(h); FSTX.append(W); try{ FSRO.observe(W) }catch(e){}
   const P=fspPlayer(); FSP.P=P; if(P&&P.classList.contains("mplayer")) try{ mBind(P) }catch(e){}
   { const A=fsA(); if(A&&P&&P.classList.contains("mplayer")&&!h.querySelector(".cl.now,.iseg.now")&&A.currentTime>0) try{ A.dispatchEvent(new Event("seeked")) }catch(e){} }   /* §166: paused or restored audio: still mark (and show) the line it is at */
   FSP.rows=[...h.querySelectorAll(".cl[data-t],.iseg[data-t]")];
   const lab=r=>{ const w=r.querySelector(".who.para"); return w&&w.firstChild&&w.firstChild.nodeType===3?w.firstChild.textContent.trim():"" };
   FSP.secs=FSP.rows.length<=12&&FSP.rows.every(r=>lab(r))?FSP.rows.map(r=>({t:+r.dataset.t,n:lab(r)})):[];
   if(FSP.mo) FSP.mo.disconnect(); FSP.mo=new MutationObserver(()=>fspFollow()); FSP.mo.observe(h,{subtree:true,attributes:true,attributeFilter:["class"]});
-  FSTX.style.zoom=FSZ[FSP.fz]; fspMarks(); fspPaint(); requestAnimationFrame(()=>{ fspFollow(true); fspAm(true) }); try{ window.__amSched&&__amSched(120) }catch(e){} }
+  fspMarks(); fspPaint(); requestAnimationFrame(()=>{ fspFollow(true); fspAm(true) }); try{ window.__amSched&&__amSched(120) }catch(e){} }
 function fspReturn(){ const h=FSP.host; if(FSP.mo){ FSP.mo.disconnect(); FSP.mo=null } if(!h) return; h.classList.remove("fsin"); if(FSP.ph&&FSP.ph.isConnected) FSP.ph.replaceWith(h); else h.remove(); FSP.host=null; FSP.ph=null; FSP.P=null; FSP.rows=[]; FSP.secs=[] }
 /* find (or open the page that has) the block for this audio, then move it in */
 function fspLoad(id){ const h=fspFind(id); if(h){ fspAttach(h); return }
-  FSP.busy=true; FSTX.innerHTML='<p class="fswait">Loading… · 加载中</p>'; try{ gpGo(id) }catch(e){}
+  FSP.busy=true; fspClear(); FSTX.insertAdjacentHTML("beforeend",'<p class="fswait">Loading… · 加载中</p>'); try{ gpGo(id) }catch(e){}
   const t0=Date.now(), tick=()=>{ if(!FSP.open||FSP.id!==id){ FSP.busy=false; return } const h2=fspFind(id); if(h2){ FSP.busy=false; fspAttach(h2); return }
-    if(Date.now()-t0>4000){ FSP.busy=false; FSTX.innerHTML='<p class="fswait">The text of this audio can\'t be shown here. · 这段音频的文本无法在这里显示。</p>'; fspPaint(); return } setTimeout(tick,120) }; setTimeout(tick,120) }
+    if(Date.now()-t0>4000){ FSP.busy=false; fspClear(); FSTX.insertAdjacentHTML("beforeend",'<p class="fswait">The text of this audio can\'t be shown here. · 这段音频的文本无法在这里显示。</p>'); fspPaint(); return } setTimeout(tick,120) }; setTimeout(tick,120) }
 function fspOpen(){ if(!GP.id) return; gpOpen(false); gpMore(false); FSP.tab="tr"; try{ FSP.nav0=navKey() }catch(e){ FSP.nav0=null } FSP.st0={}; for(const k in state){ const v=state[k]; if(v===null||["string","number","boolean"].includes(typeof v)) FSP.st0[k]=v } FSP.sy0=scrollY; FSP.open=true; FSP.id=GP.id; FSP.uf=false; FSX.hidden=false; document.body.classList.add("fson");
   fspLayout(); fspLoad(GP.id); try{ window.__amSched&&__amSched(80) }catch(e){} clearInterval(FSP.iv); FSP.iv=setInterval(fspPaint,250); fspPaint(); setTimeout(()=>{ try{ FSX.focus({preventScroll:true}) }catch(e){} },60) }
-function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); fspReturn(); FSP.open=false; FSX.hidden=true; FSX.style.transform=""; document.body.classList.remove("fson"); clearInterval(FSP.iv); FSTX.textContent="";
+function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); fspReturn(); FSP.open=false; FSX.hidden=true; FSX.style.transform=""; document.body.classList.remove("fson"); clearInterval(FSP.iv); fspClear();
   /* §164: ⌄ / Escape / swipe = back to the page he was reading; "Show it on the page" (how="go") or a link he followed (how="nav") stay */
   let nk=null; try{ nk=navKey() }catch(e){}
   if(!how&&FSP.nav0&&nk!==FSP.nav0){ Object.assign(state,FSP.st0); try{ saveView() }catch(e){} render(); const y=FSP.sy0; requestAnimationFrame(()=>scrollTo({top:y,behavior:"auto"})); fspAm(); try{ window.__amSched&&__amSched(80) }catch(e){} gpDraw(); return }
@@ -5896,14 +5902,17 @@ function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); f
 /* keep the open block when the page is rebuilt; close if the page now shows something else */
 { const R0=render; render=function(k){ if(!FSP.open||FSP.busy||!FSP.host) return R0(k); fspReturn(); const r=R0(k); const h=fspFind(FSP.id); if(h) fspAttach(h); else fspClose("nav"); return r } }
 function fspLayout(){ FSX.classList.toggle("fsL",FSLQ.matches); if(FSP.tab==="q"&&!FSLQ.matches){ FSP.tab="tr"; fsQ(".fsq").hidden=true; FSTX.style.visibility="" } FSX.classList.toggle("fsnoside",FSLQ.matches&&!FSP.side); FSX.classList.toggle("fscol",FSP.col); fspPad(); requestAnimationFrame(()=>requestAnimationFrame(()=>fspAm(true))) }
-function fspPad(){ const c=fsQ(".fsct"), h=FSX.classList.contains("fsL")?0:c.offsetHeight; FSTX.style.paddingBottom=(h+40)+"px"; fsQ(".fsback").style.bottom=(h+12)+"px"; fspAm() }
-/* the Ask-history ✨ layer (body-level, document coordinates): re-place it as the text scrolls, and clip it to the visible text */
-function fspAm(re){ const L=document.querySelector(".amlay"); if(!L) return; if(!FSP.open){ L.style.clipPath=""; return }
-  if(FSP.tab==="q"&&FSX.classList.contains("fsL")){ L.style.clipPath="polygon(0 0,0 0,0 0)"; return }
-  if(re&&window.__amPlace) try{ window.__amPlace() }catch(e){}
-  const r=FSTX.getBoundingClientRect(), c=FSX.classList.contains("fsL")?null:fsQ(".fsct").getBoundingClientRect(), x1=r.left+scrollX, y1=r.top+scrollY, x2=r.right+scrollX, y2=(c?Math.min(r.bottom,c.top):r.bottom)+scrollY;
-  L.style.clipPath=`polygon(${x1}px ${y1}px,${x2}px ${y1}px,${x2}px ${y2}px,${x1}px ${y2}px)` }
-{ let am=0; const re=()=>{ if(!FSP.open) return; cancelAnimationFrame(am); am=requestAnimationFrame(()=>fspAm(true)) }; FSTX.addEventListener("scroll",re,{passive:true}); addEventListener("scroll",re,{passive:true}) }
+function fspPad(){ FSTX.style.paddingBottom="40px"; fsQ(".fsback").style.bottom="16px"; requestAnimationFrame(()=>fspAm(true)) }
+/* §167: the Ask-history ✨ layer lives INSIDE the text scroller while the player is open (amPlace then uses FSTX's
+   content coordinates), so the stars scroll with the words natively, like on the page, instead of being re-placed after
+   every scroll (they used to jump). It goes back to <body> before FSTX is emptied and when the player closes. */
+const fsLay=()=>FSP.L&&FSP.L.isConnected?FSP.L:(FSP.L=document.querySelector(".amlay"));
+function fspClear(){ const L=fsLay(); if(L&&L.parentElement===FSTX) document.body.append(L); FSTX.textContent="" }
+/* text height / width changes (中, Aa, a panel opening, rotation) re-place the ✨ marks once per frame */
+const FSRO=new ResizeObserver(()=>{ if(!FSP.open) return; cancelAnimationFrame(FSP.ra); FSP.ra=requestAnimationFrame(()=>fspAm(true)) }); FSRO.observe(FSTX);
+function fspAm(re){ const L=fsLay(); if(!L) return; L.style.clipPath="";
+  if(FSP.open&&FSP.host){ if(L.parentElement!==FSTX) FSTX.append(L) } else if(L.parentElement!==document.body) document.body.append(L);
+  if(re&&window.__amPlace) try{ window.__amPlace() }catch(e){} }
 FSLQ.addEventListener("change",()=>{ if(FSP.open) fspLayout() });
 new ResizeObserver(()=>{ if(FSP.open) fspPad() }).observe(fsQ(".fsct"));
 /* §166: while the player is open, window scrolls are ignored: the page's own Follow / seek / 中 handlers would otherwise move
@@ -5911,7 +5920,7 @@ new ResizeObserver(()=>{ if(FSP.open) fspPad() }).observe(fsQ(".fsct"));
 { const so=window.scrollTo.bind(window), sb=window.scrollBy.bind(window); window.scrollTo=function(...a){ if(document.body.classList.contains("fson")) return; return so(...a) }; window.scrollBy=function(...a){ if(document.body.classList.contains("fson")) return; return sb(...a) } }
 /* follow along inside the overlay (the page's own Follow scrolls the window) */
 function fspFollow(now){ if(!FSP.open||!FSP.host) return; const A=fsA(), fol=fspFolOn(); if(!fol||(FSP.uf&&!now)) return; if(!now&&(!A||A.paused)) return;
-  const r=FSP.host.querySelector(".cl.now,.iseg.now"); if(!r) return; const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=FSX.classList.contains("fsL")?0:fsQ(".fsct").offsetHeight;
+  const r=FSP.host.querySelector(".cl.now,.iseg.now"); if(!r) return; const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=0;
   if(!now&&y.top>=b.top+40&&y.top<=b.bottom-pad-140) return; FSP.prog=Date.now(); FSTX.scrollTo({top:Math.max(0,FSTX.scrollTop+y.top-b.top-Math.min(140,b.height*.16)),behavior:now||GPRM.matches?"auto":"smooth"}) }
 function fspFolOn(){ const P=FSP.P||fspPlayer(), b=P&&P.querySelector(".rlfol"); return b?b.getAttribute("aria-pressed")!=="false":true }
 const fspUser=()=>{ if(Date.now()-FSP.prog<700) return; const A=fsA(); if(A&&!A.paused&&fspFolOn()&&!FSP.uf){ FSP.uf=true; fspPaint() } };
@@ -5959,6 +5968,7 @@ function fspRate(r){ const P=FSP.P||fspPlayer(), s=P&&P.querySelector("select");
 function fspSeek(t){ const A=fsA()||(GP.id&&gpAudio(GP.id)); if(!A) return; try{ auBarSeek(A,Math.max(0,Math.min(fspDur()||1e9,t))) }catch(e){ A.currentTime=t } FSP.uf=false; fspPaint(); setTimeout(()=>fspFollow(true),60) }
 function fspAct(k,b){ const A=fsA();
   if(k==="close") return fspClose();
+  if(k==="go") return fspClose("go");
   if(k==="tabtr"||k==="tabq") return fspTab(k==="tabq"?"q":"tr");
   if(k==="pp"){ gpAct("pp"); FSP.uf=false; return setTimeout(fspPaint,30) }
   if(k==="prev"||k==="next") return gpAct(k);
@@ -5970,7 +5980,7 @@ function fspAct(k,b){ const A=fsA();
   if(k==="mute"){ if(A){ A.muted=!A.muted; A.dispatchEvent(new Event("volumechange")) } return fspPaint() }
   if(k==="col"){ FSP.col=!FSP.col; fspSave(); fspLayout(); return }
   if(k==="side"){ FSP.side=!FSP.side; fspSave(); fspLayout(); return }
-  if(k==="aa"){ FSP.fz=(FSP.fz+1)%FSZ.length; fspSave(); FSTX.style.zoom=FSZ[FSP.fz]; return setTimeout(()=>fspAm(true),60) }
+  if(k==="aa"){ FSP.fz=(FSP.fz+1)%FSZ.length; fspSave(); const W=FSTX.querySelector(":scope > .fszm"); if(W) W.style.zoom=FSZ[FSP.fz]; return setTimeout(()=>fspAm(true),60) }
   if(k==="zh"){ const h=FSP.host, own=h&&h.querySelector(":scope > .cvzh"), cv=!own&&FSP.ph&&FSP.ph.parentNode&&FSP.ph.parentNode.closest?FSP.ph.parentNode.closest(".conv"):null, z=own||(cv&&cv.querySelector(":scope > .cvzh"));
     if(z) z.click(); else FSTX.classList.toggle("fsnozh"); fspShellSync(); setTimeout(()=>fspAm(true),60); return fspPaint() }
   if(k==="spd"){ const P=FSP.P||fspPlayer(), s=P&&P.querySelector("select"), cur=A?A.playbackRate:MRATE, L=s?[...s.options].map(o=>+o.value):MSPEEDS;
@@ -5985,8 +5995,7 @@ FSX.addEventListener("click",e=>{ const t=e.target.closest("[data-fst]"); if(t){
   addEventListener("pointermove",e=>{ if(y0===null) return; const dy=e.clientY-y0; if(dy>0&&Math.abs(e.clientX-x0)<80) FSX.style.transform=`translateY(${Math.min(dy,240)}px)` },{passive:true});
   const end=e=>{ if(y0===null) return; const dy=e.clientY-y0; y0=null; if(dy>110&&Math.abs(e.clientX-x0)<80) fspClose(); else FSX.style.transform="" };
   addEventListener("pointerup",end); addEventListener("pointercancel",()=>{ y0=null; FSX.style.transform="" }) }
-fsQ(".fsgrab i").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fspAct("col") } });
-{ let gy=null; fsQ(".fsgrab").addEventListener("pointerdown",e=>{ gy=e.clientY }); addEventListener("pointerup",e=>{ if(gy!==null&&e.clientY-gy>24&&!FSP.col) fspAct("col"); gy=null }) }
+fsQ(".fsmini > span").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fspAct("col") } });
 fsQ(".fsvol input").addEventListener("input",e=>{ const A=fsA(); if(A){ A.volume=+e.target.value/100; if(A.muted&&A.volume>0) A.muted=false; A.dispatchEvent(new Event("volumechange")) } fspPaint() });
 { const sk=fsQ(".fsseek"); let dn=false; const at=e=>{ const r=sk.getBoundingClientRect(); fspSeek((e.clientX-r.left)/r.width*fspDur()) };
   sk.addEventListener("pointerdown",e=>{ dn=true; try{ sk.setPointerCapture(e.pointerId) }catch(z){} at(e) }); sk.addEventListener("pointermove",e=>{ if(dn) at(e) }); sk.addEventListener("pointerup",()=>{ dn=false });
@@ -7760,7 +7769,8 @@ function amPlace(){ const P=[];
   /* asks that end at (about) the same spot — a word at the end of an asked sentence — share one corner: their ✨ sit side by side */
   P.sort((a,c)=>a.y-c.y||a.x-c.x); const G=[];
   for(const p of P){ const g=G.find(g=>Math.abs(g.y-p.y)<5&&Math.abs(g.x-p.x)<16); if(g){ if(!g.list.some(y=>y.k===p.e.k)){ g.list.push(p.e); g.x=Math.max(g.x,p.x) } } else G.push({x:p.x,y:p.y,list:[p.e]}) }
-  const sx=scrollX, sy=scrollY; let h="";
+  let sx=scrollX, sy=scrollY; const FL=AMLAY.parentElement;   /* §167: inside the full-screen player the layer sits in its text scroller: use that scroller's content coordinates */
+  if(FL&&FL.classList&&FL.classList.contains("fstx")){ const R=FL.getBoundingClientRect(); sx=FL.scrollLeft-R.left-FL.clientLeft; sy=FL.scrollTop-R.top-FL.clientTop } let h="";
   for(const {x,y,list} of G){ list.sort((a,c)=>(a.long?0:1)-(c.long?0:1)||(a.x.at||0)-(c.x.at||0));
     list.forEach((e,i)=>{ const n=(e.x.qa||[]).length;
       h+=`<button type="button" class="amstar${e.long?" ams":""}" data-amk="${e.k}" style="left:${Math.round(x+sx-12-(list.length-1-i)*14)}px;top:${Math.round(y+sy-9)}px" title="${esc((e.long?"Sentence":"Word")+" you asked · "+(e.x.w.length>80?e.x.w.slice(0,80)+"…":e.x.w)+" · "+n+" answer"+(n===1?"":"s")+" — tap to see")}" aria-label="${esc("Saved answers for "+e.x.w)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z"/><path d="M19.2 15.2c.25 1.9 1.2 2.85 3.1 3.1-1.9.25-2.85 1.2-3.1 3.1-.25-1.9-1.2-2.85-3.1-3.1 1.9-.25 2.85-1.2 3.1-3.1z"/></svg></button>` }) }
@@ -7868,4 +7878,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 0c4b6c6b2dee -->
+<!-- shell ccaea6c720da -->

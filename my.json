@@ -50861,6 +50861,467 @@
      "zh": "8 个编号修改放不下所有错误：audio trend → audio track，uncontrolled session → the controls，aggressive sign in active issues → sync issues，interactives → interactions，draw → the dotted underlines。它们都改在了 Fixed 句子里，也列在了 My mistakes 里。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-17-4",
+   "src": "chat/2026-12-17-4",
+   "g": "dev-requests",
+   "date": "2026-12-17",
+   "ctx": "Asking for a header-style control bar and fixed Ask AI stars",
+   "ctxz": "要求控制区做成和顶部标题栏一样的样式，并修复 AI 星标跳动",
+   "reg": "Instruction · AI agent",
+   "orig": "You need redesign the bottom control panels. Make the control panel like the top header render styles patterns. Don't pin or floating in the bottom. And remove the middle collapse icon of the control panel top. You need to redesign the collapse icon in the control panel so make it more easy to collapse the control panel. And also you need to add the jump to original conversation icon in the control panel as well. Finally, there has a new issues for the Ask AI star icon in the selected phrases top right behavior. When I scroll the page, the AI star icon, all the conversation page will jump. It seems not pin in a related position when scroll like the original conversation. AI ask results stars behavior. You may redesign the playroom more better.",
+   "fixed": "Please redesign the bottom control panel. Make it look like the top header, and don't make it float over the text at the bottom. Also, remove the collapse handle in the middle of the panel's top edge, and redesign the collapse button so the panel is easier to collapse. Please also add a button in the control panel that jumps to the original conversation. Finally, there's a new issue with the Ask AI star icons at the top right of the selected phrases: when I scroll, the stars jump around the conversation. They don't stay in place as they do in the original conversation. Feel free to redesign the playing room to make it even better.",
+   "zh": "请重新设计底部的控制面板。让它看起来像顶部的标题栏，不要浮在底部的文字上面。另外，去掉面板顶部中间的收起把手，重新设计收起按钮，让面板更容易收起。也请在控制面板里加一个跳回原对话的按钮。最后，选中短语右上角的 Ask AI 星标有个新问题：我一滚动，星标就在对话里到处跳。它们不像在原对话里那样固定在原位。你也可以随意重新设计播放室，让它更好用。",
+   "best": {
+    "en": "Redesign the bottom controls to match the header: a flat bar, not a floating panel. Replace the drag handle with a clear Collapse button, and add a button that jumps to the original conversation. Also, the Ask AI stars jump around when I scroll. They should stay pinned to their words, like on the page.",
+    "zh": "把底部控制区重新设计成和标题栏一致：一条平的栏，而不是浮动面板。把拖动把手换成一个清楚的“收起”按钮，再加一个跳回原对话的按钮。另外，我一滚动，Ask AI 星标就到处跳。它们应该像在页面上一样固定在对应的单词上。",
+    "note": "Each sentence is one request, and \"a flat bar, not a floating panel\" says exactly what you want in six words.",
+    "notez": "每句只提一个要求；a flat bar, not a floating panel 六个词就把要的样子说清楚了。"
+   },
+   "fixes": [
+    {
+     "bad": "You need redesign",
+     "good": "Please redesign",
+     "at": "Please redesign",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "\"Need\" takes \"to\" before a verb: you need to redesign. For a request, \"Please redesign …\" is shorter and friendlier.",
+     "zh": "need 后接动词要加 to：you need to redesign。提要求时用 Please redesign … 更短也更客气。"
+    },
+    {
+     "bad": "control panels",
+     "good": "control panel",
+     "at": "bottom control panel",
+     "tag": "Plural",
+     "tagz": "单复数",
+     "en": "There is only one panel at the bottom, so use the singular.",
+     "zh": "底部只有一个面板，所以用单数。"
+    },
+    {
+     "bad": "render styles patterns",
+     "good": "look like the top header",
+     "at": "look like the top header",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Make it look like X\" is the natural way to ask for the same appearance. \"Render styles patterns\" is three nouns in a row and adds nothing.",
+     "zh": "make it look like X 是要求“外观一样”的自然说法。render styles patterns 是三个名词堆在一起，没增加意思。"
+    },
+    {
+     "bad": "pin or floating",
+     "good": "make it float",
+     "at": "don't make it float",
+     "tag": "Parallel verbs",
+     "tagz": "并列动词",
+     "en": "Words joined by \"or\" need the same form: pin or float, not pin or floating. \"Don't make it float over the text\" says what is wrong.",
+     "zh": "用 or 连接的词形式要一致：pin or float，不是 pin or floating。don't make it float over the text 说清了问题所在。"
+    },
+    {
+     "bad": "more easy",
+     "good": "easier",
+     "at": "easier to collapse",
+     "tag": "Comparative",
+     "tagz": "比较级",
+     "en": "Short adjectives take -er: easy → easier, not \"more easy\". \"So the panel is easier to collapse\" also gives the clause a subject.",
+     "zh": "短形容词用 -er：easy → easier，不说 more easy。so the panel is easier to collapse 也给从句补上了主语。"
+    },
+    {
+     "bad": "there has a new issues",
+     "good": "there's a new issue",
+     "at": "there's a new issue",
+     "tag": "There is",
+     "tagz": "There be 句型",
+     "en": "To say something exists, use \"there is\", not \"there has\". \"A\" goes with one thing: a new issue.",
+     "zh": "表示“有/存在”用 there is，不用 there has。a 后面接单数：a new issue。"
+    },
+    {
+     "bad": "all the conversation page will jump",
+     "good": "the stars jump around the conversation",
+     "at": "the stars jump around the conversation",
+     "tag": "Missing subject",
+     "tagz": "主语不清",
+     "en": "The sentence never says what jumps. The stars jump, not the page, so make \"the stars\" the subject. Use the present tense for something that happens every time.",
+     "zh": "原句没说清是什么在跳。跳的是星标而不是页面，所以主语是 the stars。每次都会发生的事用一般现在时。"
+    },
+    {
+     "bad": "It seems not pin",
+     "good": "They don't stay in place",
+     "at": "They don't stay in place",
+     "tag": "Negative",
+     "tagz": "否定",
+     "en": "\"Seems not pin\" has no proper verb. Say \"They don't stay in place\" (or \"They don't seem to stay pinned\").",
+     "zh": "seems not pin 没有正确的动词形式。说 They don't stay in place（或 They don't seem to stay pinned）。"
+    }
+   ],
+   "px": [
+    {
+     "p": "control panel",
+     "zh": "控制面板",
+     "note": "The area with the buttons that control the player.",
+     "notez": "放着播放器各种按钮的区域。",
+     "ctx": "The play, seek and speed controls at the bottom.",
+     "ctxz": "底部的播放、进度和语速控件。",
+     "ex": "The control panel takes up a quarter of the screen.",
+     "exz": "控制面板占了屏幕的四分之一。",
+     "alt": [
+      [
+       "controls",
+       "short",
+       "控件"
+      ],
+      [
+       "control bar",
+       "UI",
+       "控制栏"
+      ]
+     ]
+    },
+    {
+     "p": "look like",
+     "zh": "看起来像",
+     "note": "make X look like Y: give X the same appearance as Y.",
+     "notez": "make X look like Y：让 X 的外观和 Y 一样。",
+     "ctx": "The panel should have the header's style.",
+     "ctxz": "面板要和标题栏同一种样式。",
+     "ex": "Make the buttons look like the ones in Settings.",
+     "exz": "让这些按钮看起来像设置里的那些。",
+     "alt": [
+      [
+       "match",
+       "neutral",
+       "和……一致"
+      ],
+      [
+       "have the same style as",
+       "plain",
+       "和……样式一样"
+      ]
+     ]
+    },
+    {
+     "p": "float over",
+     "zh": "浮在……上面",
+     "note": "Used for UI parts that sit on top of other content.",
+     "notez": "用来说界面元素压在其他内容上面。",
+     "ctx": "The panel covered the text at the bottom.",
+     "ctxz": "面板盖住了底部的文字。",
+     "ex": "The chat button floats over the page content.",
+     "exz": "聊天按钮浮在页面内容上方。",
+     "alt": [
+      [
+       "sit on top of",
+       "plain",
+       "压在……上面"
+      ],
+      [
+       "overlay",
+       "technical",
+       "覆盖"
+      ]
+     ]
+    },
+    {
+     "p": "collapse handle",
+     "zh": "收起把手",
+     "note": "The small bar you drag to fold a panel.",
+     "notez": "拖动来收起面板的小横条。",
+     "ctx": "The grey bar at the top center of the panel.",
+     "ctxz": "面板顶部中间的灰色小条。",
+     "ex": "Drag the collapse handle down to hide the panel.",
+     "exz": "把收起把手往下拖可以隐藏面板。",
+     "alt": [
+      [
+       "drag handle",
+       "UI",
+       "拖动把手"
+      ],
+      [
+       "grabber",
+       "Apple",
+       "拖动条"
+      ]
+     ]
+    },
+    {
+     "p": "easier to collapse",
+     "zh": "更容易收起",
+     "note": "easier to + verb: less effort to do it.",
+     "notez": "easier to + 动词：做起来更省力。",
+     "ctx": "A clear button instead of a tiny handle.",
+     "ctxz": "用清楚的按钮代替很小的把手。",
+     "ex": "Bigger buttons make the menu easier to use.",
+     "exz": "按钮大一点，菜单更容易用。",
+     "alt": [
+      [
+       "simpler to collapse",
+       "neutral",
+       "更容易收起"
+      ],
+      [
+       "quicker to hide",
+       "casual",
+       "更快隐藏"
+      ]
+     ]
+    },
+    {
+     "p": "jumps to",
+     "zh": "跳转到",
+     "note": "In apps, \"jump to\" means go straight to another place.",
+     "notez": "在应用里 jump to 表示直接跳到另一个位置。",
+     "ctx": "The button takes you back to the original conversation.",
+     "ctxz": "按钮带你回到原对话。",
+     "ex": "Tap the date to jump to that day.",
+     "exz": "点日期就跳到那一天。",
+     "alt": [
+      [
+       "takes you to",
+       "plain",
+       "带你去"
+      ],
+      [
+       "goes back to",
+       "casual",
+       "回到"
+      ]
+     ]
+    },
+    {
+     "p": "there's a new issue",
+     "zh": "有一个新问题",
+     "note": "A common way to report a new bug.",
+     "notez": "报告新 bug 的常用说法。",
+     "ctx": "Introducing the star problem.",
+     "ctxz": "引出星标的问题。",
+     "ex": "There's a new issue with the login page.",
+     "exz": "登录页有个新问题。",
+     "alt": [
+      [
+       "I found another bug",
+       "casual",
+       "我又发现一个 bug"
+      ],
+      [
+       "one more problem",
+       "plain",
+       "还有一个问题"
+      ]
+     ],
+     "tip": "Not \"there has\": use there is / there are to say something exists.",
+     "tipz": "不要说 there has：表示存在用 there is / there are。"
+    },
+    {
+     "p": "jump around",
+     "zh": "到处跳动",
+     "note": "Move suddenly from place to place; good for describing a jumpy UI.",
+     "notez": "突然从一处跳到另一处；适合描述界面乱跳。",
+     "ctx": "The stars move when you scroll.",
+     "ctxz": "滚动时星标会乱跳。",
+     "ex": "The cursor jumps around while I type.",
+     "exz": "我打字的时候光标到处跳。",
+     "alt": [
+      [
+       "jump",
+       "short",
+       "跳"
+      ],
+      [
+       "flicker",
+       "technical",
+       "闪烁"
+      ]
+     ]
+    },
+    {
+     "p": "stay in place",
+     "zh": "固定不动",
+     "note": "Not move from where it should be.",
+     "notez": "保持在应在的位置上不动。",
+     "ctx": "The stars should stay next to their words.",
+     "ctxz": "星标应该一直在对应单词旁边。",
+     "ex": "The header should stay in place when you scroll.",
+     "exz": "滚动的时候标题栏应该固定不动。",
+     "alt": [
+      [
+       "stay pinned",
+       "UI",
+       "保持固定"
+      ],
+      [
+       "stay put",
+       "casual",
+       "待着不动"
+      ]
+     ]
+    },
+    {
+     "p": "pinned to",
+     "zh": "固定在……上",
+     "note": "Attached to one spot and moving with it.",
+     "notez": "固定在某个位置，并跟着它一起动。",
+     "ctx": "Each star should move with its word.",
+     "ctxz": "每个星标都应该跟着自己的单词走。",
+     "ex": "Keep the tooltip pinned to the button.",
+     "exz": "让提示框固定在按钮上。",
+     "alt": [
+      [
+       "attached to",
+       "neutral",
+       "附着在"
+      ],
+      [
+       "anchored to",
+       "technical",
+       "锚定在"
+      ]
+     ]
+    },
+    {
+     "p": "Feel free to",
+     "zh": "可以随意……",
+     "note": "A friendly way to give someone permission or freedom.",
+     "notez": "友好地允许对方自由发挥。",
+     "ctx": "You let the agent improve the room its own way.",
+     "ctxz": "让对方按自己的想法改进播放室。",
+     "ex": "Feel free to change the colors if they look off.",
+     "exz": "颜色要是看着不对，可以随意改。",
+     "alt": [
+      [
+       "You're welcome to",
+       "polite",
+       "欢迎你……"
+      ],
+      [
+       "Go ahead and",
+       "casual",
+       "尽管去……"
+      ]
+     ]
+    },
+    {
+     "p": "even better",
+     "zh": "更好",
+     "note": "Use \"even\" or \"much\" to make a comparative stronger; never \"more better\".",
+     "notez": "用 even 或 much 加强比较级；不要说 more better。",
+     "ctx": "Improving something that is already good.",
+     "ctxz": "把已经不错的东西再改进。",
+     "ex": "A dark theme would make it even better.",
+     "exz": "加个深色主题会更好。",
+     "alt": [
+      [
+       "much better",
+       "neutral",
+       "好得多"
+      ],
+      [
+       "better still",
+       "formal",
+       "更好"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Make the bottom controls a flat bar like the header, swap the drag handle for a Collapse button, and add a button that jumps to the original conversation.",
+     "zh": "把底部控制区做成和标题栏一样的平栏，用“收起”按钮代替拖动把手，再加一个跳回原对话的按钮。",
+     "use": "One clear instruction to an AI agent.",
+     "usez": "给 AI 助手的一条清楚指令。"
+    },
+    {
+     "label": "Bug report",
+     "labelz": "报 bug",
+     "en": "Bug: in the playing room, the Ask AI stars jump around when I scroll. On the page they stay pinned to their words.",
+     "zh": "Bug：在播放室里一滚动，Ask AI 星标就到处跳。在页面上它们会固定在对应的单词上。",
+     "use": "Reporting the star problem on its own.",
+     "usez": "单独报告星标问题时用。"
+    },
+    {
+     "label": "Task list",
+     "labelz": "任务清单",
+     "en": "Three things: restyle the control panel like the header, replace the handle with a Collapse button and add an On page button, and fix the stars that move when I scroll.",
+     "zh": "三件事：把控制面板改成标题栏的样式，用“收起”按钮代替把手并加一个“在原文查看”按钮，修好滚动时会动的星标。",
+     "use": "When you want every task counted.",
+     "usez": "想把任务逐条数清楚时用。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you rework the bottom controls so they look like the header instead of a floating panel? An easier way to collapse them would help too.",
+     "zh": "能不能把底部控制区改得像标题栏一样，而不是浮动的面板？有个更容易收起的方式也会很有帮助。",
+     "use": "Asking a designer or a teammate.",
+     "usez": "请设计师或同事帮忙时用。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随口聊",
+     "en": "The bottom panel feels like it's floating. Can you make it flat like the header? Also, those AI stars keep jumping when I scroll.",
+     "zh": "底部面板感觉是飘着的。能做成和标题栏一样平的吗？还有，我一滚动那些 AI 星标就跳来跳去。",
+     "use": "A quick Slack message.",
+     "usez": "Slack 上的快速消息。"
+    },
+    {
+     "label": "Open-ended",
+     "labelz": "开放式",
+     "en": "Those are the must-fix items. Beyond that, feel free to redesign anything that makes the playing room better.",
+     "zh": "这些是必须修的。除此之外，能让播放室更好的地方你都可以随意重新设计。",
+     "use": "Ending a list of requests and leaving room for ideas.",
+     "usez": "在一串要求后收尾、给对方留发挥空间时用。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Make X look like Y, and don't make it Z.",
+     "zh": "让 X 看起来像 Y，不要让它 Z。",
+     "ex": "Make the button look like a link, and don't make it bold.",
+     "exz": "让按钮看起来像链接，不要加粗。"
+    },
+    {
+     "p": "There's a new issue with X: when I do A, B happens.",
+     "zh": "X 有个新问题：我做 A 的时候，就会 B。",
+     "ex": "There's a new issue with search: when I type fast, the results flicker.",
+     "exz": "搜索有个新问题：我打字快的时候，结果会闪。"
+    },
+    {
+     "p": "They should stay X, like they do on Y.",
+     "zh": "它们应该保持 X，就像在 Y 上那样。",
+     "ex": "The labels should stay visible, like they do on the desktop app.",
+     "exz": "这些标签应该一直显示，就像在桌面版里那样。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "\"More better\" again, plus \"more easy\": short adjectives take -er (easier), and \"better\" is already a comparative (fix 5).",
+     "zh": "又出现了 more better，还有 more easy：短形容词用 -er（easier），better 本身就是比较级（修改 5）。"
+    },
+    {
+     "en": "Verb forms: \"need redesign\" → need to redesign; \"pin or floating\" → pin or float; \"seems not pin\" → don't stay (fixes 1, 4, 8).",
+     "zh": "动词形式：need redesign → need to redesign；pin or floating → pin or float；seems not pin → don't stay（修改 1、4、8）。"
+    },
+    {
+     "en": "Unclear subjects and fragments: \"all the conversation page will jump\", \"AI ask results stars behavior.\" Say who does what (fix 7).",
+     "zh": "主语不清和残句：all the conversation page will jump、AI ask results stars behavior.。要说清谁做了什么（修改 7）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "Clear structure: you list the panel changes first, then \"Finally, …\" for the bug. \"Finally\" is the right signal for the last point.",
+     "zh": "结构清楚：先列面板的修改，再用 Finally 引出 bug。Finally 是表示最后一点的正确信号词。"
+    },
+    {
+     "ok": true,
+     "en": "\"As well\" at the end of the sentence is natural; just don't use it together with \"also\" in the same sentence (\"And also … as well\").",
+     "zh": "句尾用 as well 很自然；只是同一句里不要和 also 一起用（And also … as well）。"
+    },
+    {
+     "ok": false,
+     "en": "\"AI ask results stars behavior.\" is a heading, not a sentence, so it was dropped. \"Related position\" was read as \"the same position next to its word\".",
+     "zh": "AI ask results stars behavior. 只是个标题，不是句子，所以删掉了。related position 理解为“跟着对应单词的同一位置”。"
+    }
+   ]
   }
  ],
  "sync": {
