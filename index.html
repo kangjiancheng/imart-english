@@ -2784,10 +2784,19 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 .fsback{position:absolute;right:18px;bottom:16px;z-index:4;border:0;background:var(--ink);color:var(--bg)!important;border-radius:999px;padding:0 16px;height:40px;font:600 13px var(--f-mono)!important;display:none;align-items:center;gap:6px;box-shadow:0 8px 20px rgba(10,20,40,.25)}
 .fsback.on{display:inline-flex}
 .fsback svg{width:16px;height:16px}
-.fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--fsctbg)}
+/* §168: the control area has its own soft ground — a light accent tint with a gentle top-to-bottom gradient — so it reads
+   apart from the text, without floating */
+#fsp{--fsctbg:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,var(--bg)),color-mix(in srgb,var(--accent) 4%,var(--bg)) 70%)}
+/* §168: Collapse = a round ⌄ button at the panel's top right, beside the seek bar */
+.fsskw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:start}
+.fsskw > :not(.fscolb){grid-column:1}
+#fsp .fscolb{grid-column:2;grid-row:1/span 3;align-self:start;width:40px;height:40px;margin-top:-6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:var(--paper);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);box-shadow:0 1px 3px rgba(10,20,40,.08)}
+#fsp .fscolb:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+#fsp .fscolb svg{width:20px;height:20px}
 /* §167: portrait controls = a flat bar in the layout's last row, drawn like the header (same ground, one hairline, square
    corners): the text ends above it and never runs under it */
-#fsp:not(.fsL) .fsct{gap:10px;border-top:1px solid var(--line);background:var(--bg);padding:12px max(18px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(18px,calc((100% - 780px)/2),env(safe-area-inset-left,0px));position:relative}
+#fsp:not(.fsL) .fsct{gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));box-shadow:0 -10px 24px -18px rgba(10,20,40,.35);padding:12px max(18px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(18px,calc((100% - 780px)/2),env(safe-area-inset-left,0px));position:relative}
 #fsp.fsL .fsct{border-right:1px solid var(--line);padding:12px 24px 20px;overflow:hidden}
 #fsp.fsL .fsmini,#fsp.fsL .fsthin,#fsp.fsL .fscolb{display:none!important}
 .fscov,.fssecs,.fsnext,.fsltop,.fsspc{display:none}
@@ -2818,7 +2827,7 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fsp .fsedge{position:absolute;top:50%;transform:translateY(-50%);height:40px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f-mono);color:var(--muted)}
 #fsp .fsedge:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
 #fsp .fsedge svg{width:18px;height:18px}
-#fsp .fscolb{left:0} #fsp .fstp .fsgo{right:0}
+#fsp .fstp .fsgo{right:0}
 #fsp.fsL .fstp .fsgo{position:static;transform:none;margin-left:2px;width:40px;padding:0;justify-content:center;flex:none}
 #fsp.fsL .fstp .fsgo span{display:none}
 #fsp.fsL .fstp{gap:8px;min-height:0}
@@ -5854,8 +5863,8 @@ FSX.innerHTML=`<div class="fshd"><button class="fsb fsclose" type="button" data-
 <div class="fscov"><small></small><b class="fsti"></b><span></span></div>
 <div class="fssecs"></div>
 <div class="fsspc"></div><div class="fsnext"></div>
-<div><div class="fsseek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"><span class="bf"></span></span><span class="fl"></span><span class="tks"></span><span class="kn"></span></div><div class="fslab"></div><div class="fstm"><span class="t0">0:00</span><span class="t1">0:00</span></div></div>
-<div class="fstp"><button class="fsedge fscolb" type="button" data-fs="col" aria-label="Collapse the controls" title="Collapse the controls · 收起控制区">${fsS("down")}<span>Collapse</span></button><button class="fsb" type="button" data-fs="prev" aria-label="Previous, or back to the start" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsbig" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsbig" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button><button class="fsedge fsgo" type="button" data-fs="go" aria-label="Go to this text on its page" title="Go to this text on its page · 在原文中查看">${fsS("go")}<span>On page</span></button></div>
+<div class="fsskw"><div class="fsseek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"><span class="bf"></span></span><span class="fl"></span><span class="tks"></span><span class="kn"></span></div><div class="fslab"></div><div class="fstm"><span class="t0">0:00</span><span class="t1">0:00</span></div><button class="fscolb" type="button" data-fs="col" aria-label="Collapse the controls" title="Collapse the controls · 收起控制区">${fsS("down")}</button></div>
+<div class="fstp"><button class="fsb" type="button" data-fs="prev" aria-label="Previous, or back to the start" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsbig" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsbig" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button><button class="fsedge fsgo" type="button" data-fs="go" aria-label="Go to this text on its page" title="Go to this text on its page · 在原文中查看">${fsS("go")}<span>On page</span></button></div>
 <div class="fstools"><button class="fschip fsspd" type="button" data-fs="spd" aria-haspopup="menu" aria-label="Playback speed">1.0×</button><button class="fschip fsfol" type="button" data-fs="fol" aria-label="Follow along" title="Follow along · 跟随高亮">${fsS("fol")}<span class="fsl">Follow</span></button><button class="fschip fsmode" type="button" data-fs="mode"></button><button class="fschip fsslp" type="button" data-fs="sleep" aria-haspopup="menu" aria-label="Sleep timer" title="Sleep timer · 定时停止">${fsS("moon")}<span></span></button><span class="fsvol"><button class="fsb fsmute" type="button" data-fs="mute" aria-label="Mute" style="width:36px;height:36px"></button><input type="range" min="0" max="100" value="100" aria-label="Volume"></span><button class="fschip" type="button" data-fs="list" aria-label="Playlist" title="Playlist · 播放列表">${fsS("list")}<span class="fsl">Playlist</span><em class="fsn"></em></button></div></div>`;
 FSX.querySelector(".fsbody").prepend(FSTX); document.body.append(FSX);
 const FSM=document.createElement("div"); FSM.id="fspm"; FSM.className="tabmenu"; FSM.hidden=true; FSM.setAttribute("role","menu"); document.body.append(FSM);
@@ -7878,4 +7887,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell ccaea6c720da -->
+<!-- shell c28f021c6f12 -->
