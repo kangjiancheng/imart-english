@@ -2788,17 +2788,19 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 /* §168: the control area has its own soft ground — a light accent tint with a gentle top-to-bottom gradient — so it reads
    apart from the text, without floating */
 #fsp{--fsctbg:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,var(--bg)),color-mix(in srgb,var(--accent) 4%,var(--bg)) 70%)}
-/* §168: Collapse = a round ⌄ button at the panel's top right, beside the seek bar */
-.fsskw{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:start}
-.fsskw > :not(.fscolb){grid-column:1}
-#fsp .fscolb{grid-column:2;grid-row:1/span 3;align-self:start;width:40px;height:40px;margin-top:-6px;border-radius:50%;border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));background:var(--paper);display:inline-flex;align-items:center;justify-content:center;color:var(--muted);box-shadow:0 1px 3px rgba(10,20,40,.08)}
-#fsp .fscolb:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
-#fsp .fscolb svg{width:20px;height:20px}
+/* §169: Collapse / expand = a plain chevron on a small tab that sticks out ABOVE the panel's top edge at the right
+   (same ground and hairline as the panel, no button border); it points down when open, up when collapsed */
+#fsp .fstog{position:absolute;right:max(18px,calc((100% - 780px)/2));bottom:100%;width:60px;height:24px;margin-bottom:1px;padding:0;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 10%,var(--bg));display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:2}
+#fsp .fstog:hover{color:var(--accent)}
+#fsp .fstog svg{width:20px;height:20px;transition:transform .2s}
+#fsp.fscol .fstog svg{transform:rotate(180deg)}
+#fsp.fsL .fstog{display:none!important}
+#fsp:not(.fsL) .fsct{touch-action:none}
 /* §167: portrait controls = a flat bar in the layout's last row, drawn like the header (same ground, one hairline, square
    corners): the text ends above it and never runs under it */
 #fsp:not(.fsL) .fsct{gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));box-shadow:0 -10px 24px -18px rgba(10,20,40,.35);padding:12px max(18px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(18px,calc((100% - 780px)/2),env(safe-area-inset-left,0px));position:relative}
 #fsp.fsL .fsct{border-right:1px solid var(--line);padding:12px 24px 20px;overflow:hidden}
-#fsp.fsL .fsmini,#fsp.fsL .fsthin,#fsp.fsL .fscolb{display:none!important}
+#fsp.fsL .fsmini,#fsp.fsL .fsthin{display:none!important}
 .fscov,.fssecs,.fsnext,.fsltop,.fsspc{display:none}
 #fsp.fsL .fsltop{display:flex;align-items:center;gap:4px;margin-left:-10px}
 #fsp.fsL .fscov{display:grid;gap:5px;background:var(--accent-soft);border-radius:18px;padding:16px 18px}
@@ -2850,22 +2852,36 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 .fsvol input{width:84px;accent-color:var(--muted)}
 #fsp.fsL .fsvol{margin-left:0}
 .fsmini{display:none;align-items:center;gap:6px;min-height:52px}
-.fsmini > span{flex:1;min-width:0;cursor:pointer}
+.fsmini > span:first-child{flex:1;min-width:0;cursor:pointer}
+/* §169: collapsed bar = title + time · section, then transport (prev ↺3 ▶ ↻3 next) and tools (speed, Follow, play mode,
+   playlist, On page) as plain icons */
+.fsmg{display:flex;align-items:center;gap:2px;flex:none}
+.fsmt2{margin-left:6px;padding-left:8px;border-left:1px solid color-mix(in srgb,var(--accent) 18%,var(--line))}
+#fsp .fsmini .fsspd{width:auto;min-width:44px;padding:0 6px;font:600 13px var(--f-mono);color:var(--muted)}
+#fsp .fsmini .fsmode svg{width:20px;height:20px}
+#fsp .fsmlist{position:relative}
+#fsp .fsmlist .fsn{position:absolute;top:2px;right:0;font:700 9px/14px var(--f-mono);font-style:normal;min-width:14px;padding:0 3px;border-radius:7px;background:var(--accent);color:#fff}
 .fsmini b{display:block;font:700 15px var(--f-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fsmini small{display:block;font:400 12px var(--f-mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fsthin{display:none;position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--line);overflow:hidden}
-.fsthin i{display:block;height:100%;background:var(--accent)}
+.fsthin{display:none;position:absolute;left:0;right:0;top:-10px;height:22px;cursor:pointer;touch-action:none;z-index:1}
+.fsthin .r{position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line)}
+.fsthin i{position:absolute;left:0;top:9px;height:3px;width:0;background:var(--accent)}
+.fsthin .kn{position:absolute;top:5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .12s}
+.fsthin:hover .r,.fsthin:hover i,.fsthin.drag .r,.fsthin.drag i{top:8px;height:5px}
+.fsthin:hover .kn,.fsthin.drag .kn{transform:scale(1.35)}
+.fsthin .tip{display:none;position:absolute;bottom:18px;transform:translateX(-50%);padding:2px 7px;border-radius:6px;background:var(--ink);color:var(--paper);font:600 12px var(--f-mono);white-space:nowrap;pointer-events:none}
+.fsthin.drag .tip{display:block}
 #fsp.fscol:not(.fsL) .fsct{padding-top:4px;padding-bottom:max(4px,env(safe-area-inset-bottom,0px));gap:0}
 #fsp.fscol:not(.fsL) .fsct > *{display:none}
-#fsp.fscol:not(.fsL) .fsct > .fsthin,#fsp.fscol:not(.fsL) .fsct > .fsmini{display:flex}
+#fsp.fscol:not(.fsL) .fsct > .fsmini{display:flex}
+#fsp.fscol:not(.fsL) .fsct > .fsthin{display:block}
+#fsp.fscol:not(.fsL) .fsct > .fstog{display:flex}
 #fsp .fsmini .fsfol[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
-#fsp .fsmini .fsexp{border:1px solid var(--line);background:var(--paper);width:auto;padding:0 12px;gap:6px;font:600 13px var(--f-mono);color:var(--muted)}
-#fsp .fsmini .fsexp svg{width:18px;height:18px}
 #fspm{z-index:61}
 #fspm .fsmh{font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);padding:6px 10px 2px}
 #fspm button[aria-checked=true]{color:var(--accent);font-weight:700}
 #fspm button[aria-checked=true]::after{content:"✓";margin-left:auto;padding-left:12px}
-@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{padding-left:12px;padding-right:12px} #fsp .fsedge span,#fsp .fsmini .fsexp span{display:none} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini .fsexp{width:44px;padding:0;justify-content:center} #fsp .fsmini .fsfol,#fsp .fsmini [data-fs=b3],#fsp .fsmini [data-fs=f3]{display:none} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
+@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{padding-left:12px;padding-right:12px} #fsp .fsedge span{display:none} #fsp .fsmini > span:first-child,#fsp .fsmini .fsm3{display:none} .fsmt2{margin-left:4px;padding-left:4px} #fsp .fsmini .fsb{width:38px} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini{justify-content:space-between} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
 @media (prefers-reduced-motion:reduce){ #fsp{animation:none} }
 </style>
 
@@ -5857,13 +5873,14 @@ const FSPP='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5
 const FSX=document.createElement("div"); FSX.id="fsp"; FSX.hidden=true; FSX.setAttribute("role","dialog"); FSX.setAttribute("aria-modal","true"); FSX.setAttribute("aria-label","Full-screen player · 全屏播放"); FSX.tabIndex=-1;
 FSX.innerHTML=`<div class="fshd"><button class="fsb fsclose" type="button" data-fs="close" aria-label="Back to the page" title="Back to the page · 返回页面">${fsS("down")}</button><button class="fsb fsside" type="button" data-fs="side" aria-label="Show or hide the player column" title="Show or hide the player column · 显示/隐藏播放栏">${fsS("side")}</button><span class="fshm"><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><span class="fshmt"></span></span><div class="fstt"><b></b><span></span></div><span class="fstabs" role="tablist" aria-label="Show"><button class="fschip" type="button" role="tab" data-fs="tabtr" aria-selected="true">Transcript</button><button class="fschip" type="button" role="tab" data-fs="tabq" aria-selected="false">${fsS("list")}Up next<em class="fsqn"></em></button></span><button class="fsb fszh" type="button" data-fs="zh" aria-pressed="true" aria-label="Show or hide Chinese" title="Chinese · 中文">中</button><button class="fsb fsaa" type="button" data-fs="aa" aria-label="Text size" title="Text size · 字号">Aa</button><button class="fsb" type="button" data-fs="more" aria-haspopup="menu" aria-label="More" title="More · 更多">${fsS("more")}</button></div>
 <div class="fsbody"><div class="fsq" hidden role="list" aria-label="Up next"></div><button class="fsback" type="button" data-fs="back">${fsS("fol")}Back to current · 回到当前</button></div>
-<div class="fsct"><div class="fsthin"><i></i></div>
-<div class="fsmini"><span data-fs="col" role="button" tabindex="0" aria-label="Show all controls" title="Show all controls · 展开控制区"><b class="fsti"></b><small class="fsmt"></small></span><button class="fsb" type="button" data-fs="b3" aria-label="Back 3 seconds">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb" type="button" data-fs="f3" aria-label="Forward 3 seconds">${fsS("f3")}</button><button class="fsb fsfol" type="button" data-fs="fol" aria-label="Follow along">${fsS("fol")}</button><button class="fsb" type="button" data-fs="go" aria-label="Go to this text on its page" title="On the page · 在原文中查看">${fsS("go")}</button><button class="fsb fsexp" type="button" data-fs="col" aria-label="Show all controls" title="Show all controls · 展开控制区">${fsS("up")}<span>Controls</span></button></div>
+<div class="fsct"><button class="fstog" type="button" data-fs="col" aria-label="Collapse or expand the controls" title="Collapse / expand the controls · 收起 / 展开控制区">${fsS("down")}</button><div class="fsthin" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"></span><i></i><span class="kn"></span><b class="tip"></b></div>
+<div class="fsmini"><span data-fs="col" role="button" tabindex="0" aria-label="Show all controls" title="Show all controls · 展开控制区"><b class="fsti"></b><small class="fsmt"></small></span><span class="fsmg"><button class="fsb" type="button" data-fs="prev" aria-label="Previous" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsm3" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsm3" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button></span><span class="fsmg fsmt2"><button class="fsb fsspd" type="button" data-fs="spd" aria-haspopup="menu" aria-label="Playback speed">1.0×</button><button class="fsb fsfol" type="button" data-fs="fol" aria-label="Follow along" title="Follow along · 跟随高亮">${fsS("fol")}</button><button class="fsb fsmode" type="button" data-fs="mode"></button><button class="fsb fsmlist" type="button" data-fs="list" aria-label="Playlist" title="Playlist · 播放列表">${fsS("list")}<em class="fsn"></em></button><button class="fsb" type="button" data-fs="go" aria-label="Go to this text on its page" title="On the page · 在原文中查看">${fsS("go")}</button></span></div>
+
 <div class="fsltop"><button class="fsb" type="button" data-fs="close" aria-label="Back to the page" title="Back to the page · 返回页面">${fsS("down")}</button><span style="flex:1;font:600 11px var(--f-mono);letter-spacing:.08em;color:var(--muted)">NOW PLAYING · 正在播放</span></div>
 <div class="fscov"><small></small><b class="fsti"></b><span></span></div>
 <div class="fssecs"></div>
 <div class="fsspc"></div><div class="fsnext"></div>
-<div class="fsskw"><div class="fsseek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"><span class="bf"></span></span><span class="fl"></span><span class="tks"></span><span class="kn"></span></div><div class="fslab"></div><div class="fstm"><span class="t0">0:00</span><span class="t1">0:00</span></div><button class="fscolb" type="button" data-fs="col" aria-label="Collapse the controls" title="Collapse the controls · 收起控制区">${fsS("down")}</button></div>
+<div class="fsskw"><div class="fsseek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"><span class="bf"></span></span><span class="fl"></span><span class="tks"></span><span class="kn"></span></div><div class="fslab"></div><div class="fstm"><span class="t0">0:00</span><span class="t1">0:00</span></div></div>
 <div class="fstp"><button class="fsb" type="button" data-fs="prev" aria-label="Previous, or back to the start" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsbig" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsbig" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button><button class="fsedge fsgo" type="button" data-fs="go" aria-label="Go to this text on its page" title="Go to this text on its page · 在原文中查看">${fsS("go")}<span>On page</span></button></div>
 <div class="fstools"><button class="fschip fsspd" type="button" data-fs="spd" aria-haspopup="menu" aria-label="Playback speed">1.0×</button><button class="fschip fsfol" type="button" data-fs="fol" aria-label="Follow along" title="Follow along · 跟随高亮">${fsS("fol")}<span class="fsl">Follow</span></button><button class="fschip fsmode" type="button" data-fs="mode"></button><button class="fschip fsslp" type="button" data-fs="sleep" aria-haspopup="menu" aria-label="Sleep timer" title="Sleep timer · 定时停止">${fsS("moon")}<span></span></button><span class="fsvol"><button class="fsb fsmute" type="button" data-fs="mute" aria-label="Mute" style="width:36px;height:36px"></button><input type="range" min="0" max="100" value="100" aria-label="Volume"></span><button class="fschip" type="button" data-fs="list" aria-label="Playlist" title="Playlist · 播放列表">${fsS("list")}<span class="fsl">Playlist</span><em class="fsn"></em></button></div></div>`;
 FSX.querySelector(".fsbody").prepend(FSTX); document.body.append(FSX);
@@ -5944,15 +5961,15 @@ function fspPaint(){ if(!FSP.open) return; if(GP.id&&GP.id!==FSP.id&&!FSP.busy){
   const A=fsA(), m=gpMeta(FSP.id)||{}, d=fspDur(), t=A?(A.currentTime||0):0, on=!!A&&auOn(A), pc=d>0?Math.min(100,t/d*100):0;
   FSX.classList.toggle("fsplay",on);
   fsQA(".fsti").forEach(e=>gpTxt(e,m.title||"")); gpTxt(fsQ(".fstt b"),m.title||""); gpTxt(fsQ(".fstt span"),m.sub||""); gpTxt(fsQ(".fscov small"),(m.sub||"").split(" · ")[0]); gpTxt(fsQ(".fscov span"),(m.sub||"").split(" · ").slice(1).join(" · ")||m.sub||"");
-  fsQ(".fsseek .fl").style.width=pc+"%"; fsQ(".fsseek .kn").style.left=pc+"%"; fsQ(".fsthin i").style.width=pc+"%"; fsQ(".fsseek").setAttribute("aria-valuenow",Math.round(pc));
+  fsQ(".fsseek .fl").style.width=pc+"%"; fsQ(".fsseek .kn").style.left=pc+"%"; fsQ(".fsthin i").style.width=pc+"%"; fsQ(".fsthin .kn").style.left=pc+"%"; fsQ(".fsthin").setAttribute("aria-valuenow",Math.round(pc)); fsQ(".fsseek").setAttribute("aria-valuenow",Math.round(pc));
   const D=A&&A._ld; fsQ(".fsseek .bf").style.width=(D?(D.done?100:D.total?Math.round(D.got/D.total*100):0):A&&A.duration?100:0)+"%";
   gpTxt(fsQ(".t0"),rlFmt(t)); gpTxt(fsQ(".t1"),"−"+rlFmt(Math.max(0,d-t))); const rate=A?A.playbackRate:(FSP.id&&FSP.id.startsWith("rl:")?state.rlrate||1:MRATE);
-  gpTxt(fsQ(".fsspd"),rFmt(rate)); gpTxt(fsQ(".fsmt"),rlFmt(t)+" / "+rlFmt(d)+" · "+rFmt(rate)); gpTxt(fsQ(".fshmt"),rlFmt(t)+" / "+rlFmt(d));
+  fsQA(".fsspd").forEach(e=>gpTxt(e,rFmt(rate))); const sk=FSP.secs.length?FSP.secs[FSP.secs.reduce((a,s,i)=>t+0.3>=s.t?i:a,0)].n:""; gpTxt(fsQ(".fsmt"),rlFmt(t)+" / "+rlFmt(d)+(sk?" · "+sk:"")); gpTxt(fsQ(".fshmt"),rlFmt(t)+" / "+rlFmt(d));
   const fo=fspFolOn(); fsQA(".fsfol").forEach(b=>b.setAttribute("aria-pressed",fo)); fsQ(".fsback").classList.toggle("on",FSP.uf&&fo&&!!FSP.host);
-  const mo=gpModeNow(), mb=fsQ(".fsmode"); if(mb.dataset.m!==mo){ mb.dataset.m=mo; mb.innerHTML=GPM[mo][2].replace(' class="st"','')+`<span class="fsl">${GPM[mo][1]}</span>`; mb.title=GPM[mo][0]+" · "+GPM[mo][1]; mb.setAttribute("aria-label","Play mode: "+GPM[mo][0]) }
+  const mo=gpModeNow(); fsQA(".fsmode").forEach(mb=>{ if(mb.dataset.m!==mo){ mb.dataset.m=mo; mb.innerHTML=GPM[mo][2].replace(' class="st"','')+(mb.classList.contains("fschip")?`<span class="fsl">${GPM[mo][1]}</span>`:""); mb.title=GPM[mo][0]+" · "+GPM[mo][1]; mb.setAttribute("aria-label","Play mode: "+GPM[mo][0]) } });
   const sl=fsQ(".fsslp"); sl.setAttribute("aria-pressed",gpSleepOn()); gpTxt(sl.querySelector("span"),gpSleepTxt());
   const mu=!!A&&A.muted, vb=fsQ(".fsmute"); if(vb.dataset.m!==String(mu)){ vb.dataset.m=mu; vb.innerHTML=fsS(mu?"mute":"vol") } const vi=fsQ(".fsvol input"); if(document.activeElement!==vi) vi.value=Math.round((A?A.volume:1)*100);
-  gpTxt(fsQ(".fsn"),String(GP.list.length||"")); fsQ(".fsn").hidden=!GP.list.length;
+  fsQA(".fsn").forEach(e=>{ gpTxt(e,String(GP.list.length||"")); e.hidden=!GP.list.length });
   const zb=fsQ(".fszh"), h=FSP.host; zb.setAttribute("aria-pressed",!(document.body.classList.contains("hide-zh")||(h&&(h.classList.contains("cnozh")||!!h.closest(".cnozh")))||FSTX.classList.contains("fsnozh")));
   const k=FSP.secs.reduce((a,s,i)=>t+0.3>=s.t?i:a,0); fsQA(".fssecs button").forEach((b,i)=>b.classList.toggle("now",i===k&&(t>0||on)));
   const q=gpQueue(), n=q.indexOf(FSP.id), nx=n>=0&&n+1<q.length?gpMeta(q[n+1]):(GP.mode==="all"&&q.length>1?gpMeta(q[0]):null), ne=fsQ(".fsnext"), nt=nx?nx.title:"";
@@ -6006,9 +6023,17 @@ FSX.addEventListener("click",e=>{ const t=e.target.closest("[data-fst]"); if(t){
   addEventListener("pointerup",end); addEventListener("pointercancel",()=>{ y0=null; FSX.style.transform="" }) }
 fsQ(".fsmini > span").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); fspAct("col") } });
 fsQ(".fsvol input").addEventListener("input",e=>{ const A=fsA(); if(A){ A.volume=+e.target.value/100; if(A.muted&&A.volume>0) A.muted=false; A.dispatchEvent(new Event("volumechange")) } fspPaint() });
-{ const sk=fsQ(".fsseek"); let dn=false; const at=e=>{ const r=sk.getBoundingClientRect(); fspSeek((e.clientX-r.left)/r.width*fspDur()) };
-  sk.addEventListener("pointerdown",e=>{ dn=true; try{ sk.setPointerCapture(e.pointerId) }catch(z){} at(e) }); sk.addEventListener("pointermove",e=>{ if(dn) at(e) }); sk.addEventListener("pointerup",()=>{ dn=false });
+/* §169: the main seek bar and the collapsed bar's top-edge progress line seek the same way (tap or drag; arrows ±3 s) */
+function fspSeekBind(sk,tip){ let dn=false; const at=e=>{ const r=sk.getBoundingClientRect(), f=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)), d=fspDur(); fspSeek(f*d); if(tip){ gpTxt(tip,rlFmt(f*d)); tip.style.left=(f*100)+"%" } };
+  sk.addEventListener("pointerdown",e=>{ dn=true; sk.classList.add("drag"); try{ sk.setPointerCapture(e.pointerId) }catch(z){} at(e); e.preventDefault() }); sk.addEventListener("pointermove",e=>{ if(dn) at(e) });
+  const up=()=>{ dn=false; sk.classList.remove("drag") }; sk.addEventListener("pointerup",up); sk.addEventListener("pointercancel",up);
   sk.addEventListener("keydown",e=>{ const A=fsA(); if(!A) return; if(e.key==="ArrowLeft"){ e.preventDefault(); fspSeek(A.currentTime-3) } if(e.key==="ArrowRight"){ e.preventDefault(); fspSeek(A.currentTime+3) } }) }
+fspSeekBind(fsQ(".fsseek")); fspSeekBind(fsQ(".fsthin"),fsQ(".fsthin .tip"));
+/* §169: swipe up on the collapsed bar expands it; swipe down on the open controls (not on a slider) collapses them */
+{ let y0=null; const ct=fsQ(".fsct");
+  ct.addEventListener("pointerdown",e=>{ if(e.pointerType==="mouse"||FSX.classList.contains("fsL")||e.target.closest(".fsseek,.fsthin,input")) return; y0=e.clientY });
+  const end=e=>{ if(y0===null) return; const dy=e.clientY-y0; y0=null; if(dy<-36&&FSP.col) fspAct("col"); else if(dy>36&&!FSP.col) fspAct("col") };
+  ct.addEventListener("pointerup",end); ct.addEventListener("pointercancel",()=>{ y0=null }) }
 addEventListener("keydown",e=>{ if(!FSP.open||e.key!=="Escape") return; if(!FSM.hidden){ FSM.hidden=true; return } if(document.querySelector(".pop:not([hidden]),.selbar:not([hidden]),.askp:not([hidden]),.ampop:not([hidden])")||!GL.hidden||!GM.hidden||!GSM.hidden) return; fspClose() },true);
 
 const mPos=(w,m)=>{ if(!m) return ""; const d=String(w.pos||"").split(",")[0].trim(), P=new Set((w.m||[]).map(x=>x.pos||d)); const t=m.pos||d; return P.size>1?`<span class="mpos" title="${esc(t)}">${esc(POSAB[t]||t)}</span>`:"" };
@@ -7887,4 +7912,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell c28f021c6f12 -->
+<!-- shell 1d9f97fe36c5 -->
