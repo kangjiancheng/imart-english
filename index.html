@@ -2790,7 +2790,7 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fsp{--fsctbg:linear-gradient(to bottom,color-mix(in srgb,var(--accent) 10%,var(--bg)),color-mix(in srgb,var(--accent) 4%,var(--bg)) 70%)}
 /* §169: Collapse / expand = a plain chevron on a small tab that sticks out ABOVE the panel's top edge at the right
    (same ground and hairline as the panel, no button border); it points down when open, up when collapsed */
-#fsp .fstog{position:absolute;right:max(18px,calc((100% - 780px)/2));bottom:100%;width:60px;height:24px;margin-bottom:1px;padding:0;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 10%,var(--bg));display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:2}
+#fsp .fstog{position:absolute;right:26px;bottom:100%;width:60px;height:24px;margin-bottom:1px;padding:0;border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));border-bottom:0;border-radius:12px 12px 0 0;background:color-mix(in srgb,var(--accent) 10%,var(--bg));display:flex;align-items:center;justify-content:center;color:var(--muted);z-index:2}
 #fsp .fstog:hover{color:var(--accent)}
 #fsp .fstog svg{width:20px;height:20px;transition:transform .2s}
 #fsp.fscol .fstog svg{transform:rotate(180deg)}
@@ -2798,7 +2798,10 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fsp:not(.fsL) .fsct{touch-action:none;z-index:3}
 /* §167: portrait controls = a flat bar in the layout's last row, drawn like the header (same ground, one hairline, square
    corners): the text ends above it and never runs under it */
-#fsp:not(.fsL) .fsct{gap:10px;border-top:1px solid color-mix(in srgb,var(--accent) 18%,var(--line));box-shadow:0 -10px 24px -18px rgba(10,20,40,.35);padding:12px max(18px,calc((100% - 780px)/2),env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(18px,calc((100% - 780px)/2),env(safe-area-inset-left,0px));position:relative}
+/* §171: portrait controls = a floating card pinned at the bottom: inset from the left, right and bottom edges (max
+   820 px wide, centred), rounded, soft shadow. It still sits in the layout's last grid row, so the text ends above it
+   and nothing shows under or beside it but the page ground */
+#fsp:not(.fsL) .fsct{gap:10px;position:relative;margin:8px max(14px,calc((100% - 820px)/2),env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,calc((100% - 820px)/2),env(safe-area-inset-left,0px));padding:14px 18px 12px;border:1px solid color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:22px;box-shadow:0 10px 30px -8px rgba(10,20,40,.22),0 2px 6px rgba(10,20,40,.06)}
 #fsp.fsL .fsct{border-right:1px solid var(--line);padding:12px 24px 20px;overflow:hidden}
 #fsp.fsL .fsmini,#fsp.fsL .fsthin{display:none!important}
 .fscov,.fssecs,.fsnext,.fsltop,.fsspc{display:none}
@@ -2874,7 +2877,7 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 .fsthin:hover .kn,.fsthin.drag .kn{transform:scale(1.35)}
 .fsthin .tip{display:none;position:absolute;bottom:24px;transform:translateX(-50%);padding:2px 7px;border-radius:6px;background:var(--ink);color:var(--paper);font:600 12px var(--f-mono);white-space:nowrap;pointer-events:none}
 .fsthin.drag .tip{display:block}
-#fsp.fscol:not(.fsL) .fsct{padding-top:6px;padding-bottom:max(4px,env(safe-area-inset-bottom,0px));gap:0}
+#fsp.fscol:not(.fsL) .fsct{padding:6px 12px 4px;border-radius:18px;gap:0}
 #fsp.fscol:not(.fsL) .fsct > *{display:none}
 #fsp.fscol:not(.fsL) .fsct > .fsmini{display:flex}
 #fsp.fscol:not(.fsL) .fsct > .fsthin{display:block}
@@ -2884,7 +2887,7 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fspm .fsmh{font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);padding:6px 10px 2px}
 #fspm button[aria-checked=true]{color:var(--accent);font-weight:700}
 #fspm button[aria-checked=true]::after{content:"✓";margin-left:auto;padding-left:12px}
-@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{padding-left:12px;padding-right:12px} #fsp .fsedge span{display:none} #fsp .fsmini .fsm3,#fsp .fsmini .fsmode,#fsp .fsmini .fsspd,#fsp .fsmini [data-fs=go]{display:none} .fsmtime{flex:none;font-size:13px;padding-left:0} .fsmt2{margin-left:4px;padding-left:4px} #fsp .fsmini .fsb{width:38px} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini{justify-content:space-between} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
+@media (max-width:560px){ #fsp .fspp{width:60px;height:60px} .fstp{gap:6px} #fsp .fsbig{width:46px;height:46px} #fsp:not(.fsL) .fsct{margin-left:8px;margin-right:8px;margin-bottom:max(8px,env(safe-area-inset-bottom,0px));padding-left:10px;padding-right:10px} #fsp.fscol:not(.fsL) .fsct{padding-left:6px;padding-right:6px} #fsp .fstog{right:20px} #fsp .fsedge span{display:none} #fsp .fsmini .fsm3,#fsp .fsmini .fsmode,#fsp .fsmini .fsspd,#fsp .fsmini [data-fs=go]{display:none} .fsmtime{flex:none;font-size:13px;padding-left:0} .fsmt2{margin-left:4px;padding-left:4px} #fsp .fsmini .fsb{width:38px} #fsp .fsedge{width:40px;padding:0;justify-content:center} #fsp .fsmini{justify-content:space-between} .fstools{flex-wrap:nowrap;gap:5px;justify-content:space-between} #fsp .fstools .fsl,.fsvol input{display:none} #fsp .fstools .fschip{padding:0 11px} .fsvol{margin-left:0} }
 @media (prefers-reduced-motion:reduce){ #fsp{animation:none} }
 </style>
 
@@ -7916,4 +7919,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell edae2b4d220f -->
+<!-- shell 34b8b8ff1486 -->
