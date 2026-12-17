@@ -2793,6 +2793,10 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fsp.fsL .fstog{display:none!important}
 /* §174: ⤡ closes the playing room (the reverse of the mini player's ⤢), right after the playlist, before the chevron */
 #fsp .fsmin svg{width:20px;height:20px}
+/* §175: no volume control in the player (he asked to remove it; the device buttons set the volume); the tools stay on one row */
+#fsp .fsvol{display:none!important}
+#fsp:not(.fsL) .fstools{flex-wrap:nowrap}
+#fsp:not(.fsL) .fstools [data-fs=list]{margin-left:auto}
 #fsp:not(.fsL) .fsct{touch-action:none;z-index:3}
 #fsp .fstx{isolation:isolate}   /* §172: the ✨ layer inside the text stays under the floating card */
 /* §167: portrait controls = a flat bar in the layout's last row, drawn like the header (same ground, one hairline, square
@@ -7916,4 +7920,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 54eb23c06128 -->
+<!-- shell f1ac230dc265 -->
