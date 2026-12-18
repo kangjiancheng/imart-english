@@ -2888,6 +2888,11 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 #fsp.fscol:not(.fsL) .fsthin:hover .r,#fsp.fscol:not(.fsL) .fsthin:hover i,#fsp.fscol:not(.fsL) .fsthin.drag .r,#fsp.fscol:not(.fsL) .fsthin.drag i{top:-4px;height:7px;border-radius:4px}
 #fsp.fscol:not(.fsL) .fsthin .tip{bottom:42px}
 #fsp .fsthin .tip,#fsp .fsseek .tip{border:0}
+/* §180 (18 Dec 2026): collapsed card — more room between the progress line and the buttons (touch strip ends above them), and a clearer shadow all round */
+#fsp.fscol:not(.fsL) .fsct{padding-top:14px;padding-bottom:12px;box-shadow:0 -4px 16px -6px rgba(10,20,40,.16),0 3px 10px rgba(10,20,40,.12),0 18px 44px -10px rgba(10,20,40,.45)}
+#fsp.fscol:not(.fsL) .fsthin{height:16px}
+:root[data-theme="dark"] #fsp.fscol:not(.fsL) .fsct{box-shadow:0 -4px 18px -6px rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.45),0 18px 44px -10px rgba(0,0,0,.8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #fsp.fscol:not(.fsL) .fsct{box-shadow:0 -4px 18px -6px rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.45),0 18px 44px -10px rgba(0,0,0,.8)}}
 #fsp.fscol:not(.fsL) .fsmini button{position:relative;z-index:2;right:auto}
 #fsp .fsmini .fsfol[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
 #fspm{z-index:61}
@@ -7941,4 +7946,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 6500295f84c0 -->
+<!-- shell 9ce08d697c23 -->
