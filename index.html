@@ -2883,11 +2883,12 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 /* §178 (18 Dec 2026): collapsed progress line sits ON the card's top border, between the rounded corners; its touch strip stays inside the card (§170), so the button row has even top / bottom padding */
 #fsp.fscol:not(.fsL) .fsct{padding-top:4px;padding-bottom:4px}
 #fsp.fscol:not(.fsL) .fsthin{position:absolute;top:0;left:18px;right:18px;height:22px;margin:0;z-index:1}
-#fsp.fscol:not(.fsL) .fsthin .r,#fsp.fscol:not(.fsL) .fsthin i{top:-2px;height:3px;border-radius:2px}
-#fsp.fscol:not(.fsL) .fsthin .kn{top:-6px;width:10px;height:10px;margin-left:-5px}
-#fsp.fscol:not(.fsL) .fsthin:hover .r,#fsp.fscol:not(.fsL) .fsthin:hover i,#fsp.fscol:not(.fsL) .fsthin.drag .r,#fsp.fscol:not(.fsL) .fsthin.drag i{top:-3px;height:5px;border-radius:3px}
-#fsp.fscol:not(.fsL) .fsthin .tip{bottom:14px}
-#fsp.fscol:not(.fsL) .fsmini button{position:relative;z-index:2}
+#fsp.fscol:not(.fsL) .fsthin .r,#fsp.fscol:not(.fsL) .fsthin i{top:-3px;height:5px;border-radius:3px}
+#fsp.fscol:not(.fsL) .fsthin .kn{top:-7.5px;width:14px;height:14px;margin-left:-7px}
+#fsp.fscol:not(.fsL) .fsthin:hover .r,#fsp.fscol:not(.fsL) .fsthin:hover i,#fsp.fscol:not(.fsL) .fsthin.drag .r,#fsp.fscol:not(.fsL) .fsthin.drag i{top:-4px;height:7px;border-radius:4px}
+#fsp.fscol:not(.fsL) .fsthin .tip{bottom:42px}
+#fsp .fsthin .tip,#fsp .fsseek .tip{border:0}
+#fsp.fscol:not(.fsL) .fsmini button{position:relative;z-index:2;right:auto}
 #fsp .fsmini .fsfol[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
 #fspm{z-index:61}
 #fspm .fsmh{font:600 11px var(--f-mono);letter-spacing:.06em;color:var(--muted);padding:6px 10px 2px}
@@ -7940,4 +7941,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 9454fdbcabda -->
+<!-- shell 6500295f84c0 -->
