@@ -51805,6 +51805,386 @@
      "zh": "播客里的提示其实是“↑ Back”和“↓ Back”；改后的句子保留了你说的 Back to top / Back to bottom 的意思。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-19-2",
+   "src": "chat/2026-12-19-2",
+   "g": "dev-requests",
+   "date": "2026-12-19",
+   "ctx": "Asking to move My English labels above the sentences and cut the indent",
+   "ctxz": "要求把 My English 的标签移到句子上方，并去掉左侧缩进",
+   "reg": "Instruction · AI agent",
+   "orig": "Help me refine my English check the layout, move the label to the sentence head, not the left, the intent, the biggest gap. We need to shrink the left gap as normal, so the content will show more in one line.",
+   "fixed": "Please refine the My English layout. Move each label above its sentence instead of to its left. The indent leaves the biggest gap. We need to shrink the left gap to a normal size so more content fits on one line.",
+   "zh": "请优化 My English 的布局。把每个标签放到句子上方，而不是左边。缩进留出的空白最大。我们需要把左侧空白缩小到正常大小，这样一行能显示更多内容。",
+   "best": {
+    "en": "In My English, put each label (✗ Mine, ✓ Fixed) on its own line above the sentence and drop the left indent, so more text fits on each line.",
+    "zh": "在 My English 里，把每个标签（✗ Mine、✓ Fixed）单独放在句子上方一行，去掉左侧缩进，让每行能放下更多文字。",
+    "note": "One sentence says what to move, where, and why.",
+    "notez": "一句话说清移什么、移到哪、为什么。"
+   },
+   "fixes": [
+    {
+     "bad": "Help me refine my English check the layout",
+     "good": "Please refine the My English layout",
+     "at": "Please refine the My English layout",
+     "tag": "Run-on",
+     "tagz": "连写句",
+     "en": "Two verbs (refine, check) run together with nothing joining them, and the whole message is one long comma chain. Name the thing once (\"the My English layout\") and end the sentence there.",
+     "zh": "refine 和 check 两个动词挤在一起，没有连接词，整段又用逗号一路连下去。只说一次对象（the My English layout），然后句子就在这里结束。"
+    },
+    {
+     "bad": "move the label to the sentence head",
+     "good": "Move each label above its sentence",
+     "at": "Move each label above its sentence",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"The sentence head\" can mean the start of the line, so it was read that way at first. \"Above its sentence\" says exactly where the label goes.",
+     "zh": "the sentence head 也可以理解为“句子开头”，所以一开始被这样理解了。above its sentence 才准确说明标签放在哪里。"
+    },
+    {
+     "bad": "not the left",
+     "good": "instead of to its left",
+     "at": "instead of to its left",
+     "tag": "Preposition",
+     "tagz": "介词",
+     "en": "Keep the same pattern on both sides: \"above its sentence instead of to its left\". \"The left\" alone needs \"to\" or \"on\".",
+     "zh": "前后保持同样的结构：above its sentence instead of to its left。单说 the left 需要加 to 或 on。"
+    },
+    {
+     "bad": "the intent, the biggest gap",
+     "good": "The indent leaves the biggest gap",
+     "at": "The indent leaves the biggest gap",
+     "tag": "Missing verb",
+     "tagz": "缺动词",
+     "en": "\"Intent\" (purpose) is a voice-typing slip for \"indent\" (the space at the start of a line). The phrase also needs a verb: the indent leaves the biggest gap.",
+     "zh": "intent（意图）是语音输入把 indent（行首缩进）听错了。这句还缺动词：the indent leaves the biggest gap。"
+    },
+    {
+     "bad": "as normal",
+     "good": "to a normal size",
+     "at": "to a normal size",
+     "tag": "Preposition",
+     "tagz": "介词",
+     "en": "\"As normal\" means \"as usual\". With shrink, use \"to\" for the result: shrink it to a normal size.",
+     "zh": "as normal 意思是“像往常一样”。shrink 表示缩到某个结果要用 to：shrink it to a normal size。"
+    },
+    {
+     "bad": "the content will show more in one line",
+     "good": "more content fits on one line",
+     "at": "more content fits on one line",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "Content doesn't \"show more\"; more of it \"fits\". Text sits \"on\" a line, not \"in\" it. Use the present tense for the result.",
+     "zh": "内容不是 show more，而是能 fit 更多。文字是 on a line，不是 in。结果用一般现在时。"
+    }
+   ],
+   "px": [
+    {
+     "p": "refine",
+     "zh": "优化，改进细节",
+     "note": "Make small changes to improve something that already works.",
+     "notez": "对已经能用的东西做小的改进。",
+     "ctx": "Polish the My English layout.",
+     "ctxz": "打磨 My English 的布局。",
+     "ex": "Let's refine the onboarding copy before launch.",
+     "exz": "发布前我们再打磨一下引导文案。",
+     "alt": [
+      [
+       "polish",
+       "casual",
+       "打磨"
+      ],
+      [
+       "fine-tune",
+       "neutral",
+       "微调"
+      ]
+     ]
+    },
+    {
+     "p": "indent",
+     "zh": "缩进",
+     "note": "The empty space at the start of a line or block.",
+     "notez": "行或段落开头的空白。",
+     "ctx": "The empty column left of each sentence.",
+     "ctxz": "每句左边空出来的那一列。",
+     "ex": "Remove the indent on the first paragraph.",
+     "exz": "去掉第一段的缩进。",
+     "alt": [
+      [
+       "left margin",
+       "design",
+       "左边距"
+      ],
+      [
+       "left padding",
+       "CSS",
+       "左内边距"
+      ]
+     ],
+     "tip": "Don't mix it up with \"intent\" (purpose).",
+     "tipz": "别和 intent（意图）搞混。"
+    },
+    {
+     "p": "on its own line",
+     "zh": "单独一行",
+     "note": "Alone on a line, with nothing else beside it.",
+     "notez": "单独占一行，旁边没有别的内容。",
+     "ctx": "The label sits alone above the sentence.",
+     "ctxz": "标签单独放在句子上方。",
+     "ex": "Put each step on its own line.",
+     "exz": "每个步骤单独写一行。",
+     "alt": [
+      [
+       "on a separate line",
+       "neutral",
+       "另起一行"
+      ]
+     ]
+    },
+    {
+     "p": "fits on one line",
+     "zh": "一行放得下",
+     "note": "fit = there is enough room for it.",
+     "notez": "fit 表示空间够放得下。",
+     "ctx": "With no indent, more words fit in each line.",
+     "ctxz": "没有缩进后，每行能放更多词。",
+     "ex": "Keep the title short so it fits on one line.",
+     "exz": "标题写短一点，这样一行放得下。",
+     "alt": [
+      [
+       "fits in one row",
+       "UI",
+       "一行放得下"
+      ]
+     ],
+     "tip": "Say \"on one line\", not \"in one line\".",
+     "tipz": "说 on one line，不说 in one line。"
+    },
+    {
+     "p": "instead of",
+     "zh": "而不是",
+     "note": "Replaces one option with another.",
+     "notez": "用一个选项代替另一个。",
+     "ctx": "Above the sentence, not to its left.",
+     "ctxz": "放在句子上方，而不是左边。",
+     "ex": "Use a dropdown instead of radio buttons.",
+     "exz": "用下拉框代替单选按钮。",
+     "alt": [
+      [
+       "rather than",
+       "neutral",
+       "而不是"
+      ]
+     ]
+    },
+    {
+     "p": "drop the left indent",
+     "zh": "去掉左侧缩进",
+     "note": "drop = remove or stop using something.",
+     "notez": "drop 表示去掉、不再使用。",
+     "ctx": "Remove the label column's space.",
+     "ctxz": "去掉标签列占的空间。",
+     "ex": "We can drop the old API once the app updates.",
+     "exz": "应用更新后我们就可以弃用旧接口。",
+     "alt": [
+      [
+       "remove",
+       "neutral",
+       "去掉"
+      ],
+      [
+       "get rid of",
+       "casual",
+       "去掉"
+      ]
+     ]
+    },
+    {
+     "p": "wastes a lot of space",
+     "zh": "浪费很多空间",
+     "note": "Takes up room without giving anything useful.",
+     "notez": "占了地方却没有用处。",
+     "ctx": "The indent leaves an empty area.",
+     "ctxz": "缩进留下一大片空白。",
+     "ex": "This sidebar wastes a lot of space on small screens.",
+     "exz": "这个侧边栏在小屏上浪费很多空间。",
+     "alt": [
+      [
+       "takes up too much room",
+       "casual",
+       "太占地方"
+      ]
+     ]
+    },
+    {
+     "p": "label column",
+     "zh": "标签列",
+     "note": "A narrow column that only holds labels.",
+     "notez": "只放标签的窄列。",
+     "ctx": "The column with ✗ Mine and ✓ Fixed.",
+     "ctxz": "放 ✗ Mine 和 ✓ Fixed 的那一列。",
+     "ex": "The table's label column is too wide on phones.",
+     "exz": "表格的标签列在手机上太宽了。",
+     "alt": [
+      [
+       "left column",
+       "UI",
+       "左列"
+      ]
+     ]
+    },
+    {
+     "p": "full width",
+     "zh": "全宽",
+     "note": "The whole width of the container.",
+     "notez": "容器的全部宽度。",
+     "ctx": "The sentences use the whole card width.",
+     "ctxz": "句子占满整个卡片宽度。",
+     "ex": "Make the search bar full width on mobile.",
+     "exz": "手机上让搜索栏占满全宽。",
+     "alt": [
+      [
+       "the whole width",
+       "neutral",
+       "整个宽度"
+      ],
+      [
+       "edge to edge",
+       "design",
+       "从边到边"
+      ]
+     ]
+    },
+    {
+     "p": "tighten",
+     "zh": "收紧，使更紧凑",
+     "note": "Make a layout more compact by removing extra space.",
+     "notez": "去掉多余空间，让布局更紧凑。",
+     "ctx": "Make the card layout more compact.",
+     "ctxz": "让卡片布局更紧凑。",
+     "ex": "Can you tighten the spacing between the list items?",
+     "exz": "能把列表项之间的间距收紧一点吗？",
+     "alt": [
+      [
+       "make it more compact",
+       "neutral",
+       "更紧凑"
+      ]
+     ]
+    },
+    {
+     "p": "easier to scan",
+     "zh": "更容易快速浏览",
+     "note": "scan = look over quickly to find what you need.",
+     "notez": "scan 表示快速扫一眼找需要的东西。",
+     "ctx": "He reviews many cards quickly.",
+     "ctxz": "他要快速看很多卡片。",
+     "ex": "Bold the key words so the list is easier to scan.",
+     "exz": "把关键词加粗，列表更容易扫读。",
+     "alt": [
+      [
+       "easier to skim",
+       "neutral",
+       "更容易略读"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Please put the labels above the sentences and remove the left indent. Right now it wastes a lot of space.",
+     "zh": "请把标签放到句子上方，去掉左侧缩进。现在太浪费空间了。",
+     "use": "A quick, clear request.",
+     "usez": "简短明确地提要求。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "My English cards: move the ✗ Mine / ✓ Fixed labels onto their own line above each sentence, remove the label column, and let the text use the full width.",
+     "zh": "My English 卡片：把 ✗ Mine / ✓ Fixed 标签移到每句上方单独一行，去掉标签列，让文字占满全宽。",
+     "use": "A short spec for an AI coding agent.",
+     "usez": "给 AI 编程助手的简短需求。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you tighten the My English layout? The labels take up a whole column on the left, so less text fits on each line.",
+     "zh": "能把 My English 的布局收紧一点吗？标签在左边占了一整列，所以每行放的文字变少了。",
+     "use": "Asking a teammate without sounding demanding.",
+     "usez": "请同事改动又不想显得强硬时。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "The left indent on the My English cards is way too wide. Can we move the labels up and use the full width?",
+     "zh": "My English 卡片左边的缩进太宽了。能把标签挪上去、占满全宽吗？",
+     "use": "A quick message to someone you work with every day.",
+     "usez": "给天天一起工作的人的简短消息。"
+    },
+    {
+     "label": "Design feedback",
+     "labelz": "设计反馈",
+     "en": "The label column creates a big empty gap on the left. Putting each label above its sentence would make the cards more compact and easier to scan.",
+     "zh": "标签列在左边造成一大块空白。把每个标签放到句子上方，卡片会更紧凑、更容易快速浏览。",
+     "use": "Explaining why a design change helps.",
+     "usez": "说明某个设计改动为什么更好。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Move X above Y instead of to its left.",
+     "zh": "把 X 放到 Y 上方，而不是左边。",
+     "ex": "Move the error message above the field instead of to its right.",
+     "exz": "把错误提示放到输入框上方，而不是右边。"
+    },
+    {
+     "p": "Shrink X to Y so (that) Z.",
+     "zh": "把 X 缩小到 Y，这样 Z。",
+     "ex": "Shrink the sidebar to 200 px so the editor has more room.",
+     "exz": "把侧边栏缩到 200 像素，让编辑器有更多空间。"
+    },
+    {
+     "p": "X leaves a big gap.",
+     "zh": "X 留下一大块空白。",
+     "ex": "The fixed header leaves a big gap on small phones.",
+     "exz": "固定的顶栏在小屏手机上留下一大块空白。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Run-on: several requests joined by commas in one sentence; give each its own sentence (fix 1).",
+     "zh": "连写句：几个要求用逗号连成一句；每个要求单独成句（第 1 处）。"
+    },
+    {
+     "en": "Prepositions: \"shrink to a normal size\", \"on one line\" (fixes 5 and 6).",
+     "zh": "介词：shrink to a normal size、on one line（第 5、6 处）。"
+    },
+    {
+     "en": "Missing verb: \"the indent, the biggest gap\" needs a verb such as \"leaves\" (fix 4).",
+     "zh": "缺动词：the indent, the biggest gap 需要加 leaves 之类的动词（第 4 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The request is clear: no label column, labels above the sentences, more text per line.",
+     "zh": "要求很清楚：不要标签列，标签放到句子上方，每行显示更多文字。"
+    },
+    {
+     "ok": false,
+     "en": "\"Sentence head\" was first read as \"the start of the line\"; your follow-up showed you meant above it, so the fixed sentence says \"above its sentence\".",
+     "zh": "sentence head 一开始被理解成“行的开头”；你后面补充说明是放在上方，所以改后的句子写成 above its sentence。"
+    },
+    {
+     "ok": false,
+     "en": "\"Intent\" is a voice-typing slip for \"indent\"; \"my English check\" was read as the My English section.",
+     "zh": "intent 是语音输入把 indent 听错了；my English check 理解为 My English 栏目。"
+    }
+   ]
   }
  ],
  "sync": {

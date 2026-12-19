@@ -2224,6 +2224,12 @@ body.gprail nav.rail{max-height:calc(100vh - var(--barH,110px) - 28px - var(--gp
 .myewo i{font-size:11px;color:var(--muted)}
 .myewc .myedk,.myewa .myedk{color:var(--accent);margin-right:2px}
 
+/* §182 (19 Dec 2026): labels (✗ Mine, ✓ Fixed …) sit on their own line ABOVE their sentence (like the ⭐ box header), not in a left column; the ⭐ / ↻ boxes start at the card edge too, so more text fits on a line */
+.myer{display:block}
+.myer .myek{display:block;float:none;margin:0 0 2px;line-height:1.4;white-space:nowrap}
+.myer .myev{display:block}
+.myer::after{content:"";display:block;clear:both}
+.myebx{margin-left:0}
 /* My English v8: favorites (WORKFLOW §98) */
 .myefav{background:none;border:0;cursor:pointer;font-size:19px;line-height:1;padding:0 2px;color:var(--muted);margin-left:2px}
 .myefav[aria-pressed="true"]{color:var(--star)}
@@ -7965,4 +7971,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 126b674f68e7 -->
+<!-- shell c24b9d44be19 -->
