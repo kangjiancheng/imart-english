@@ -2230,6 +2230,8 @@ body.gprail nav.rail{max-height:calc(100vh - var(--barH,110px) - 28px - var(--gp
 .myer .myev{display:block}
 .myer::after{content:"";display:block;clear:both}
 .myebx{margin-left:0}
+/* §183 (19 Dec 2026): the Fixes / Words / Patterns / My mistakes / Review buttons sit right under ✓ Fixed (above ⭐ Most natural), English only */
+.myetabs{margin-top:6px}
 /* My English v8: favorites (WORKFLOW §98) */
 .myefav{background:none;border:0;cursor:pointer;font-size:19px;line-height:1;padding:0 2px;color:var(--muted);margin-left:2px}
 .myefav[aria-pressed="true"]{color:var(--star)}
@@ -3763,9 +3765,9 @@ function meCard(it){ const L=a=>Array.isArray(a)?a:[], G=ME.groups.find(g=>g.id=
 ${state.meg==="fav"?`<p class="myesrcl"><span class="myedk">From</span> ${esc(G.icon||"")} ${esc(G.title||"")} <span class="myeusez">${esc(G.zh||"")}</span>${it.src?` · <span class="myeusez">${/^chat\//.test(it.src)?"from chat":/^cc\//.test(it.src)?"from Claude Code":"G: archive "+esc(it.src)}</span>`:""}${MEFAV[it.id]?` · <span class="myeusez">saved ${esc(fmtDate(MEFAV[it.id]))}</span>`:""} <button class="myejump" data-mejump="${esc(it.id)}">Go to it in ${esc(G.title||"its group")} →</button></p>`:""}
 ${it.orig?row("bad","✗ Mine",meOrig(it),"",it.origNote||""):""}
 ${row("good","✓ Fixed",meSent(it.fixed,it,true),it.fixed,it.zh)}
+${T.length?`<div class="myetabs" role="tablist">${T.map(t=>`<button class="myetb" data-metab="${t.k}" aria-expanded="false" title="${t.zh}">${t.ic} ${t.en}${t.n?`<span class="myecnt">${t.n}</span>`:""}</button>`).join("")}</div>${T.map(t=>`<div class="myepn" data-mepn="${t.k}" hidden>${t.body}</div>`).join("")}`:""}
 ${it.best?`<div class="myebx myenat"><span class="myedk">⭐ Most natural <span class="myedz">最地道</span></span><p class="myes">${meSent(it.best.en,it,false)} ${meSay(it.best.en||"")}</p>${it.best.zh?`<p class="myez">${esc(it.best.zh)}</p>`:""}</div>`:""}
 ${A.length?`<div class="myebx myealt"><span class="myedk">↻ Other ways to say it <span class="myedz">其他说法</span></span>${A.slice(0,3).map(a=>`<div class="myeav">${a.label||a.use?`<p class="myeavh">${a.label?`<span class="myeavl">${esc(a.label)}${a.labelz?" · "+esc(a.labelz):""}</span>`:""}${a.use?`<span class="myeuse2">${esc(a.use)}${a.usez?` <span class="myeusez">${esc(a.usez)}</span>`:""}</span>`:""}</p>`:""}<p class="myes">${meSent(a.en,it,false)} ${meSay(a.en||"")}</p>${a.zh?`<p class="myez">${esc(a.zh)}</p>`:""}</div>`).join("")}${A.length>3?`<div class="myemore2" hidden>${A.slice(3).map(a=>`<div class="myeav">${a.label||a.use?`<p class="myeavh">${a.label?`<span class="myeavl">${esc(a.label)}${a.labelz?" · "+esc(a.labelz):""}</span>`:""}${a.use?`<span class="myeuse2">${esc(a.use)}${a.usez?` <span class="myeusez">${esc(a.usez)}</span>`:""}</span>`:""}</p>`:""}<p class="myes">${meSent(a.en,it,false)} ${meSay(a.en||"")}</p>${a.zh?`<p class="myez">${esc(a.zh)}</p>`:""}</div>`).join("")}</div><button class="myemav" data-memav="1" aria-expanded="false">＋ ${A.length-3} more ways · 更多说法</button>`:""}</div>`:""}
-${T.length?`<div class="myetabs" role="tablist">${T.map(t=>`<button class="myetb" data-metab="${t.k}" aria-expanded="false">${t.ic} ${t.en} <span class="tr tri">${t.zh}</span>${t.n?`<span class="myecnt">${t.n}</span>`:""}</button>`).join("")}</div>${T.map(t=>`<div class="myepn" data-mepn="${t.k}" hidden>${t.body}</div>`).join("")}`:""}
 </article>` }
 document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-metab]"); if(!b) return; const art=b.closest(".myec"); if(!art) return;
   const k=b.dataset.metab, open=b.getAttribute("aria-expanded")!=="true";
@@ -7971,4 +7973,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell c24b9d44be19 -->
+<!-- shell cefd1847d17c -->
