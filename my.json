@@ -51322,6 +51322,489 @@
      "zh": "AI ask results stars behavior. 只是个标题，不是句子，所以删掉了。related position 理解为“跟着对应单词的同一位置”。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-19-1",
+   "src": "chat/2026-12-19-1",
+   "g": "bug-reports",
+   "date": "2026-12-19",
+   "ctx": "Asking to make the playing room's follow-back tip calm, like the podcast's",
+   "ctxz": "要求把播放室的“回到当前”提示做得像播客那样自然",
+   "reg": "Bug report · AI agent",
+   "orig": "Help me fix the follow behavior. There is the X issue. It will suddenly occur the tips and this will influence me readability habit. And the tips is also since X issue. Exit issue. Exit issue. Exit. You should make the follow more natural and smoother, like the original play bar follow habit and tips, like the English podcast follow back to top or back to bottom. Just one tips to control this follow behavior. In help me influence, help me optimize the follow back tips in the playroom.",
+   "fixed": "Please fix the follow behavior. There's an existing issue: the tip suddenly pops up, and it interrupts my reading. The tip itself is also part of the existing issue. Please make following more natural and smoother, like the follow behavior and tips on the original play bar, or the \"Back to top\" and \"Back to bottom\" tips in the English podcast. Use just one tip to control following. Please improve the follow-back tip in the playing room.",
+   "zh": "请修复跟随功能。现在有个问题：提示会突然弹出来，打断我阅读。这个提示本身也是现有问题的一部分。请让跟随更自然、更顺滑，就像原来播放栏的跟随功能和提示，或者英语播客里的“回到顶部”“回到底部”提示那样。只用一个提示来控制跟随。请改进播放室里的“回到当前”提示。",
+   "best": {
+    "en": "The \"Back to current\" tip pops up out of nowhere and breaks my reading. Make following work like the podcast player: one ↑/↓ \"Back\" tip that shows only when the playing line is off screen. Please fix this in the playing room.",
+    "zh": "“回到当前”提示总是毫无预兆地弹出来，打断我阅读。请让跟随像播客播放器那样：只有一个 ↑/↓“回到”提示，并且只在正在播放的那行不在屏幕上时才出现。请在播放室里修好它。",
+    "note": "It names the problem in one sentence, then describes exactly how it should behave instead.",
+    "notez": "先用一句话说清问题，再具体描述应该怎样表现。"
+   },
+   "fixes": [
+    {
+     "bad": "There is the X issue",
+     "good": "There's an existing issue",
+     "at": "There's an existing issue",
+     "tag": "Article",
+     "tagz": "冠词",
+     "en": "Use \"an\" when you mention something for the first time. \"X issue\" looks like voice typing for \"existing issue\".",
+     "zh": "第一次提到某事物用 an。X issue 看起来是语音输入把 existing issue 听错了。"
+    },
+    {
+     "bad": "It will suddenly occur the tips",
+     "good": "the tip suddenly pops up",
+     "at": "the tip suddenly pops up",
+     "tag": "Verb use",
+     "tagz": "动词用法",
+     "en": "\"Occur\" can't take an object: you can't \"occur the tips\". For something that appears on screen, say \"pops up\" or \"appears\". It happens every time, so use the present tense.",
+     "zh": "occur 不能带宾语，不能说 occur the tips。屏幕上出现东西用 pops up 或 appears。每次都会发生，所以用一般现在时。"
+    },
+    {
+     "bad": "influence me readability habit",
+     "good": "interrupts my reading",
+     "at": "interrupts my reading",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "Use \"my\" (not \"me\") before a noun. \"Readability\" describes text, not a person, and \"influence\" is too vague: \"interrupts my reading\" says what actually happens.",
+     "zh": "名词前用 my，不用 me。readability 是形容文字是否易读，不是人的阅读；influence 太笼统，interrupts my reading 才说清发生了什么。"
+    },
+    {
+     "bad": "the tips is",
+     "good": "The tip … is",
+     "at": "The tip itself is",
+     "tag": "Agreement",
+     "tagz": "主谓一致",
+     "en": "One tip, so \"the tip is\". \"The tips is\" mixes a plural noun with a singular verb.",
+     "zh": "只有一个提示，所以说 the tip is。the tips is 是复数名词配单数动词。"
+    },
+    {
+     "bad": "since X issue",
+     "good": "part of the existing issue",
+     "at": "part of the existing issue",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Since\" means \"because\" or \"from a time\", so it doesn't fit here. To say the tip belongs to the problem, use \"part of the existing issue\".",
+     "zh": "since 表示“因为”或“自从”，这里不合适。要说提示属于这个问题，用 part of the existing issue。"
+    },
+    {
+     "bad": "original play bar follow habit",
+     "good": "follow behavior … on the original play bar",
+     "at": "follow behavior and tips on the original play bar",
+     "tag": "Word order",
+     "tagz": "语序",
+     "en": "Avoid stacking four nouns. Put the place after the thing: \"the follow behavior on the play bar\". Software has \"behavior\"; people have \"habits\".",
+     "zh": "不要把四个名词堆在一起，把地点放在后面：the follow behavior on the play bar。软件用 behavior，人才用 habit。"
+    },
+    {
+     "bad": "Just one tips",
+     "good": "just one tip",
+     "at": "just one tip",
+     "tag": "Plural",
+     "tagz": "单复数",
+     "en": "\"One\" takes a singular noun: one tip. The sentence also needs a verb: \"Use just one tip to control following.\"",
+     "zh": "one 后面接单数：one tip。这句还缺动词：Use just one tip to control following。"
+    },
+    {
+     "bad": "In help me influence,",
+     "good": "Please improve",
+     "at": "Please improve the follow-back tip",
+     "tag": "Sentence start",
+     "tagz": "句子开头",
+     "en": "\"In help me influence\" has no clear meaning, so start the request directly. \"Improve\" is the everyday word; \"optimize\" sounds like performance work.",
+     "zh": "In help me influence 意思不清，直接开始提要求。improve 是日常说法；optimize 更像在说性能优化。"
+    }
+   ],
+   "px": [
+    {
+     "p": "pops up",
+     "zh": "弹出来",
+     "note": "Something appears on screen suddenly, often without being asked for.",
+     "notez": "东西突然出现在屏幕上，通常不是你主动叫出来的。",
+     "ctx": "The tip appears suddenly while he reads.",
+     "ctxz": "他读的时候提示突然出现。",
+     "ex": "A cookie banner pops up every time I open the page.",
+     "exz": "每次打开页面都会弹出一个 Cookie 提示。",
+     "alt": [
+      [
+       "appears",
+       "neutral",
+       "出现"
+      ],
+      [
+       "shows up",
+       "casual",
+       "冒出来"
+      ]
+     ]
+    },
+    {
+     "p": "out of nowhere",
+     "zh": "毫无预兆地",
+     "note": "Happening suddenly, with no warning or reason you can see.",
+     "notez": "突然发生，没有任何预兆或看得出的原因。",
+     "ctx": "The tip shows up with no warning.",
+     "ctxz": "提示没有任何预兆就出现了。",
+     "ex": "The build failed out of nowhere after a clean install.",
+     "exz": "重新安装后构建毫无预兆地失败了。",
+     "alt": [
+      [
+       "suddenly",
+       "neutral",
+       "突然"
+      ],
+      [
+       "without warning",
+       "formal",
+       "毫无预警地"
+      ]
+     ]
+    },
+    {
+     "p": "interrupts my reading",
+     "zh": "打断我阅读",
+     "note": "interrupt + an activity: stop someone from doing it smoothly.",
+     "notez": "interrupt 加一个活动：让人没法顺利地继续做。",
+     "ctx": "The tip pulls his eyes away from the text.",
+     "ctxz": "提示把他的视线从文字上拉开。",
+     "ex": "The notification sound interrupts my focus every few minutes.",
+     "exz": "通知声每隔几分钟就打断我的专注。",
+     "alt": [
+      [
+       "breaks my reading",
+       "casual",
+       "打断我阅读"
+      ],
+      [
+       "distracts me",
+       "neutral",
+       "让我分心"
+      ]
+     ]
+    },
+    {
+     "p": "existing issue",
+     "zh": "现有问题",
+     "note": "A problem that is already there, not a new one.",
+     "notez": "已经存在的问题，不是新问题。",
+     "ctx": "The follow problem he already noticed.",
+     "ctxz": "他已经注意到的跟随问题。",
+     "ex": "This is an existing issue, not something your change caused.",
+     "exz": "这是个现有问题，不是你的改动造成的。",
+     "alt": [
+      [
+       "known issue",
+       "work",
+       "已知问题"
+      ],
+      [
+       "current problem",
+       "neutral",
+       "目前的问题"
+      ]
+     ]
+    },
+    {
+     "p": "follow behavior",
+     "zh": "跟随行为",
+     "note": "How a feature acts; \"behavior\" is the normal word for what software does.",
+     "notez": "功能怎样表现；描述软件怎么做事，常用 behavior。",
+     "ctx": "How the text follows the playing line.",
+     "ctxz": "文字跟着正在播放那行滚动的方式。",
+     "ex": "The scroll behavior is different on iPad.",
+     "exz": "iPad 上的滚动行为不一样。",
+     "alt": [
+      [
+       "follow mode",
+       "UI",
+       "跟随模式"
+      ],
+      [
+       "auto-scroll",
+       "UI",
+       "自动滚动"
+      ]
+     ],
+     "tip": "Use \"behavior\" for software and \"habit\" for people.",
+     "tipz": "软件用 behavior，人用 habit。"
+    },
+    {
+     "p": "off screen",
+     "zh": "不在屏幕上",
+     "note": "Outside the visible part of the screen.",
+     "notez": "在屏幕可见范围之外。",
+     "ctx": "The playing line has scrolled out of view.",
+     "ctxz": "正在播放的那行已经滚出视线。",
+     "ex": "The error message is off screen on small phones.",
+     "exz": "在小屏手机上，错误提示跑到屏幕外面去了。",
+     "alt": [
+      [
+       "out of view",
+       "neutral",
+       "看不见"
+      ],
+      [
+       "not visible",
+       "neutral",
+       "不可见"
+      ]
+     ]
+    },
+    {
+     "p": "playing room",
+     "zh": "播放室",
+     "note": "His name for the full-screen player in the Word Bank.",
+     "notez": "他给词库里全屏播放器起的名字。",
+     "ctx": "The full-screen player.",
+     "ctxz": "全屏播放器。",
+     "ex": "Open the playing room to see the whole transcript.",
+     "exz": "打开播放室就能看到完整的文稿。",
+     "alt": [
+      [
+       "full-screen player",
+       "UI",
+       "全屏播放器"
+      ]
+     ]
+    },
+    {
+     "p": "feel smoother",
+     "zh": "感觉更顺滑",
+     "note": "feel + adjective: how something seems to the user.",
+     "notez": "feel 加形容词：用户感觉它怎么样。",
+     "ctx": "He wants following to look and move more gently.",
+     "ctxz": "他希望跟随看起来、动起来更柔和。",
+     "ex": "Can we make the page transition feel smoother?",
+     "exz": "能让页面切换感觉更顺滑一点吗？",
+     "alt": [
+      [
+       "be smoother",
+       "neutral",
+       "更顺滑"
+      ],
+      [
+       "less jumpy",
+       "casual",
+       "不那么跳"
+      ]
+     ]
+    },
+    {
+     "p": "keeps popping up",
+     "zh": "老是弹出来",
+     "note": "keep + -ing: something happens again and again, often annoyingly.",
+     "notez": "keep 加 -ing：一再发生，常带烦躁语气。",
+     "ctx": "The tip appears again and again while he reads.",
+     "ctxz": "他读的时候提示一次又一次出现。",
+     "ex": "This permission dialog keeps popping up after every update.",
+     "exz": "每次更新后这个权限弹窗都会一直弹出来。",
+     "alt": [
+      [
+       "keeps appearing",
+       "neutral",
+       "一直出现"
+      ],
+      [
+       "pops up all the time",
+       "casual",
+       "老是弹"
+      ]
+     ]
+    },
+    {
+     "p": "needs work",
+     "zh": "还需要改进",
+     "note": "A polite, common way to say something isn't good enough yet.",
+     "notez": "委婉又常用的说法：还不够好。",
+     "ctx": "The follow behavior isn't right yet.",
+     "ctxz": "跟随功能还不够好。",
+     "ex": "The onboarding flow still needs work before we ship.",
+     "exz": "新手引导流程在发布前还需要改进。",
+     "alt": [
+      [
+       "needs improving",
+       "neutral",
+       "需要改进"
+      ],
+      [
+       "isn't there yet",
+       "casual",
+       "还差点意思"
+      ]
+     ]
+    },
+    {
+     "p": "Expected",
+     "zh": "预期结果",
+     "note": "In a bug report, the label for what should happen, after what actually happens.",
+     "notez": "在 bug 报告里，写在实际结果之后，表示“应该发生什么”。",
+     "ctx": "What the tip should do instead.",
+     "ctxz": "提示本该怎样表现。",
+     "ex": "Actual: the app freezes. Expected: it shows an error and keeps running.",
+     "exz": "实际：应用卡死。预期：显示错误并继续运行。",
+     "alt": [
+      [
+       "Should",
+       "casual",
+       "应该"
+      ],
+      [
+       "Expected behavior",
+       "formal",
+       "预期行为"
+      ]
+     ]
+    },
+    {
+     "p": "as soon as I scroll",
+     "zh": "我一滚动就",
+     "note": "as soon as + clause: right at the moment something happens.",
+     "notez": "as soon as 加从句：某事一发生就。",
+     "ctx": "The tip appears the moment he scrolls.",
+     "ctxz": "他一滚动提示就出现。",
+     "ex": "The menu closes as soon as I move the mouse.",
+     "exz": "我一动鼠标菜单就关了。",
+     "alt": [
+      [
+       "the moment I scroll",
+       "neutral",
+       "我一滚动"
+      ],
+      [
+       "whenever I scroll",
+       "neutral",
+       "每次滚动时"
+      ]
+     ]
+    },
+    {
+     "p": "match the podcast player",
+     "zh": "和播客播放器一致",
+     "note": "make X match Y: make X work or look the same as Y.",
+     "notez": "make X match Y：让 X 和 Y 表现或外观一致。",
+     "ctx": "Use the podcast player's follow behavior as the model.",
+     "ctxz": "以播客播放器的跟随方式为标准。",
+     "ex": "Make the dark theme match the system settings.",
+     "exz": "让深色主题和系统设置保持一致。",
+     "alt": [
+      [
+       "work like",
+       "neutral",
+       "像……一样运作"
+      ],
+      [
+       "be consistent with",
+       "formal",
+       "与……一致"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Please fix following in the playing room. The \"Back to current\" tip pops up too suddenly and breaks my reading. Make it work like the podcast player.",
+     "zh": "请修一下播放室的跟随。“回到当前”提示弹得太突然，打断我阅读。让它像播客播放器那样工作。",
+     "use": "A quick request when the other person already knows the feature.",
+     "usez": "对方已经了解这个功能时，快速提要求。"
+    },
+    {
+     "label": "Bug report",
+     "labelz": "Bug 报告",
+     "en": "Bug: in the playing room, the \"Back to current\" tip appears as soon as I scroll, which interrupts my reading. Expected: it behaves like the podcast player, with one ↑/↓ tip that appears only when the current line is off screen.",
+     "zh": "Bug：在播放室里，我一滚动就出现“回到当前”提示，打断我阅读。预期：像播客播放器一样，只有一个 ↑/↓ 提示，并且只在当前行不在屏幕上时出现。",
+     "use": "In an issue tracker or when reporting to a developer.",
+     "usez": "在问题跟踪系统里，或向开发者报告时。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you make following in the playing room feel smoother? Right now the tip pops up suddenly and distracts me. I'd like it to work like the podcast player, with just one tip.",
+     "zh": "能让播放室的跟随感觉更顺滑一点吗？现在提示会突然弹出来，让我分心。我希望它像播客播放器那样，只有一个提示。",
+     "use": "Asking a teammate for a change without sounding demanding.",
+     "usez": "请同事改东西又不想显得强硬时。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "The follow tip in the playing room keeps popping up while I'm reading. Can you make it work like the podcast one?",
+     "zh": "播放室的跟随提示在我读的时候老是弹出来。能让它像播客那个一样吗？",
+     "use": "A quick chat message to someone you work with every day.",
+     "usez": "给天天一起工作的人发的简短消息。"
+    },
+    {
+     "label": "More detailed",
+     "labelz": "更详细",
+     "en": "The follow behavior in the playing room needs work. As soon as I scroll, a \"Back to current\" tip pops up, even when the playing line is still on screen. Please make it match the podcast player: show one ↑ or ↓ \"Back\" tip only when the line is off screen, and resume following when I scroll back.",
+     "zh": "播放室的跟随功能还需要改进。我一滚动，“回到当前”提示就弹出来，哪怕正在播放的那行还在屏幕上。请让它和播客播放器一致：只在那行不在屏幕上时显示一个 ↑ 或 ↓“回到”提示，我滚回去后继续跟随。",
+     "use": "When you want exactly this behavior and don't want to explain twice.",
+     "usez": "想要确切的效果、不想再解释第二遍时。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "Playing room follow: show the back tip only when the current line is off screen, put it on the side where the line is, and use a single control. Match the podcast player.",
+     "zh": "播放室跟随：只在当前行不在屏幕上时显示返回提示，提示放在那行所在的一侧，只用一个控件。和播客播放器保持一致。",
+     "use": "A short spec for an AI coding agent.",
+     "usez": "给 AI 编程助手的简短需求。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "X pops up out of nowhere and interrupts Y.",
+     "zh": "X 毫无预兆地弹出来，打断了 Y。",
+     "ex": "A save dialog pops up out of nowhere and interrupts my typing.",
+     "exz": "保存对话框毫无预兆地弹出来，打断了我打字。"
+    },
+    {
+     "p": "Make X work like Y: [how it should behave].",
+     "zh": "让 X 像 Y 那样工作：[具体怎么表现]。",
+     "ex": "Make the search box work like the one in VS Code: filter as I type.",
+     "exz": "让搜索框像 VS Code 里那样工作：边输入边筛选。"
+    },
+    {
+     "p": "Show X only when Y.",
+     "zh": "只在 Y 时显示 X。",
+     "ex": "Show the error banner only when the upload fails.",
+     "exz": "只在上传失败时显示错误横幅。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Verb use: \"occur\" takes no object, so say \"the tip pops up\", not \"occur the tips\" (fix 2).",
+     "zh": "动词用法：occur 不带宾语，说 the tip pops up，不说 occur the tips（第 2 处）。"
+    },
+    {
+     "en": "Singular and plural: \"one tip\", \"the tip is\", not \"one tips\" or \"the tips is\" (fixes 4 and 7).",
+     "zh": "单复数：one tip、the tip is，不说 one tips、the tips is（第 4、7 处）。"
+    },
+    {
+     "en": "Pronoun: \"my reading\", not \"me readability\" (fix 3).",
+     "zh": "代词：my reading，不说 me readability（第 3 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The request is clear once the slips are fixed: one calm back tip that works like the podcast player's.",
+     "zh": "改掉口误后要求很清楚：一个平稳的返回提示，和播客播放器的一样。"
+    },
+    {
+     "ok": false,
+     "en": "\"X issue\" and \"Exit issue\" look like voice-typing slips for \"existing issue\"; the repeated \"Exit issue. Exit issue. Exit.\" was dropped.",
+     "zh": "X issue 和 Exit issue 看起来是语音输入把 existing issue 听错了；重复的 Exit issue. Exit issue. Exit. 已删除。"
+    },
+    {
+     "ok": false,
+     "en": "\"In help me influence,\" has no clear meaning, so the last sentence starts with \"Please improve …\".",
+     "zh": "In help me influence 意思不清，所以最后一句直接用 Please improve … 开头。"
+    },
+    {
+     "ok": false,
+     "en": "The podcast tips actually say \"↑ Back\" and \"↓ Back\"; \"Back to top / Back to bottom\" in the fixed sentence keeps your meaning.",
+     "zh": "播客里的提示其实是“↑ Back”和“↓ Back”；改后的句子保留了你说的 Back to top / Back to bottom 的意思。"
+    }
+   ]
   }
  ],
  "sync": {

@@ -2783,6 +2783,14 @@ body.fson #gp,body.fson .totop{visibility:hidden}
 .fswait{font:400 14px var(--f-mono);color:var(--muted);text-align:center;margin-top:30vh}
 .fsback{position:absolute;right:18px;bottom:16px;z-index:4;border:0;background:var(--ink);color:var(--bg)!important;border-radius:999px;padding:0 16px;height:40px;font:600 13px var(--f-mono)!important;display:none;align-items:center;gap:6px;box-shadow:0 8px 20px rgba(10,20,40,.25)}
 .fsback.on{display:inline-flex}
+/* §181 (19 Dec 2026): follow-back pill works like the podcast's ↑/↓ Back — only once the playing line has left the screen, on that side, centred, fading in */
+#fsp .fsback{display:inline-flex;left:50%;right:auto;bottom:var(--fsbb,16px);height:34px;padding:0 15px;gap:6px;color:var(--accent)!important;background:color-mix(in srgb,var(--paper) 86%,transparent);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 6px 18px -8px rgba(10,20,40,.35);font:600 13px var(--f-body)!important;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,8px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+#fsp .fsback.up{top:12px;bottom:auto;transform:translate(-50%,-8px)}
+#fsp .fsback.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0);transition:opacity .28s ease,transform .28s ease,visibility 0s}
+#fsp .fsback .fsbd{font-weight:700;font-size:13px}
+#fsp .fsback:hover{background:var(--accent-soft)}
+@media (prefers-reduced-motion:reduce){#fsp .fsback,#fsp .fsback.on{transition:none}}
+#fsp .fsmini .fsfol.away,#fsp .fsfol.away{background:transparent;color:var(--accent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent)}
 .fsback svg{width:16px;height:16px}
 .fsct{grid-area:ct;display:flex;flex-direction:column;gap:12px;background:var(--fsctbg)}
 /* §168: the control area has its own soft ground — a light accent tint with a gentle top-to-bottom gradient — so it reads
@@ -5892,7 +5900,7 @@ const fsS=(n,c)=>`<svg viewBox="0 0 24 24" aria-hidden="true"${c?` class="${c}"`
 const FSPP='<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="pa" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/></svg>';
 const FSX=document.createElement("div"); FSX.id="fsp"; FSX.hidden=true; FSX.setAttribute("role","dialog"); FSX.setAttribute("aria-modal","true"); FSX.setAttribute("aria-label","Full-screen player · 全屏播放"); FSX.tabIndex=-1;
 FSX.innerHTML=`<div class="fshd"><button class="fsb fsclose" type="button" data-fs="close" aria-label="Back to the page" title="Back to the page · 返回页面">${fsS("down")}</button><button class="fsb fsside" type="button" data-fs="side" aria-label="Show or hide the player column" title="Show or hide the player column · 显示/隐藏播放栏">${fsS("side")}</button><span class="fshm"><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><span class="fshmt"></span></span><div class="fstt"><b></b><span></span></div><span class="fstabs" role="tablist" aria-label="Show"><button class="fschip" type="button" role="tab" data-fs="tabtr" aria-selected="true">Transcript</button><button class="fschip" type="button" role="tab" data-fs="tabq" aria-selected="false">${fsS("list")}Up next<em class="fsqn"></em></button></span><button class="fsb fszh" type="button" data-fs="zh" aria-pressed="true" aria-label="Show or hide Chinese" title="Chinese · 中文">中</button><button class="fsb fsaa" type="button" data-fs="aa" aria-label="Text size" title="Text size · 字号">Aa</button><button class="fsb fsgoh" type="button" data-fs="go" aria-label="Open this text on its page" title="Open this text on its page · 在原文中打开">${fsS("go")}</button><button class="fsb" type="button" data-fs="more" aria-haspopup="menu" aria-label="More" title="More · 更多">${fsS("more")}</button></div>
-<div class="fsbody"><div class="fsq" hidden role="list" aria-label="Up next"></div><button class="fsback" type="button" data-fs="back">${fsS("fol")}Back to current · 回到当前</button></div>
+<div class="fsbody"><div class="fsq" hidden role="list" aria-label="Up next"></div><button class="fsback" type="button" data-fs="back" aria-label="Back to the line being played"><span class="fsbd" aria-hidden="true">↓</span>Back to current · 回到当前</button></div>
 <div class="fsct"><div class="fsthin" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="r"></span><i></i><span class="kn"></span><b class="tip"></b></div>
 <div class="fsmini"><button class="fsb fsrst" type="button" data-fs="rst" aria-label="Play from the beginning" title="Play from the beginning · 从头播放">${fsS("rst")}</button><span class="fsmtime fsmt"></span><span class="fsmg"><button class="fsb" type="button" data-fs="prev" aria-label="Previous" title="Previous · 上一段">${fsS("prev")}</button><button class="fsb fsm3" type="button" data-fs="b3" aria-label="Back 3 seconds" title="Back 3 seconds · 后退 3 秒">${fsS("b3")}</button><button class="fspp" type="button" data-fs="pp" aria-label="Play or pause">${FSPP}</button><button class="fsb fsm3" type="button" data-fs="f3" aria-label="Forward 3 seconds" title="Forward 3 seconds · 前进 3 秒">${fsS("f3")}</button><button class="fsb" type="button" data-fs="next" aria-label="Next" title="Next · 下一段">${fsS("next")}</button><button class="fsb fsspd" type="button" data-fs="spd" aria-haspopup="menu" aria-label="Playback speed">1.0×</button><button class="fsb fsfol" type="button" data-fs="fol" aria-label="Follow along" title="Follow along · 跟随高亮">${fsS("fol")}</button></span><span class="fsmg fsmt2"><button class="fsb fsmode" type="button" data-fs="mode"></button><button class="fsb fsmlist" type="button" data-fs="list" aria-label="Playlist" title="Playlist · 播放列表">${fsS("list")}<em class="fsn"></em></button><button class="fsb fsmin" type="button" data-fs="close" aria-label="Close the playing room" title="Close the playing room · 关闭播放室">${fsS("min")}</button><button class="fsb fstog" type="button" data-fs="col" aria-label="Show all controls" title="Show all controls · 展开控制区">${fsS("up")}</button></span></div>
 
@@ -5950,7 +5958,7 @@ function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); f
 function fspLayout(){ FSX.classList.toggle("fsL",FSLQ.matches); if(FSP.tab==="q"&&!FSLQ.matches){ FSP.tab="tr"; fsQ(".fsq").hidden=true; FSTX.style.visibility="" } FSX.classList.toggle("fsnoside",FSLQ.matches&&!FSP.side); FSX.classList.toggle("fscol",FSP.col); fspPad(); requestAnimationFrame(()=>requestAnimationFrame(()=>fspAm(true))) }
 /* §172: the card floats over the text: keep the last line able to scroll above it, and the Back-to-current pill above it */
 function fspOver(){ if(FSX.classList.contains("fsL")) return 0; const c=fsQ(".fsct").getBoundingClientRect(), b=FSTX.getBoundingClientRect(); return Math.max(0,Math.round(b.bottom-c.top)) }
-function fspPad(){ const h=fspOver(); FSTX.style.paddingBottom=(h+40)+"px"; fsQ(".fsback").style.bottom=(h+12)+"px"; requestAnimationFrame(()=>fspAm(true)) }
+function fspPad(){ const h=fspOver(); FSTX.style.paddingBottom=(h+40)+"px"; fsQ(".fsback").style.setProperty("--fsbb",(h+18)+"px"); requestAnimationFrame(()=>fspAm(true)) }
 /* §167: the Ask-history ✨ layer lives INSIDE the text scroller while the player is open (amPlace then uses FSTX's
    content coordinates), so the stars scroll with the words natively, like on the page, instead of being re-placed after
    every scroll (they used to jump). It goes back to <body> before FSTX is emptied and when the player closes. */
@@ -5967,11 +5975,21 @@ new ResizeObserver(()=>{ if(FSP.open) fspPad() }).observe(fsQ(".fsct"));
    the page behind (and the ✨ layer) under the player. Closing restores or sets the page position itself. */
 { const so=window.scrollTo.bind(window), sb=window.scrollBy.bind(window); window.scrollTo=function(...a){ if(document.body.classList.contains("fson")) return; return so(...a) }; window.scrollBy=function(...a){ if(document.body.classList.contains("fson")) return; return sb(...a) } }
 /* follow along inside the overlay (the page's own Follow scrolls the window) */
-function fspFollow(now){ if(!FSP.open||!FSP.host) return; const A=fsA(), fol=fspFolOn(); if(!fol||(FSP.uf&&!now)) return; if(!now&&(!A||A.paused)) return;
+function fspFollow(now,sm){ if(!FSP.open||!FSP.host) return; const A=fsA(), fol=fspFolOn(); if(!fol||(FSP.uf&&!now)) return; if(!now&&(!A||A.paused)) return;
   const r=FSP.host.querySelector(".cl.now,.iseg.now"); if(!r) return; const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=fspOver();
-  if(!now&&y.top>=b.top+40&&y.top<=b.bottom-pad-140) return; FSP.prog=Date.now(); FSTX.scrollTo({top:Math.max(0,FSTX.scrollTop+y.top-b.top-Math.min(140,b.height*.16)),behavior:now||GPRM.matches?"auto":"smooth"}) }
+  if(!now&&y.top>=b.top+40&&y.top<=b.bottom-pad-140) return; FSP.prog=Date.now(); FSTX.scrollTo({top:Math.max(0,FSTX.scrollTop+y.top-b.top-Math.min(140,b.height*.16)),behavior:(now&&!sm)||GPRM.matches?"auto":"smooth"}) }
 function fspFolOn(){ const P=FSP.P||fspPlayer(), b=P&&P.querySelector(".rlfol"); return b?b.getAttribute("aria-pressed")!=="false":true }
-const fspUser=()=>{ if(Date.now()-FSP.prog<700) return; const A=fsA(); if(A&&!A.paused&&fspFolOn()&&!FSP.uf){ FSP.uf=true; fspPaint() } };
+const fspUser=()=>{ if(Date.now()-FSP.prog<700) return; FSP.ut=Date.now(); const A=fsA(); if(A&&!A.paused&&fspFolOn()&&!FSP.uf){ FSP.uf=true; fspPaint() } };
+/* §181: detached (you scrolled while it plays) → the pill shows only while the playing line is off screen, on that side;
+   scroll back until the line is in view and follow picks up again by itself (like the podcast's RLDET) */
+function fspJump(){ const B=fsQ(".fsback"); if(!B) return; let side="";
+  if(FSP.open&&FSP.host&&FSP.uf&&fspFolOn()){ const r=FSP.host.querySelector(".cl.now,.iseg.now");
+    if(r){ const b=FSTX.getBoundingClientRect(), y=r.getBoundingClientRect(), pad=fspOver();
+      if(y.bottom<b.top+6) side="up"; else if(y.top>b.bottom-pad-6) side="down";
+      else if(Date.now()-(FSP.ut||0)>900){ FSP.uf=false; fsQA(".fsfol").forEach(x=>x.classList.remove("away")) } } }
+  if(side){ B.classList.toggle("up",side==="up"); const d=B.querySelector(".fsbd"); if(d) d.textContent=side==="up"?"↑":"↓" }
+  B.classList.toggle("on",!!side) }
+FSTX.addEventListener("scroll",()=>{ if(!FSP.jr) FSP.jr=requestAnimationFrame(()=>{ FSP.jr=0; fspJump() }) },{passive:true});
 FSTX.addEventListener("wheel",fspUser,{passive:true}); FSTX.addEventListener("touchmove",fspUser,{passive:true});
 FSTX.addEventListener("keydown",e=>{ if(/^(Page|Arrow)(Up|Down)$|^(Home|End)$/.test(e.key)) fspUser() });
 function fspMarks(){ const d=fspDur(); const tk=fsQ(".tks"), lb=fsQ(".fslab"), sc=fsQ(".fssecs");
@@ -5990,7 +6008,7 @@ function fspPaint(){ if(!FSP.open) return; if(GP.id&&GP.id!==FSP.id&&!FSP.busy){
   const D=A&&A._ld; fsQ(".fsseek .bf").style.width=(D?(D.done?100:D.total?Math.round(D.got/D.total*100):0):A&&A.duration?100:0)+"%";
   gpTxt(fsQ(".t0"),rlFmt(t)); gpTxt(fsQ(".t1"),"−"+rlFmt(Math.max(0,d-t))); const rate=A?A.playbackRate:(FSP.id&&FSP.id.startsWith("rl:")?state.rlrate||1:MRATE);
   fsQA(".fsspd").forEach(e=>gpTxt(e,rFmt(rate))); gpTxt(fsQ(".fsmt"),rlFmt(t)+" / "+rlFmt(d)); gpTxt(fsQ(".fshmt"),rlFmt(t)+" / "+rlFmt(d));
-  const fo=fspFolOn(); fsQA(".fsfol").forEach(b=>b.setAttribute("aria-pressed",fo)); fsQ(".fsback").classList.toggle("on",FSP.uf&&fo&&!!FSP.host);
+  const fo=fspFolOn(); fsQA(".fsfol").forEach(b=>b.setAttribute("aria-pressed",fo)); fsQA(".fsfol").forEach(b=>b.classList.toggle("away",!!FSP.uf&&fo)); fspJump();
   const mo=gpModeNow(); fsQA(".fsmode").forEach(mb=>{ if(mb.dataset.m!==mo){ mb.dataset.m=mo; mb.innerHTML=GPM[mo][2].replace(' class="st"','')+(mb.classList.contains("fschip")?`<span class="fsl">${GPM[mo][1]}</span>`:""); mb.title=GPM[mo][0]+" · "+GPM[mo][1]; mb.setAttribute("aria-label","Play mode: "+GPM[mo][0]) } });
   const sl=fsQ(".fsslp"); sl.setAttribute("aria-pressed",gpSleepOn()); gpTxt(sl.querySelector("span"),gpSleepTxt());
   const mu=!!A&&A.muted, vb=fsQ(".fsmute"); if(vb.dataset.m!==String(mu)){ vb.dataset.m=mu; vb.innerHTML=fsS(mu?"mute":"vol") } const vi=fsQ(".fsvol input"); if(document.activeElement!==vi) vi.value=Math.round((A?A.volume:1)*100);
@@ -6034,8 +6052,9 @@ function fspAct(k,b){ const A=fsA();
   if(k==="prev"||k==="next") return gpAct(k);
   if(k==="rst"){ FSP.uf=false; if(A){ fspSeek(0); if(A.paused) gpAct("pp") } else { gpAct("pp"); setTimeout(()=>fspSeek(0),400) } return setTimeout(fspPaint,40) }   /* §170: back to 0:00 and play */
   if(k==="b3"||k==="f3"){ fspSeek(fspT(A)+(k==="b3"?-3:3)); return }
+  if(k==="fol"&&FSP.uf&&fspFolOn()){ FSP.uf=false; fspPaint(); return fspFollow(true,true) }
   if(k==="fol"){ const P=FSP.P||fspPlayer(), x=P&&P.querySelector(".rlfol"); if(x) x.click(); FSP.uf=false; fspPaint(); return fspFollow(true) }
-  if(k==="back"){ FSP.uf=false; fspPaint(); return fspFollow(true) }
+  if(k==="back"){ FSP.uf=false; fspPaint(); return fspFollow(true,true) }
   if(k==="mode") return gpAct("mode");
   if(k==="list") return gpAct("list");
   if(k==="mute"){ if(A){ A.muted=!A.muted; A.dispatchEvent(new Event("volumechange")) } return fspPaint() }
@@ -7946,4 +7965,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell 9ce08d697c23 -->
+<!-- shell 126b674f68e7 -->
