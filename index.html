@@ -5398,9 +5398,9 @@ function mBind(P){ let A=P.querySelector("audio"); if(P._mb) return A||P._A||nul
   const L=rows.map(r=>{ if(ti){ const c=r.cloneNode(true); c.querySelectorAll("button,.sap").forEach(x=>x.remove()); return { t:+r.dataset.t, en:c.textContent, sp:r.dataset.sp||"" } } const w=r.querySelector(".who"), p=r.querySelector(":scope > p"); const c=p?p.cloneNode(true):null; if(c) c.querySelectorAll("button,.sap").forEach(x=>x.remove()); return { t:+r.dataset.t, en:c?c.textContent:"", sp:w?w.firstChild&&w.firstChild.nodeType===3?w.firstChild.textContent:"":"" } });
   let last=-1;
   const hl=()=>{ const t=A.currentTime; let k=-1; rows.forEach((r,i)=>{ if(+r.dataset.t<=t+0.3) k=i }); if(A.paused&&t===0) k=-1;
-    if(k!==last){ rows.forEach(r=>r.classList.remove("now")); const r=rows[k]; if(r){ r.classList.add("now"); if(MFOL&&!A.paused&&!auUser(A)&&r.isConnected&&P.isConnected){ const y=r.getBoundingClientRect().top; if(y<stickyH()+160||y>innerHeight-120) scrollTo({top:y+scrollY-stickyH()-170,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}) } } last=k } };
+    if(k!==last){ rows.forEach(r=>r.classList.remove("now")); const r=rows[k]; if(r){ r.classList.add("now"); if(MFOL&&!A.paused&&!auUser(A)&&!A._fsd&&r.isConnected&&P.isConnected){ const y=r.getBoundingClientRect().top; if(y<stickyH()+160||y>innerHeight-120) scrollTo({top:y+scrollY-stickyH()-170,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}) } } last=k } };
   ["timeupdate","loadedmetadata","seeked"].forEach(e=>A.addEventListener(e,hl));
-  A.addEventListener("auseek",()=>{ hl(); auShow(conv.querySelector(ti?".iseg.now":".cl.now")||rows[0],P,170) });
+  A.addEventListener("auseek",()=>{ A._fsd=false; hl(); auShow(conv.querySelector(ti?".iseg.now":".cl.now")||rows[0],P,170) });
   A.addEventListener("play",()=>{ document.querySelectorAll("audio").forEach(o=>{ if(o!==A&&!o.paused) o.pause() }); try{ speechSynthesis.cancel() }catch(e){} });
   A.playbackRate=MRATE; A.loop=MLOOP; A.addEventListener("loadedmetadata",()=>{ A.playbackRate=MRATE });
   rlBar(A,{lines:L,duration:+P.dataset.dur||0});
@@ -5952,13 +5952,23 @@ function fspLoad(id){ const h=fspFind(id); if(h){ fspAttach(h); return }
   FSP.busy=true; fspClear(); FSTX.insertAdjacentHTML("beforeend",'<p class="fswait">Loading… · 加载中</p>'); try{ gpGo(id) }catch(e){}
   const t0=Date.now(), tick=()=>{ if(!FSP.open||FSP.id!==id){ FSP.busy=false; return } const h2=fspFind(id); if(h2){ FSP.busy=false; fspAttach(h2); return }
     if(Date.now()-t0>4000){ FSP.busy=false; fspClear(); FSTX.insertAdjacentHTML("beforeend",'<p class="fswait">The text of this audio can\'t be shown here. · 这段音频的文本无法在这里显示。</p>'); fspPaint(); return } setTimeout(tick,120) }; setTimeout(tick,120) }
-function fspOpen(){ if(!GP.id) return; gpOpen(false); gpMore(false); FSP.tab="tr"; try{ FSP.nav0=navKey() }catch(e){ FSP.nav0=null } FSP.st0={}; for(const k in state){ const v=state[k]; if(v===null||["string","number","boolean"].includes(typeof v)) FSP.st0[k]=v } FSP.sy0=scrollY; FSP.open=true; FSP.id=GP.id; FSP.uf=false; FSX.hidden=false; document.body.classList.add("fson");
+function fspOpen(){ if(!GP.id) return; gpOpen(false); gpMore(false); FSP.tab="tr"; try{ FSP.nav0=navKey() }catch(e){ FSP.nav0=null } FSP.st0={}; for(const k in state){ const v=state[k]; if(v===null||["string","number","boolean"].includes(typeof v)) FSP.st0[k]=v } FSP.sy0=scrollY; if(FSDA){ FSDA._fsd=false; FSDA=null } FSP.open=true; FSP.id=GP.id; FSP.uf=false; FSX.hidden=false; document.body.classList.add("fson");
   fspLayout(); fspLoad(GP.id); try{ window.__amSched&&__amSched(80) }catch(e){} clearInterval(FSP.iv); FSP.iv=setInterval(fspPaint,250); fspPaint(); setTimeout(()=>{ try{ FSX.focus({preventScroll:true}) }catch(e){} },60) }
+/* §184: after leaving the playroom, the page's Follow is held (A._fsd) until the playing line is back on screen or he seeks */
+let FSDA=null;
+function fsdCheck(){ const A=FSDA; if(!A||!A._fsd) return; const P=[...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===FSP.id); const c=P&&(P.closest(".ctpiq")||P.closest(".conv")); const r=c&&c.querySelector(".cl.now,.iseg.now");
+  if(!P||!P.isConnected){ A._fsd=false; FSDA=null; return }
+  if(r){ const b=r.getBoundingClientRect(); if(b.bottom>stickyH()+20&&b.top<innerHeight-100){ A._fsd=false; FSDA=null } } }
+addEventListener("scroll",()=>{ if(FSDA) fsdCheck() },{passive:true});
 function fspClose(how){ if(!FSP.open) return; const id=FSP.id; fspMenu(false); fspReturn(); FSP.open=false; FSX.hidden=true; FSX.style.transform=""; document.body.classList.remove("fson"); clearInterval(FSP.iv); fspClear();
   /* §164: ⌄ / Escape / swipe = back to the page he was reading; "Show it on the page" (how="go") or a link he followed (how="nav") stay */
   let nk=null; try{ nk=navKey() }catch(e){}
   if(!how&&FSP.nav0&&nk!==FSP.nav0){ Object.assign(state,FSP.st0); try{ saveView() }catch(e){} render(); const y=FSP.sy0; requestAnimationFrame(()=>scrollTo({top:y,behavior:"auto"})); fspAm(); try{ window.__amSched&&__amSched(80) }catch(e){} gpDraw(); return }
   if(how==="nav"){ fspAm(); gpDraw(); return }
+  /* §184: plain close (⤡ / ⌄ / Esc / swipe) on the same page = back to exactly where he was reading (e.g. the word list), not the playing line;
+     while it keeps playing, the page's own Follow waits until the playing line is on screen again (FSDA._fsd) */
+  if(!how){ const y=FSP.sy0, A=fsA(); fspAm(); try{ window.__amSched&&__amSched(80) }catch(e){} gpDraw();
+    requestAnimationFrame(()=>{ scrollTo({top:y,behavior:"instant"}); if(A){ A._fsd=true; FSDA=A; fsdCheck() } const b=G.querySelector(".gpfs"); if(b) try{ b.focus({preventScroll:true}) }catch(e){} }); return }
   fspAm(); try{ window.__amSched&&__amSched(80) }catch(e){} gpDraw(); setTimeout(()=>{ const P=[...document.querySelectorAll(".mplayer")].find(p=>p.dataset.mau===id); const c=P&&(P.closest(".ctpiq")||P.closest(".conv")); const r=c&&(c.querySelector(".cl.now,.iseg.now")||P);
     if(r) scrollTo({top:Math.max(0,r.getBoundingClientRect().top+scrollY-stickyH()-120),behavior:"auto"}); const b=G.querySelector(".gpfs"); if(b) try{ b.focus({preventScroll:true}) }catch(e){} },30) }
 /* keep the open block when the page is rebuilt; close if the page now shows something else */
@@ -7973,4 +7983,4 @@ window.wbAskClose=closeAsk; window.wbAskSend=q=>{ const v=clean(q); if(!v||AP.hi
 
 <link rel="stylesheet" href="fonts/fonts.css">
 </body></html>
-<!-- shell cefd1847d17c -->
+<!-- shell 86758ddba7a3 -->

@@ -52185,6 +52185,425 @@
      "zh": "intent 是语音输入把 indent 听错了；my English check 理解为 My English 栏目。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-19-3",
+   "src": "chat/2026-12-19-3",
+   "g": "bug-reports",
+   "date": "2026-12-19",
+   "ctx": "Closing the full-screen player should return him to his spot in the word list",
+   "ctxz": "关闭全屏播放器后应回到他在单词列表里的位置",
+   "reg": "Bug report · AI agent",
+   "orig": "File full screen play view exit issue. Exit problem. When I exit from the full screen room, it should back to the original. I scroll or I view page content, not scroll to the current playing conversation corresponding position, because I will listen the audio and then continue to learn some other words or phrases in the follow-up words list, and I may jump the conversation by type the full screen icon to see the corresponding conversation content. Then I need to exit when I want to see the original or continue original words learning.",
+   "fixed": "Fix the full-screen player's exit issue. When I exit the full-screen room, it should go back to where I was scrolling or reading on the page, not scroll to the part of the conversation that's currently playing. I often listen to the audio while I keep learning other words and phrases in the word list below. I may jump to the conversation by tapping the full-screen icon to see the matching part of the conversation. Then I exit when I want to go back to the page or continue learning the words.",
+   "zh": "请修复全屏播放器的退出问题。我退出全屏播放室时，应该回到我原来在页面上滚动或阅读的位置，而不是滚到对话里正在播放的那一段。我经常一边听音频，一边继续学下面单词列表里的其他单词和短语。我可能会点全屏图标跳到对话，看看对应的对话内容。然后，当我想回到页面或继续学单词时，我就会退出。",
+   "best": {
+    "en": "When I close the full-screen player, take me back to where I was on the page, not to the line that's playing. I often keep listening while I study the word list below.",
+    "zh": "关闭全屏播放器时，请让我回到页面上原来的位置，而不是正在播放的那一行。我经常一边听，一边学下面的单词列表。",
+    "note": "It states the expected behavior first, then gives the one reason that matters.",
+    "notez": "先说期望的效果，再给出最关键的一个理由。"
+   },
+   "fixes": [
+    {
+     "bad": "File full screen play view exit issue",
+     "good": "Fix the full-screen player's exit issue",
+     "at": "Fix the full-screen player's exit issue",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"File\" is a voice-typing slip for \"Fix\". Add \"the\", and hyphenate \"full-screen\" when it comes before a noun. \"Player\" is clearer than \"play view\".",
+     "zh": "File 是语音输入把 Fix 听错了。加上 the；full-screen 放在名词前要加连字符。player 比 play view 更清楚。"
+    },
+    {
+     "bad": "should back to the original",
+     "good": "should go back to where I was",
+     "at": "should go back to where I was",
+     "tag": "Missing verb",
+     "tagz": "缺动词",
+     "en": "\"Back\" isn't a verb here: \"should go back\". \"Where I was\" says the place more clearly than \"the original\".",
+     "zh": "back 在这里不是动词，要说 should go back。where I was 比 the original 更清楚地说出位置。"
+    },
+    {
+     "bad": "I scroll or I view page content",
+     "good": "scrolling or reading on the page",
+     "at": "scrolling or reading on the page",
+     "tag": "Sentence structure",
+     "tagz": "句子结构",
+     "en": "This starts a new sentence with no link to the last one. Join it: \"where I was scrolling or reading on the page\".",
+     "zh": "这里另起了一句，和上一句没有连接。合成一句：where I was scrolling or reading on the page。"
+    },
+    {
+     "bad": "current playing conversation corresponding position",
+     "good": "the part of the conversation that's currently playing",
+     "at": "the part of the conversation that's currently playing",
+     "tag": "Word order",
+     "tagz": "语序",
+     "en": "Five words stacked before a noun are hard to follow. Use a clause: \"the part of the conversation that's currently playing\".",
+     "zh": "名词前堆了五个词，很难读懂。改用从句：the part of the conversation that's currently playing。"
+    },
+    {
+     "bad": "I will listen the audio",
+     "good": "I often listen to the audio",
+     "at": "I often listen to the audio",
+     "tag": "Preposition",
+     "tagz": "介词",
+     "en": "\"Listen\" needs \"to\" before its object. For a habit, use the present tense (\"I often listen\"), not \"will\".",
+     "zh": "listen 后面接宾语要加 to。表示习惯用一般现在时（I often listen），不用 will。"
+    },
+    {
+     "bad": "follow-up words list",
+     "good": "the word list below",
+     "at": "the word list below",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Follow-up\" means a later action, like a follow-up email. For the list under the conversation, say \"the word list below\". A noun used as a modifier stays singular: word list.",
+     "zh": "follow-up 指后续的行动，比如 follow-up email。对话下面的列表说 the word list below。名词作定语用单数：word list。"
+    },
+    {
+     "bad": "jump the conversation by type",
+     "good": "jump to the conversation by tapping",
+     "at": "jump to the conversation by tapping",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "You \"jump to\" a place. After \"by\", use the -ing form: by tapping. On a touch screen you \"tap\" an icon, not \"type\" it.",
+     "zh": "跳到某处说 jump to。by 后面用 -ing 形式：by tapping。在触屏上点图标用 tap，不用 type。"
+    },
+    {
+     "bad": "continue original words learning",
+     "good": "continue learning the words",
+     "at": "continue learning the words",
+     "tag": "Word order",
+     "tagz": "语序",
+     "en": "Put the verb first and the object after it: \"continue learning the words\".",
+     "zh": "动词在前，宾语在后：continue learning the words。"
+    }
+   ],
+   "px": [
+    {
+     "p": "full-screen player",
+     "zh": "全屏播放器",
+     "note": "A player that fills the whole screen; hyphenate \"full-screen\" before a noun.",
+     "notez": "占满整个屏幕的播放器；full-screen 放在名词前要加连字符。",
+     "ctx": "The playroom view.",
+     "ctxz": "播放室视图。",
+     "ex": "The full-screen player hides the menu bar.",
+     "exz": "全屏播放器会隐藏菜单栏。",
+     "alt": [
+      [
+       "full-screen view",
+       "UI",
+       "全屏视图"
+      ],
+      [
+       "playroom",
+       "his name",
+       "播放室"
+      ]
+     ]
+    },
+    {
+     "p": "go back to where I was",
+     "zh": "回到我原来的位置",
+     "note": "where I was = the place I was at before.",
+     "notez": "where I was 表示我之前所在的地方。",
+     "ctx": "Return to his spot in the word list.",
+     "ctxz": "回到他在单词列表里的位置。",
+     "ex": "After the ad, the video should go back to where I was.",
+     "exz": "广告结束后，视频应该回到我刚才看到的地方。",
+     "alt": [
+      [
+       "return to my spot",
+       "neutral",
+       "回到我的位置"
+      ]
+     ]
+    },
+    {
+     "p": "currently playing",
+     "zh": "正在播放的",
+     "note": "currently + -ing: happening right now.",
+     "notez": "currently 加 -ing：此刻正在发生。",
+     "ctx": "The line the audio is on now.",
+     "ctxz": "音频此刻播到的那行。",
+     "ex": "The app shows the song that's currently playing.",
+     "exz": "应用会显示正在播放的歌曲。",
+     "alt": [
+      [
+       "now playing",
+       "UI",
+       "正在播放"
+      ]
+     ]
+    },
+    {
+     "p": "word list",
+     "zh": "单词列表",
+     "note": "A noun used as a modifier stays singular: word list, not words list.",
+     "notez": "名词作定语用单数：word list，不说 words list。",
+     "ctx": "The list of words under the conversation.",
+     "ctxz": "对话下面的单词列表。",
+     "ex": "I added ten new phrases to my word list.",
+     "exz": "我在单词列表里加了十个新短语。",
+     "alt": [
+      [
+       "vocabulary list",
+       "neutral",
+       "词汇表"
+      ]
+     ]
+    },
+    {
+     "p": "jump to",
+     "zh": "跳到",
+     "note": "Go straight to a place in a page, video or document.",
+     "notez": "直接跳到页面、视频或文档的某处。",
+     "ctx": "Open the conversation from the player.",
+     "ctxz": "从播放器打开对话。",
+     "ex": "Tap a time stamp to jump to that part of the video.",
+     "exz": "点时间戳就能跳到视频的那一段。",
+     "alt": [
+      [
+       "go to",
+       "neutral",
+       "转到"
+      ],
+      [
+       "skip to",
+       "casual",
+       "跳到"
+      ]
+     ]
+    },
+    {
+     "p": "keep learning",
+     "zh": "继续学",
+     "note": "keep + -ing: continue doing something.",
+     "notez": "keep 加 -ing：继续做某事。",
+     "ctx": "He studies words while listening.",
+     "ctxz": "他边听边学单词。",
+     "ex": "Keep learning a few words every day, even when you're busy.",
+     "exz": "就算很忙，也每天坚持学几个单词。",
+     "alt": [
+      [
+       "continue learning",
+       "neutral",
+       "继续学习"
+      ]
+     ]
+    },
+    {
+     "p": "take me back",
+     "zh": "带我回去",
+     "note": "take + person + back to a place: return them there.",
+     "notez": "take 某人 back to 某处：把某人带回那里。",
+     "ctx": "Return him to his previous spot.",
+     "ctxz": "把他带回原来的位置。",
+     "ex": "The back button should take me back to the search results.",
+     "exz": "返回按钮应该带我回到搜索结果。",
+     "alt": [
+      [
+       "bring me back",
+       "neutral",
+       "带我回来"
+      ],
+      [
+       "return me to",
+       "formal",
+       "让我回到"
+      ]
+     ]
+    },
+    {
+     "p": "scroll position",
+     "zh": "滚动位置",
+     "note": "How far down the page you are.",
+     "notez": "你在页面上滚到了多下面。",
+     "ctx": "Where he was in the page.",
+     "ctxz": "他在页面里的位置。",
+     "ex": "Save the scroll position so the list doesn't jump after an update.",
+     "exz": "保存滚动位置，这样更新后列表不会跳。",
+     "alt": [
+      [
+       "place on the page",
+       "neutral",
+       "页面上的位置"
+      ]
+     ]
+    },
+    {
+     "p": "restore",
+     "zh": "恢复",
+     "note": "Bring something back to how it was before.",
+     "notez": "让某物恢复到之前的状态。",
+     "ctx": "Put the page back where it was.",
+     "ctxz": "把页面恢复到原来的位置。",
+     "ex": "The app restores your open tabs when you restart it.",
+     "exz": "重启应用后会恢复你打开的标签页。",
+     "alt": [
+      [
+       "bring back",
+       "casual",
+       "找回来"
+      ]
+     ]
+    },
+    {
+     "p": "lose my place",
+     "zh": "找不到读到哪了",
+     "note": "Forget or lose where you were in a text or list.",
+     "notez": "忘了或找不到自己在文字或列表中的位置。",
+     "ctx": "The page jumps, so he can't find his spot.",
+     "ctxz": "页面一跳，他就找不到原来的位置。",
+     "ex": "If the page reloads, I lose my place in the article.",
+     "exz": "页面一刷新，我就找不到文章读到哪了。",
+     "alt": [
+      [
+       "lose track",
+       "neutral",
+       "跟丢"
+      ]
+     ]
+    },
+    {
+     "p": "yanks me back",
+     "zh": "硬把我拉回去",
+     "note": "yank = pull suddenly and hard; here, an annoying jump.",
+     "notez": "yank 表示猛地一拉；这里指让人烦的跳转。",
+     "ctx": "The page jumps him back to the conversation.",
+     "ctxz": "页面把他一下子拉回对话。",
+     "ex": "Every notification yanks me back to the inbox.",
+     "exz": "每条通知都把我硬拉回收件箱。",
+     "alt": [
+      [
+       "pulls me back",
+       "neutral",
+       "把我拉回"
+      ],
+      [
+       "jumps me back",
+       "casual",
+       "把我跳回去"
+      ]
+     ]
+    },
+    {
+     "p": "pick up where I left off",
+     "zh": "从上次停下的地方继续",
+     "note": "Continue from the point where you stopped.",
+     "notez": "从停下的地方接着做。",
+     "ctx": "Go on with the word list from the same spot.",
+     "ctxz": "在单词列表里从原来的地方继续。",
+     "ex": "The course lets me pick up where I left off on any device.",
+     "exz": "这门课让我在任何设备上都能从上次停下的地方继续。",
+     "alt": [
+      [
+       "continue from where I stopped",
+       "neutral",
+       "从停下的地方继续"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Please fix the exit from the full-screen player. When I close it, it should take me back to where I was, not jump to the playing line.",
+     "zh": "请修一下全屏播放器的退出。关闭时应该带我回到原来的位置，而不是跳到正在播放的那一行。",
+     "use": "A quick request when the other person knows the feature.",
+     "usez": "对方了解这个功能时，快速提要求。"
+    },
+    {
+     "label": "Bug report",
+     "labelz": "Bug 报告",
+     "en": "Bug: closing the full-screen player scrolls the page to the current line. Expected: it restores my previous scroll position, for example in the word list.",
+     "zh": "Bug：关闭全屏播放器后，页面滚到了当前行。预期：恢复我之前的滚动位置，比如在单词列表里。",
+     "use": "In an issue tracker or a report to a developer.",
+     "usez": "在问题跟踪系统里，或报告给开发者时。"
+    },
+    {
+     "label": "Explaining why",
+     "labelz": "说明原因",
+     "en": "I often listen while I study the word list, and I open the full-screen player just to check the conversation. When I close it, I lose my place because it jumps to the playing line.",
+     "zh": "我经常一边听一边学单词列表，打开全屏播放器只是为了看一下对话。关掉后它跳到正在播放的那行，我就找不到原来学到哪了。",
+     "use": "When the reason matters for the design.",
+     "usez": "当原因会影响设计时。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "Every time I close the full-screen player, it yanks me back up to the conversation. Can it just leave me where I was?",
+     "zh": "每次关掉全屏播放器，它都把我硬拉回对话。能不能就让我留在原来的地方？",
+     "use": "A quick message to someone you work with every day.",
+     "usez": "给天天一起工作的人的简短消息。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "Full-screen player exit: restore the previous scroll position instead of scrolling to the current line.",
+     "zh": "全屏播放器退出：恢复之前的滚动位置，而不是滚到当前行。",
+     "use": "A one-line spec for an AI coding agent.",
+     "usez": "给 AI 编程助手的一句话需求。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you make closing the full-screen player return me to my previous spot? I'd like to pick up where I left off in the word list.",
+     "zh": "能让关闭全屏播放器后回到我之前的位置吗？我想在单词列表里从上次停下的地方继续。",
+     "use": "Asking a teammate without sounding demanding.",
+     "usez": "请同事改动又不想显得强硬时。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "When I close X, take me back to Y, not Z.",
+     "zh": "关闭 X 时，带我回到 Y，而不是 Z。",
+     "ex": "When I close the editor, take me back to the list, not the home page.",
+     "exz": "关闭编辑器时，带我回到列表，而不是首页。"
+    },
+    {
+     "p": "I often [do A] while I [do B].",
+     "zh": "我经常一边做 A 一边做 B。",
+     "ex": "I often listen to podcasts while I commute.",
+     "exz": "我经常在通勤时听播客。"
+    },
+    {
+     "p": "jump to X by tapping Y",
+     "zh": "点 Y 跳到 X",
+     "ex": "You can jump to any chapter by tapping its title.",
+     "exz": "点章节标题就能跳到任何一章。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Missing verb or preposition: \"should go back\", \"listen to\", \"jump to\" (fixes 2, 5, 7).",
+     "zh": "漏掉动词或介词：should go back、listen to、jump to（第 2、5、7 处）。"
+    },
+    {
+     "en": "Noun stacks: put the extra words after the noun in a clause, e.g. \"the part of the conversation that's currently playing\" (fixes 4 and 8).",
+     "zh": "名词堆叠：把多余的词放到名词后面的从句里，比如 the part of the conversation that's currently playing（第 4、8 处）。"
+    },
+    {
+     "en": "Run-on: a new idea started with no link to the sentence before (fix 3).",
+     "zh": "连写句：新的意思直接另起，和前一句没有连接（第 3 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The request is clear: closing the full-screen player should return you to your spot, not to the playing line.",
+     "zh": "要求很清楚：关闭全屏播放器应该回到你原来的位置，而不是正在播放的那行。"
+    },
+    {
+     "ok": false,
+     "en": "\"File\" is a voice-typing slip for \"Fix\", and \"Exit problem.\" repeats the first sentence, so it was dropped.",
+     "zh": "File 是语音输入把 Fix 听错了；Exit problem. 重复了第一句，所以删掉了。"
+    },
+    {
+     "ok": false,
+     "en": "\"Follow-up words list\" was read as the word list under the conversation; \"type the icon\" was read as \"tap the icon\".",
+     "zh": "follow-up words list 理解为对话下面的单词列表；type the icon 理解为 tap the icon。"
+    }
+   ]
   }
  ],
  "sync": {
