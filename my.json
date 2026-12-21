@@ -52604,6 +52604,496 @@
      "zh": "follow-up words list 理解为对话下面的单词列表；type the icon 理解为 tap the icon。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-21-1",
+   "src": "chat/2026-12-21-1",
+   "g": "docs-notes",
+   "date": "2026-12-21",
+   "ctx": "Asking to rebuild his AI agent interview question bank, wider coverage",
+   "ctxz": "要求重构 AI Agent 面试题库，扩大覆盖面",
+   "reg": "Instruction · AI agent",
+   "orig": "Help me refactor and redesign my AI agent interview question documents. Make my AI agent interview question covering more comprehensive knowledge, especially for the AI agent interview related questions. Then other common AI agents and the front and the stack in this current AI agent status, and add some necessary Python or Java or backend related AI agent knowledge. For the full AI agent full stack developer interview questions, you may need add other more comprehensive AI agent developer parts that I may ignore or find. Also help me introduce the DeepSeek, harness DeepSeek related knowledge or run mechanism for some common core section parts.",
+   "fixed": "Help me refactor and redesign my AI agent interview question bank. Make it cover a wider range of knowledge, especially agent-specific interview questions. Then cover other common AI agents, plus the front end and tech stack used in today's agent landscape, and add the Python, Java, and other back-end knowledge an agent developer needs. Since it's for a full-stack AI agent developer, you may need to add other areas that I may have overlooked. Also, add DeepSeek and DeepSeek Harness knowledge, such as how the harness runs, to the relevant core sections.",
+   "zh": "帮我重构并重新设计我的 AI Agent 面试题库。让它覆盖更广的知识，尤其是 Agent 专项面试题。然后覆盖其他常见的 AI Agent，以及当前 Agent 领域用到的前端和技术栈，并加入 Agent 开发者需要的 Python、Java 等后端知识。因为它面向全栈 AI Agent 开发者，你可能还需要补充我可能忽略的其他部分。另外，在相关的核心章节里加入 DeepSeek 和 DeepSeek Harness 的知识，比如 harness 是怎么运行的。",
+   "best": {
+    "en": "Please overhaul my AI agent interview question bank. Broaden the coverage: more agent-specific questions, other popular agents, and today's front-end and back-end stack, including Python and Java. Fill in anything a full-stack agent developer needs that I've missed, and work DeepSeek and DeepSeek Harness, including how the harness runs, into the core sections.",
+    "zh": "请全面翻新我的 AI Agent 面试题库。扩大覆盖面：更多 Agent 专项题、其他主流 Agent，以及当前的前后端技术栈，包括 Python 和 Java。补上全栈 Agent 开发者需要而我漏掉的内容，并把 DeepSeek 和 DeepSeek Harness（包括 harness 的运行方式）融入核心章节。",
+    "note": "Strong verbs (overhaul, broaden, fill in, work into) do the job of the long noun strings.",
+    "notez": "用有力的动词（overhaul、broaden、fill in、work into）代替一长串名词。"
+   },
+   "fixes": [
+    {
+     "bad": "interview question documents",
+     "good": "interview question bank",
+     "at": "interview question bank",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "It is one document, so the plural is wrong. A collection of practice questions is a \"question bank\"; \"interview prep doc\" also works.",
+     "zh": "这是一份文档，不该用复数。一整套练习题叫 question bank；也可以说 interview prep doc。"
+    },
+    {
+     "bad": "Make … covering more comprehensive knowledge",
+     "ob": "Make my AI agent interview question covering more comprehensive knowledge",
+     "good": "Make it cover a wider range of knowledge",
+     "at": "Make it cover a wider range of knowledge",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "After \"make + object\", use the base verb: make it cover, not covering. \"Comprehensive\" describes the bank or its coverage, not knowledge, so say \"a wider range of knowledge\". Use \"it\" instead of repeating the long name.",
+     "zh": "make + 宾语后面用动词原形：make it cover，不用 covering。comprehensive 形容题库或覆盖面，不形容 knowledge，所以说 a wider range of knowledge。用 it 代替重复的长名称。"
+    },
+    {
+     "bad": "AI agent interview related questions",
+     "good": "agent-specific interview questions",
+     "at": "agent-specific interview questions",
+     "tag": "Compound modifier",
+     "tagz": "复合修饰语",
+     "en": "Four nouns plus \"related\" before a noun are hard to read. Use one hyphenated modifier: agent-specific questions. \"Especially\" needs no \"for the\" here.",
+     "zh": "名词前堆四个名词再加 related，很难读。用一个带连字符的修饰语：agent-specific questions。这里 especially 后面不需要 for the。"
+    },
+    {
+     "bad": "Then other … the front and the stack",
+     "ob": "Then other common AI agents and the front and the stack",
+     "good": "Then cover … the front end and tech stack",
+     "at": "Then cover other common AI agents, plus the front end and tech stack",
+     "tag": "Missing verb",
+     "tagz": "缺动词",
+     "en": "This part has no verb, so the reader can't tell what to do with these topics: add \"cover\". The noun is \"front end\" (two words), and \"the stack\" is clearer as \"tech stack\".",
+     "zh": "这部分没有动词，读者不知道要对这些主题做什么：加上 cover。名词是 front end（两个词）；the stack 说成 tech stack 更清楚。"
+    },
+    {
+     "bad": "in this current AI agent status",
+     "good": "used in today's agent landscape",
+     "at": "used in today's agent landscape",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Status\" is the state of one item, like an order status. For the overall picture of a field, say \"landscape\" or \"the current state of AI agents\". \"This current\" doubles up: say \"today's\" or \"the current\".",
+     "zh": "status 指某一个东西的状态，比如订单状态。说一个领域的整体情况用 landscape 或 the current state of AI agents。this current 重复了：用 today's 或 the current。"
+    },
+    {
+     "bad": "Python or Java or backend related … knowledge",
+     "ob": "some necessary Python or Java or backend related AI agent knowledge",
+     "good": "the Python, Java, and other back-end knowledge … needs",
+     "at": "the Python, Java, and other back-end knowledge an agent developer needs",
+     "tag": "List form",
+     "tagz": "列举写法",
+     "en": "Write a list as \"A, B, and C\", not \"A or B or C\"; you want all of them, so use \"and\". Python and Java are back-end languages, so the last item is \"other back-end knowledge\". \"Some necessary … knowledge\" reads better as \"the knowledge a developer needs\".",
+     "zh": "列举写成 A, B, and C，不写 A or B or C；你是全都要，所以用 and。Python 和 Java 都是后端语言，所以最后一项说 other back-end knowledge。some necessary … knowledge 改成 the knowledge a developer needs 更自然。"
+    },
+    {
+     "bad": "need add … that I may ignore or find",
+     "ob": "you may need add other more comprehensive AI agent developer parts that I may ignore or find",
+     "good": "need to add other areas that I may have overlooked",
+     "at": "you may need to add other areas that I may have overlooked",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "\"Need\" takes \"to\" before a verb: need to add. \"Ignore\" means you chose not to pay attention; for something you failed to notice, say \"overlook\" or \"miss\". It already happened, so use \"may have overlooked\".",
+     "zh": "need 后面接动词要加 to：need to add。ignore 是故意不理会；没注意到要说 overlook 或 miss。这是已经发生的事，所以用 may have overlooked。"
+    },
+    {
+     "bad": "introduce the DeepSeek, harness DeepSeek … run mechanism",
+     "ob": "help me introduce the DeepSeek, harness DeepSeek related knowledge or run mechanism for some common core section parts",
+     "good": "add DeepSeek and DeepSeek Harness knowledge … to the relevant core sections",
+     "at": "add DeepSeek and DeepSeek Harness knowledge, such as how the harness runs, to the relevant core sections",
+     "tag": "Article",
+     "tagz": "冠词",
+     "en": "Product names take no \"the\": DeepSeek, DeepSeek Harness. \"Run mechanism\" is a word-for-word translation of 运行机制; say \"how it runs\" or \"how it works\". \"Section parts\" says the same thing twice: sections. You \"add X to Y\".",
+     "zh": "产品名前不加 the：DeepSeek、DeepSeek Harness。run mechanism 是“运行机制”的直译；说 how it runs 或 how it works。section parts 意思重复，用 sections。搭配是 add X to Y。"
+    }
+   ],
+   "px": [
+    {
+     "p": "question bank",
+     "zh": "题库",
+     "note": "A collection of questions to practice or draw from.",
+     "notez": "供练习或抽题用的一整套题目。",
+     "ctx": "His AI agent interview prep page.",
+     "ctxz": "他的 AI Agent 面试备考页面。",
+     "ex": "I add ten new problems to my question bank every week.",
+     "exz": "我每周往题库里加十道新题。",
+     "alt": [
+      [
+       "interview prep doc",
+       "casual",
+       "面试准备文档"
+      ],
+      [
+       "question set",
+       "neutral",
+       "题集"
+      ]
+     ]
+    },
+    {
+     "p": "a wider range of",
+     "zh": "范围更广的",
+     "note": "a wide range of + plural or uncountable noun: many different kinds.",
+     "notez": "a wide range of 后接复数或不可数名词：很多不同种类。",
+     "ctx": "More kinds of knowledge than the bank covers now.",
+     "ctxz": "比题库现在覆盖的知识种类更多。",
+     "ex": "The new test suite covers a wider range of devices.",
+     "exz": "新的测试套件覆盖了更多种设备。",
+     "alt": [
+      [
+       "more ground",
+       "casual",
+       "更多内容"
+      ],
+      [
+       "a broader set of",
+       "neutral",
+       "更广的一组"
+      ]
+     ]
+    },
+    {
+     "p": "agent-specific",
+     "zh": "Agent 专属的，专门针对 Agent 的",
+     "note": "X-specific: only about X. Hyphenate it before a noun.",
+     "notez": "X-specific：只和 X 有关。放在名词前要加连字符。",
+     "ctx": "Questions about agents themselves, not general coding.",
+     "ctxz": "专门考 Agent 本身的题，而不是一般的编程题。",
+     "ex": "Put the platform-specific code in its own folder.",
+     "exz": "把平台专属的代码放进单独的文件夹。",
+     "alt": [
+      [
+       "agent-focused",
+       "neutral",
+       "聚焦 Agent 的"
+      ],
+      [
+       "specific to agents",
+       "after the noun",
+       "专门针对 Agent 的"
+      ]
+     ]
+    },
+    {
+     "p": "tech stack",
+     "zh": "技术栈",
+     "note": "The set of languages, frameworks, and tools a product is built with.",
+     "notez": "一个产品所用的语言、框架和工具的组合。",
+     "ctx": "What agent products are built with today.",
+     "ctxz": "现在的 Agent 产品是用什么搭建的。",
+     "ex": "What's your tech stack for the desktop app?",
+     "exz": "你们桌面应用的技术栈是什么？",
+     "alt": [
+      [
+       "stack",
+       "casual",
+       "技术栈"
+      ],
+      [
+       "technology stack",
+       "formal",
+       "技术栈"
+      ]
+     ]
+    },
+    {
+     "p": "landscape",
+     "zh": "（某领域的）格局，全貌",
+     "note": "The overall picture of a field: who the players are and what is in use.",
+     "notez": "一个领域的整体情况：有哪些参与者、在用什么。",
+     "ctx": "The current state of the AI agent field.",
+     "ctxz": "AI Agent 领域目前的状况。",
+     "ex": "The AI tooling landscape changes every few months.",
+     "exz": "AI 工具领域的格局每隔几个月就变一次。",
+     "alt": [
+      [
+       "the current state of",
+       "neutral",
+       "……的现状"
+      ],
+      [
+       "ecosystem",
+       "tech",
+       "生态"
+      ]
+     ],
+     "tip": "Don't say \"the AI agent status\" for a whole field; \"status\" is for one item.",
+     "tipz": "说整个领域不要用 the AI agent status；status 只用于某一个东西。"
+    },
+    {
+     "p": "full-stack",
+     "zh": "全栈的",
+     "note": "Hyphenate it before a noun: a full-stack developer. After a verb, no hyphen: I work across the full stack.",
+     "notez": "放在名词前要加连字符：a full-stack developer。放在动词后不加：I work across the full stack。",
+     "ctx": "A developer who builds both the front end and the back end of agents.",
+     "ctxz": "前后端都做的 Agent 开发者。",
+     "ex": "We're hiring a full-stack engineer for the agent team.",
+     "exz": "我们在为 Agent 团队招一名全栈工程师。",
+     "alt": [
+      [
+       "end-to-end",
+       "neutral",
+       "端到端的"
+      ]
+     ]
+    },
+    {
+     "p": "overlooked",
+     "zh": "忽略了，没注意到",
+     "note": "overlook: fail to notice something, by accident.",
+     "notez": "overlook：无意中没注意到某事。",
+     "ctx": "Topics he didn't think of.",
+     "ctxz": "他没想到的主题。",
+     "ex": "I overlooked the null case in my first version.",
+     "exz": "我在第一版里漏掉了 null 的情况。",
+     "alt": [
+      [
+       "missed",
+       "casual",
+       "漏掉了"
+      ],
+      [
+       "left out",
+       "casual",
+       "遗漏了"
+      ]
+     ],
+     "tip": "\"Ignore\" is on purpose; \"overlook\" is by accident.",
+     "tipz": "ignore 是故意不理；overlook 是无意漏掉。"
+    },
+    {
+     "p": "overhaul",
+     "zh": "全面翻新，彻底改造",
+     "note": "Rebuild or improve something from top to bottom. Stronger than \"update\".",
+     "notez": "从头到尾重建或改进某物。比 update 力度大。",
+     "ctx": "A full redesign of the question bank.",
+     "ctxz": "对题库做一次全面的重新设计。",
+     "ex": "We overhauled the onboarding flow last quarter.",
+     "exz": "我们上个季度全面翻新了新手引导流程。",
+     "alt": [
+      [
+       "revamp",
+       "casual",
+       "翻新"
+      ],
+      [
+       "redo",
+       "casual",
+       "重做"
+      ]
+     ]
+    },
+    {
+     "p": "Fill in",
+     "zh": "补上，填补",
+     "note": "fill in + what is missing: add the missing parts.",
+     "notez": "fill in 加缺少的内容：把缺的部分补上。",
+     "ctx": "Add the topics he left out.",
+     "ctxz": "把他漏掉的主题补上。",
+     "ex": "Fill in the missing steps before you share the doc.",
+     "exz": "分享文档前先把缺的步骤补上。",
+     "alt": [
+      [
+       "add what's missing",
+       "neutral",
+       "补上缺少的"
+      ],
+      [
+       "fill the gaps",
+       "neutral",
+       "填补空白"
+      ]
+     ]
+    },
+    {
+     "p": "rework",
+     "zh": "重新修改，返工",
+     "note": "Change something a lot to make it better. The usual word for a document; \"refactor\" is for code.",
+     "notez": "大幅修改让它变得更好。说文档时常用这个词；refactor 用于代码。",
+     "ctx": "Rebuild the question bank.",
+     "ctxz": "重做题库。",
+     "ex": "I need to rework the intro; it's too long.",
+     "exz": "我得把开头重写一下，太长了。",
+     "alt": [
+      [
+       "restructure",
+       "neutral",
+       "重新组织结构"
+      ],
+      [
+       "redo",
+       "casual",
+       "重做"
+      ]
+     ]
+    },
+    {
+     "p": "beef it up",
+     "zh": "充实它，加强它",
+     "note": "beef up: make something stronger or fuller. Casual.",
+     "notez": "beef up：让某物更强、更充实。口语用法。",
+     "ctx": "Add more content to a thin question bank.",
+     "ctxz": "给内容单薄的题库加料。",
+     "ex": "Let's beef up the error handling before the demo.",
+     "exz": "演示前我们把错误处理加强一下。",
+     "alt": [
+      [
+       "strengthen it",
+       "neutral",
+       "加强它"
+      ],
+      [
+       "flesh it out",
+       "casual",
+       "把它充实起来"
+      ]
+     ]
+    },
+    {
+     "p": "left out",
+     "zh": "遗漏了，没放进去",
+     "note": "leave out: not include something, by accident or on purpose.",
+     "notez": "leave out：没有包括进去，可以是无意的，也可以是故意的。",
+     "ctx": "Topics missing from the bank.",
+     "ctxz": "题库里缺的主题。",
+     "ex": "I left out the pricing section by mistake.",
+     "exz": "我不小心漏掉了价格那一节。",
+     "alt": [
+      [
+       "missed",
+       "casual",
+       "漏掉了"
+      ],
+      [
+       "omitted",
+       "formal",
+       "省略了"
+      ]
+     ]
+    },
+    {
+     "p": "While you're at it",
+     "zh": "顺便，趁着做这件事的时候",
+     "note": "Adds one more request to a task the other person is already doing.",
+     "notez": "对方正在做某件事时，顺便再提一个要求。",
+     "ctx": "One more request on top of the redesign.",
+     "ctxz": "在重新设计之外再加一个要求。",
+     "ex": "While you're at it, could you fix the typo in the header?",
+     "exz": "顺便把标题里的错别字也改一下，好吗？",
+     "alt": [
+      [
+       "Also",
+       "neutral",
+       "另外"
+      ],
+      [
+       "One more thing",
+       "casual",
+       "还有一件事"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Can you rework my AI agent interview question bank? I want broader coverage, more agent-specific questions, and some Python and Java back-end topics.",
+     "zh": "能帮我重做 AI Agent 面试题库吗？我想要更广的覆盖面、更多 Agent 专项题，再加一些 Python 和 Java 后端内容。",
+     "use": "A quick request when the details can come later.",
+     "usez": "细节可以稍后再说时，快速提出请求。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "Restructure the question bank: 1) expand the agent-specific questions, 2) cover other major agents and the current front-end stack, 3) add Python, Java, and back-end topics, 4) add DeepSeek Harness mechanics to the core sections.",
+     "zh": "重新组织题库：1）扩充 Agent 专项题，2）覆盖其他主流 Agent 和当前的前端技术栈，3）加入 Python、Java 和后端内容，4）在核心章节里加入 DeepSeek Harness 的运行机制。",
+     "use": "A numbered spec for an AI agent, one task per item.",
+     "usez": "给 AI 助手的编号需求，每条一个任务。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you help me redesign my interview prep doc so it covers everything a full-stack AI agent developer might be asked, including anything I've left out?",
+     "zh": "你能帮我重新设计面试准备文档吗？让它覆盖全栈 AI Agent 开发者可能被问到的所有内容，包括我遗漏的部分。",
+     "use": "Asking a teammate or mentor for help.",
+     "usez": "请同事或前辈帮忙时用。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "My interview question bank feels thin. Can you beef it up with more agent questions and some back-end stuff?",
+     "zh": "我的面试题库感觉内容太单薄了。能不能多加些 Agent 题和后端的东西，把它充实一下？",
+     "use": "Talking to a friend or a close teammate.",
+     "usez": "和朋友或熟悉的同事聊天时用。"
+    },
+    {
+     "label": "Goal first",
+     "labelz": "先说目标",
+     "en": "I'm preparing for full-stack AI agent interviews, so I need this question bank to cover the whole stack, not just the front end.",
+     "zh": "我在准备全栈 AI Agent 面试，所以需要这个题库覆盖整个技术栈，而不只是前端。",
+     "use": "When the reason helps the other person decide what to add.",
+     "usez": "说明原因能帮对方判断该加什么时用。"
+    },
+    {
+     "label": "One more request",
+     "labelz": "追加要求",
+     "en": "While you're at it, add notes on how DeepSeek Harness runs to the core sections where they fit.",
+     "zh": "顺便在合适的核心章节里加上 DeepSeek Harness 运行方式的说明。",
+     "use": "Adding a smaller request after the main one.",
+     "usez": "在主要请求之后追加一个小要求。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Make X cover Y.",
+     "zh": "让 X 覆盖 Y。",
+     "ex": "Make the test suite cover the error paths.",
+     "exz": "让测试套件覆盖错误路径。"
+    },
+    {
+     "p": "You may need to add X that I may have overlooked.",
+     "zh": "你可能需要补充我可能忽略的 X。",
+     "ex": "You may need to add edge cases that I may have overlooked.",
+     "exz": "你可能需要补充我可能忽略的边界情况。"
+    },
+    {
+     "p": "Add X, such as Y, to Z.",
+     "zh": "把 X（比如 Y）加到 Z 里。",
+     "ex": "Add caching details, such as how the cache key is built, to the design doc.",
+     "exz": "把缓存的细节（比如缓存键是怎么生成的）加到设计文档里。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Noun stacks: long strings of nouns before a noun (\"AI agent interview related questions\", \"backend related AI agent knowledge\"). Use a hyphenated modifier or a clause (fixes 3 and 6).",
+     "zh": "名词堆叠：名词前堆一长串名词（AI agent interview related questions、backend related AI agent knowledge）。改用带连字符的修饰语或从句（第 3、6 处）。"
+    },
+    {
+     "en": "Verb forms: make + base verb, need to + verb (fixes 2 and 7).",
+     "zh": "动词形式：make 加动词原形，need to 加动词（第 2、7 处）。"
+    },
+    {
+     "en": "Missing verb: \"Then other common AI agents and …\" has no verb (fix 4).",
+     "zh": "缺动词：Then other common AI agents and … 没有动词（第 4 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The request is clear overall: wider coverage, more agent-specific questions, Python and Java back-end topics, and DeepSeek Harness in the core sections.",
+     "zh": "整体要求很清楚：更广的覆盖面、更多 Agent 专项题、Python 和 Java 后端内容，以及在核心章节里加入 DeepSeek Harness。"
+    },
+    {
+     "ok": true,
+     "en": "\"Refactor\" is a code word. It works here because the bank is an HTML page; for an ordinary document, say \"rework\" or \"restructure\".",
+     "zh": "refactor 是写代码的用词。这里能用，因为题库是一个 HTML 页面；普通文档说 rework 或 restructure。"
+    },
+    {
+     "ok": false,
+     "en": "\"The front and the stack\" was read as \"the front end and tech stack\", and \"harness DeepSeek\" as the product name DeepSeek Harness; both look like voice-typing slips.",
+     "zh": "the front and the stack 理解为 the front end and tech stack，harness DeepSeek 理解为产品名 DeepSeek Harness；两处看起来都是语音输入的误差。"
+    },
+    {
+     "ok": false,
+     "en": "\"That I may ignore or find\" was read as \"that I may have overlooked\": topics you didn't think of, not topics you chose to skip.",
+     "zh": "that I may ignore or find 理解为 that I may have overlooked：指你没想到的主题，而不是你故意跳过的主题。"
+    }
+   ]
   }
  ],
  "sync": {
