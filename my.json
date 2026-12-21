@@ -53094,6 +53094,490 @@
      "zh": "that I may ignore or find 理解为 that I may have overlooked：指你没想到的主题，而不是你故意跳过的主题。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-21-2",
+   "src": "chat/2026-12-21-2",
+   "g": "dev-requests",
+   "date": "2026-12-21",
+   "ctx": "Asking for 7 AI agent interview conversations with ElevenLabs audio",
+   "ctxz": "请 AI 做 7 段智能体面试对话，并用 ElevenLabs 生成音频",
+   "reg": "Instruction · AI agent",
+   "orig": "Help me review these 3 conversations. Content make it more aligned to my AI agent developer and the most common AI agent developer situations and AI agent interview related contents. And then generated the audio based on 11 labs. The audio generated include the IELTS parts, speaking and writing parts, audio as well. Make the conversation content more comprehensive and more professional, because I'm prepared to begin AI agent interview. And And also add a new conversation that include what is AI agent harness. And how the AI agent loop work. The AI agent loop parts will involved. You need it to extra conversation. First is the AI agent harness, deeper dive into, and the second is the AI agent loop. Also, you need a new extra agent memory, and the agent memory RAG related interview conversation. So there will involve the 4 conversations extra. Generated list 7 conversation 是 audio and their corresponding IELTS related parts audio as well.",
+   "fixed": "Help me review these 3 conversations. Make the content more relevant to my work as an AI agent developer: the most common situations an agent developer faces, and AI agent interview topics. Then generate the audio with ElevenLabs, including audio for the IELTS speaking and writing parts. Make the conversations more comprehensive and more professional, because I'm about to start interviewing for AI agent roles. Also add 4 new conversations: a deeper dive into the AI agent harness, one on how the agent loop works, one on agent memory, and one on RAG, all in an interview setting. Then generate audio for all 7 conversations and their IELTS parts.",
+   "zh": "帮我审一下这 3 段对话。让内容更贴近我作为 AI 智能体开发者的工作：智能体开发者最常遇到的场景，以及 AI 智能体面试的话题。然后用 ElevenLabs 生成音频，包括雅思口语和写作部分的音频。把对话写得更全面、更专业，因为我马上要开始面试 AI 智能体岗位了。另外再加 4 段新对话：一段深入讲 AI 智能体 harness，一段讲智能体循环怎么运行，一段讲智能体记忆，一段讲 RAG，全部用面试场景。最后给这 7 段对话和它们的雅思部分都生成音频。",
+   "best": {
+    "en": "Can you rework these three conversations so they sound like real AI agent interviews, add four more on the harness, the agent loop, memory and RAG, and generate ElevenLabs audio for everything, IELTS parts included?",
+    "zh": "能不能把这三段对话重新打磨一下，让它们听起来像真实的 AI 智能体面试，再加四段，分别讲 harness、智能体循环、记忆和 RAG，然后给所有内容生成 ElevenLabs 音频，雅思部分也包括在内？",
+    "note": "One clear request with three verbs in a row (rework, add, generate) is easier to follow than nine short sentences.",
+    "notez": "一个清楚的请求里连用三个动词（rework、add、generate），比九个短句更容易跟上。"
+   },
+   "fixes": [
+    {
+     "bad": "Content make it more aligned to",
+     "good": "Make the content more relevant to",
+     "at": "Make the content more relevant to",
+     "tag": "Word order",
+     "tagz": "语序",
+     "en": "A request starts with the base verb: \"Make the content…\". Don't put the topic first and then refer back with \"it\". It's also \"aligned with\", not \"aligned to\"; \"relevant to\" is the most natural choice here.",
+     "zh": "请求句要以动词原形开头：Make the content…。不要先说主题再用 it 指代。另外是 aligned with，不是 aligned to；这里 relevant to 最自然。"
+    },
+    {
+     "bad": "generated the audio based on 11 labs",
+     "good": "generate the audio with ElevenLabs",
+     "at": "generate the audio with ElevenLabs",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "An instruction uses the base verb (\"generate\"), not the past form. You make something \"with\" a tool; \"based on\" is for a source or an idea. The product name is one word: ElevenLabs.",
+     "zh": "指令用动词原形（generate），不用过去式。用某个工具做东西说 with；based on 用于依据的来源或想法。产品名是一个词：ElevenLabs。"
+    },
+    {
+     "bad": "I'm prepared to begin AI agent interview",
+     "good": "I'm about to start interviewing",
+     "at": "I'm about to start interviewing for AI agent roles",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"I'm prepared to\" means \"I'm ready and willing to\". For something that starts soon, say \"I'm about to\" or \"I'm getting ready to\". You \"interview for\" a role, so: interviewing for AI agent roles.",
+     "zh": "I'm prepared to 的意思是“我已准备好并愿意”。表示马上要开始，用 I'm about to 或 I'm getting ready to。应聘某个岗位说 interview for，所以是 interviewing for AI agent roles。"
+    },
+    {
+     "bad": "include what is AI agent harness",
+     "good": "covers what an AI agent harness is",
+     "at": "a deeper dive into the AI agent harness",
+     "tag": "Embedded question",
+     "tagz": "间接疑问句",
+     "en": "Inside a sentence, a question goes back to statement order, with the verb at the end: \"what an AI agent harness is\". \"Harness\" is countable, so it needs \"an\" or \"the\". Shorter still: \"a deeper dive into the AI agent harness\".",
+     "zh": "问句放进句子里要恢复陈述语序，动词放最后：what an AI agent harness is。harness 是可数名词，前面要加 an 或 the。更简洁的说法：a deeper dive into the AI agent harness。"
+    },
+    {
+     "bad": "how the AI agent loop work",
+     "good": "how the agent loop works",
+     "at": "how the agent loop works",
+     "tag": "Subject-verb agreement",
+     "tagz": "主谓一致",
+     "en": "\"The loop\" is singular, so the verb takes -s: \"how the loop works\". Once you've said \"AI agent\" a few times, plain \"agent loop\" is enough.",
+     "zh": "the loop 是单数，动词要加 -s：how the loop works。前面已经说过几次 AI agent，这里只说 agent loop 就够了。"
+    },
+    {
+     "bad": "a new extra agent memory … RAG related interview conversation",
+     "ob": "a new extra agent memory, and the agent memory RAG related interview conversation",
+     "good": "one on agent memory, and one on RAG",
+     "at": "one on agent memory, and one on RAG, all in an interview setting",
+     "tag": "Noun stack",
+     "tagz": "名词堆叠",
+     "en": "Five nouns in a row before \"conversation\" are hard to follow. Name each item with \"one on + topic\", and put the shared detail at the end: \"all in an interview setting\".",
+     "zh": "conversation 前面连着堆五个名词，很难读懂。用 one on + 主题 逐个列出，把共同的信息放到最后：all in an interview setting。"
+    },
+    {
+     "bad": "there will involve the 4 conversations extra",
+     "good": "add 4 new conversations",
+     "at": "add 4 new conversations",
+     "tag": "Sentence structure",
+     "tagz": "句子结构",
+     "en": "\"There will involve\" isn't possible: \"involve\" needs a real subject (\"this will involve…\"). \"Extra\" goes before the noun: \"4 extra conversations\". As a request, simply say \"add 4 new conversations\".",
+     "zh": "不能说 there will involve：involve 需要真正的主语（this will involve…）。extra 要放在名词前：4 extra conversations。作为请求，直接说 add 4 new conversations 就行。"
+    },
+    {
+     "bad": "Generated list 7 conversation 是 audio",
+     "good": "generate audio for all 7 conversations",
+     "at": "generate audio for all 7 conversations",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "Base verb again for a request: \"generate\". After a number above one, the noun is plural: \"7 conversations\". You generate audio \"for\" something. The stray 是 came from voice typing.",
+     "zh": "请求句还是用动词原形：generate。数字大于一，名词用复数：7 conversations。为某内容生成音频用 for。多出来的“是”是语音输入带进来的。"
+    }
+   ],
+   "px": [
+    {
+     "p": "more relevant to",
+     "zh": "与……更相关；更贴近",
+     "note": "relevant to + noun: closely connected with what someone needs or does.",
+     "notez": "relevant to 加名词：和某人的需要或工作密切相关。",
+     "ctx": "The conversations should match his real work as an agent developer.",
+     "ctxz": "对话要贴合他作为智能体开发者的实际工作。",
+     "ex": "Can you make the examples more relevant to our customers?",
+     "exz": "能把这些例子改得更贴近我们的客户吗？",
+     "alt": [
+      [
+       "closer to",
+       "neutral",
+       "更接近"
+      ],
+      [
+       "better suited to",
+       "formal",
+       "更适合"
+      ]
+     ]
+    },
+    {
+     "p": "about to start",
+     "zh": "马上要开始",
+     "note": "be about to + verb: going to do something very soon.",
+     "notez": "be about to 加动词：很快就要做某事。",
+     "ctx": "His interviews begin soon.",
+     "ctxz": "他的面试很快就要开始了。",
+     "ex": "I'm about to start a new job, so I'm brushing up on SQL.",
+     "exz": "我马上要开始新工作了，所以在复习 SQL。",
+     "alt": [
+      [
+       "getting ready to start",
+       "neutral",
+       "正准备开始"
+      ],
+      [
+       "starting soon",
+       "casual",
+       "快开始了"
+      ]
+     ],
+     "tip": "\"I'm prepared to\" means willing and ready, often for something hard: \"I'm prepared to relocate.\"",
+     "tipz": "I'm prepared to 表示愿意并做好准备，常用于有难度的事：I'm prepared to relocate。"
+    },
+    {
+     "p": "interviewing for",
+     "zh": "应聘……的面试",
+     "note": "interview for + role: take part in interviews to get that job.",
+     "notez": "interview for 加岗位：为得到这份工作而参加面试。",
+     "ctx": "He's applying for AI agent roles.",
+     "ctxz": "他在应聘 AI 智能体岗位。",
+     "ex": "She's interviewing for a product manager role next week.",
+     "exz": "她下周要去面试一个产品经理岗位。",
+     "alt": [
+      [
+       "applying for",
+       "neutral",
+       "申请"
+      ],
+      [
+       "in the running for",
+       "casual",
+       "在竞争"
+      ]
+     ]
+    },
+    {
+     "p": "a deeper dive into",
+     "zh": "对……更深入的探讨",
+     "note": "A deep dive is a detailed look at one topic; common in tech and business talk.",
+     "notez": "deep dive 指对一个主题的深入研究；科技和商务场合很常用。",
+     "ctx": "One conversation should go deep on the agent harness.",
+     "ctxz": "其中一段对话要深入讲智能体 harness。",
+     "ex": "Next week we'll do a deeper dive into the billing system.",
+     "exz": "下周我们会更深入地研究一下计费系统。",
+     "alt": [
+      [
+       "a closer look at",
+       "neutral",
+       "更仔细地看"
+      ],
+      [
+       "an in-depth look at",
+       "formal",
+       "深入考察"
+      ]
+     ]
+    },
+    {
+     "p": "in an interview setting",
+     "zh": "在面试场景中",
+     "note": "in a … setting: in that kind of situation or environment.",
+     "notez": "in a … setting：在某种场合或环境中。",
+     "ctx": "All four new conversations happen in job interviews.",
+     "ctxz": "四段新对话都发生在求职面试里。",
+     "ex": "The phrase sounds fine at home but odd in a business setting.",
+     "exz": "这个说法在家里用没问题，在商务场合就有点怪。",
+     "alt": [
+      [
+       "as interviews",
+       "neutral",
+       "以面试的形式"
+      ],
+      [
+       "in an interview context",
+       "formal",
+       "在面试语境下"
+      ]
+     ]
+    },
+    {
+     "p": "comprehensive",
+     "zh": "全面的",
+     "note": "Covering all or nearly all the important parts of something.",
+     "notez": "涵盖了某事全部或几乎全部的重要部分。",
+     "ctx": "The conversations should cover more of each topic.",
+     "ctxz": "对话要把每个主题讲得更全。",
+     "ex": "We need a more comprehensive test plan before the release.",
+     "exz": "发布前我们需要一份更全面的测试计划。",
+     "alt": [
+      [
+       "thorough",
+       "neutral",
+       "彻底的"
+      ],
+      [
+       "in-depth",
+       "neutral",
+       "深入的"
+      ]
+     ]
+    },
+    {
+     "p": "rework",
+     "zh": "重新打磨；返工",
+     "note": "Change something that exists to improve it, without starting from zero.",
+     "notez": "在已有的基础上修改完善，不是从零开始。",
+     "ctx": "Improve the three existing conversations.",
+     "ctxz": "改进现有的三段对话。",
+     "ex": "I reworked the intro so it gets to the point faster.",
+     "exz": "我把开头重写了一下，让它更快切入正题。",
+     "alt": [
+      [
+       "revise",
+       "formal",
+       "修订"
+      ],
+      [
+       "redo",
+       "casual",
+       "重做"
+      ]
+     ]
+    },
+    {
+     "p": "IELTS parts included",
+     "zh": "雅思部分也包括在内",
+     "note": "noun + included at the end of a sentence: that thing is part of it too.",
+     "notez": "句末用“名词 + included”：表示那个东西也算在内。",
+     "ctx": "The audio should cover the IELTS answers as well.",
+     "ctxz": "音频也要覆盖雅思的答案。",
+     "ex": "The trip costs $900, flights included.",
+     "exz": "这趟旅行 900 美元，含机票。",
+     "alt": [
+      [
+       "including the IELTS parts",
+       "neutral",
+       "包括雅思部分"
+      ]
+     ]
+    },
+    {
+     "p": "coming up",
+     "zh": "即将到来",
+     "note": "have something coming up: it's happening soon.",
+     "notez": "have something coming up：某事很快就要发生。",
+     "ctx": "His interviews are soon.",
+     "ctxz": "他的面试快到了。",
+     "ex": "I've got a big demo coming up on Friday.",
+     "exz": "我周五有个重要的演示。",
+     "alt": [
+      [
+       "around the corner",
+       "casual",
+       "就在眼前"
+      ],
+      [
+       "scheduled soon",
+       "formal",
+       "即将安排"
+      ]
+     ]
+    },
+    {
+     "p": "in-depth",
+     "zh": "深入的",
+     "note": "Detailed and thorough; hyphenated before a noun or after \"more\".",
+     "notez": "详细、深入；放在名词前或 more 后要加连字符。",
+     "ctx": "He wants more detailed conversations.",
+     "ctxz": "他想要更深入的对话。",
+     "ex": "The article gives an in-depth look at how the model was trained.",
+     "exz": "这篇文章深入介绍了模型是怎么训练的。",
+     "alt": [
+      [
+       "detailed",
+       "neutral",
+       "详细的"
+      ],
+      [
+       "thorough",
+       "neutral",
+       "透彻的"
+      ]
+     ]
+    },
+    {
+     "p": "tailor these conversations to",
+     "zh": "按……来定制这些对话",
+     "note": "tailor A to B: shape A so it fits B exactly.",
+     "notez": "tailor A to B：把 A 调整得正好适合 B。",
+     "ctx": "Fit the conversations to real agent interview questions.",
+     "ctxz": "让对话贴合真实的智能体面试题。",
+     "ex": "Tailor your resume to each job you apply for.",
+     "exz": "针对你申请的每个职位调整简历。",
+     "alt": [
+      [
+       "adapt … to",
+       "neutral",
+       "使……适应"
+      ],
+      [
+       "customize … for",
+       "neutral",
+       "为……定制"
+      ]
+     ]
+    },
+    {
+     "p": "On top of that",
+     "zh": "除此之外",
+     "note": "Adds one more point; conversational, a little stronger than \"also\".",
+     "notez": "再补充一点；口语化，比 also 语气稍强。",
+     "ctx": "Introduces the extra request: four new conversations and audio.",
+     "ctxz": "引出额外的要求：四段新对话和音频。",
+     "ex": "The flight was late. On top of that, they lost my bag.",
+     "exz": "航班晚点了。除此之外，他们还把我的行李弄丢了。",
+     "alt": [
+      [
+       "In addition",
+       "formal",
+       "此外"
+      ],
+      [
+       "Also",
+       "neutral",
+       "另外"
+      ]
+     ]
+    },
+    {
+     "p": "beef them up",
+     "zh": "把它们充实一下",
+     "note": "beef up: make something stronger or fuller. Casual; separable (beef it up).",
+     "notez": "beef up：让某物更强、更充实。口语；可拆开用（beef it up）。",
+     "ctx": "Make the thin conversations richer.",
+     "ctxz": "把内容偏薄的对话写得更充实。",
+     "ex": "We should beef up the error handling before launch.",
+     "exz": "上线前我们应该加强一下错误处理。",
+     "alt": [
+      [
+       "flesh them out",
+       "casual",
+       "充实细节"
+      ],
+      [
+       "strengthen them",
+       "neutral",
+       "加强"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Please review these three conversations and make them closer to real AI agent interviews. Add four more: the harness, the agent loop, memory, and RAG. Then generate audio for all seven, including the IELTS parts.",
+     "zh": "请审一下这三段对话，让它们更接近真实的 AI 智能体面试。再加四段：harness、智能体循环、记忆和 RAG。然后给全部七段生成音频，包括雅思部分。",
+     "use": "Three short sentences, one job each; good for voice typing.",
+     "usez": "三个短句，每句一件事；很适合语音输入。"
+    },
+    {
+     "label": "Explaining why",
+     "labelz": "说明原因",
+     "en": "I've got agent interviews coming up, so I need these conversations to be more in-depth and professional. Please add four new ones and redo all the audio.",
+     "zh": "我马上要参加智能体岗位的面试，所以需要这些对话更深入、更专业。请再加四段新的，并把所有音频重新做一遍。",
+     "use": "When the reason helps the other person decide how deep to go.",
+     "usez": "当原因能帮对方判断要做到多深时。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "Tasks: 1) Rework the 3 conversations for AI agent interviews. 2) Add 4 new ones: harness deep dive, agent loop, agent memory, RAG. 3) Generate ElevenLabs audio for all 7 and their IELTS parts.",
+     "zh": "任务：1）按 AI 智能体面试重写这 3 段对话。2）新增 4 段：harness 深入讲解、智能体循环、智能体记忆、RAG。3）给全部 7 段及其雅思部分生成 ElevenLabs 音频。",
+     "use": "A numbered spec for an AI agent; nothing gets lost.",
+     "usez": "给 AI 助手的编号需求，不会漏项。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you tailor these conversations to the kind of questions an AI agent engineer gets in interviews? On top of that, I'd like four new ones and audio for everything.",
+     "zh": "能不能按 AI 智能体工程师在面试中会被问到的那类问题，来定制这些对话？除此之外，我还想要四段新的，并且全部配上音频。",
+     "use": "Asking a colleague or a tutor for a big favor.",
+     "usez": "请同事或老师帮一个大忙时。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "These three conversations are a bit thin for interview prep. Can you beef them up, add four more, and do the audio too?",
+     "zh": "这三段对话用来准备面试有点单薄。能不能把它们充实一下，再加四段，顺便把音频也做了？",
+     "use": "A quick message to someone who already knows the project.",
+     "usez": "发给已经了解这个项目的人的简短消息。"
+    },
+    {
+     "label": "Step by step",
+     "labelz": "分步说明",
+     "en": "First, review the three conversations. Next, add four new interview conversations. Finally, generate the audio for all seven.",
+     "zh": "首先，审一下这三段对话。接着，新增四段面试对话。最后，给全部七段生成音频。",
+     "use": "When you speak a long request aloud: First, Next, Finally keep it in order.",
+     "usez": "口头说一个很长的请求时：First、Next、Finally 能让顺序清楚。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Make X more relevant to Y.",
+     "zh": "让 X 更贴近 Y。",
+     "ex": "Make the demo more relevant to enterprise customers.",
+     "exz": "让演示更贴近企业客户。"
+    },
+    {
+     "p": "I'm about to [verb], so I need [result].",
+     "zh": "我马上要做某事，所以需要某个结果。",
+     "ex": "I'm about to present this, so I need the numbers checked.",
+     "exz": "我马上要讲这个，所以需要把数字核对一遍。"
+    },
+    {
+     "p": "Add N new X: one on A, one on B, and one on C.",
+     "zh": "新增 N 个 X：一个讲 A，一个讲 B，一个讲 C。",
+     "ex": "Add three new slides: one on pricing, one on security, and one on support.",
+     "exz": "新增三页幻灯片：一页讲定价，一页讲安全，一页讲支持。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Requests need the base verb first: \"Make…\", \"Generate…\", not \"Content make it…\" or \"Generated…\" (fixes 1, 2, 8).",
+     "zh": "请求句要以动词原形开头：Make…、Generate…，不能说 Content make it… 或 Generated…（第 1、2、8 处）。"
+    },
+    {
+     "en": "Verb forms: \"the loop works\", \"about to start\", and \"involve\" needs a subject (fixes 3, 5, 7).",
+     "zh": "动词形式：the loop works、about to start，另外 involve 需要主语（第 3、5、7 处）。"
+    },
+    {
+     "en": "Noun stacks and question order: say \"one on agent memory\" and \"what a harness is\" (fixes 4 and 6).",
+     "zh": "名词堆叠和疑问句语序：说 one on agent memory 和 what a harness is（第 4、6 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The request is clear overall: review 3 conversations, add 4 interview conversations, and generate audio for all 7 plus their IELTS parts.",
+     "zh": "整体要求很清楚：审 3 段对话，新增 4 段面试对话，并给全部 7 段及其雅思部分生成音频。"
+    },
+    {
+     "ok": false,
+     "en": "Voice-typing slips were cleaned up: \"11 labs\" is ElevenLabs, \"And And\" was doubled, and the stray 是 was dropped.",
+     "zh": "清理了语音输入的错误：11 labs 是 ElevenLabs，And And 重复了，多出来的“是”删掉了。"
+    },
+    {
+     "ok": false,
+     "en": "\"The AI agent loop parts will involved. You need it to extra conversation.\" was read as: the agent loop gets its own extra conversation. It was merged into the list of four.",
+     "zh": "The AI agent loop parts will involved. You need it to extra conversation. 理解为：智能体循环要单独一段对话。已并入四段新对话的列表。"
+    },
+    {
+     "ok": false,
+     "en": "\"The agent memory RAG related interview conversation\" was read as two conversations, memory and RAG, because you then count four extra ones.",
+     "zh": "the agent memory RAG related interview conversation 理解为两段对话（记忆和 RAG），因为你后面数的是四段新增。"
+    }
+   ]
   }
  ],
  "sync": {
