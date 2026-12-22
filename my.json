@@ -53578,6 +53578,1220 @@
      "zh": "the agent memory RAG related interview conversation 理解为两段对话（记忆和 RAG），因为你后面数的是四段新增。"
     }
    ]
+  },
+  {
+   "id": "c-2026-12-21-3",
+   "src": "chat/2026-12-21-3",
+   "g": "docs-notes",
+   "date": "2026-12-21",
+   "ctx": "Asking for a natural English version of his interview bank",
+   "ctxz": "要求给面试题库做一份自然的英文版",
+   "reg": "Instruction · AI agent",
+   "orig": "You need add the English version, not just the Chinese, and the English version not just translated directly from Chinese. Firstly, you need to review all the question and answer to confirm the question is aligned to the most common interview questions and review the conversation and review the answer is right or except some not coverly this question make the answer is deep dive for some special questions. Then you translate the English version. Remember, don't translate it directly from the Chinese. You need to make the English version document more aligned to the most popular comprehensive patterns. Make it more smaller and natural, not just hard from the Chinese. And then you may need reorganize the whole layout. To make the learn patterns more better. And remember, finally, you need also keep the charts or pictures knowledge also translate naturally.",
+   "fixed": "You need to add an English version, not just the Chinese one, and it shouldn't be translated directly from the Chinese. First, review all the questions and answers to confirm that they match the most common interview questions. Check that each answer is right and fully covers its question, and go deeper on the harder ones. Then write the English version. Remember, don't translate it word for word. The English version should follow the most common interview answer patterns. Make it shorter and more natural, not a stiff copy of the Chinese. You may also need to reorganize the whole layout to make it easier to learn from. Finally, remember to translate the text in the charts and pictures naturally too.",
+   "zh": "你需要加一个英文版，而不是只有中文，而且它不应该是从中文直接翻译过来的。先检查所有问题和答案，确认它们符合最常见的面试题。检查每个答案是否正确、是否完整回答了问题，较难的题要讲得更深。然后写英文版。记住，不要逐字翻译。英文版应该遵循最常见的面试回答模式。让它更短、更自然，而不是生硬地照搬中文。你可能还需要重新组织整个布局，让它更便于学习。最后，记得把图表和图片里的文字也自然地翻译出来。",
+   "best": {
+    "en": "Please add an English version, but write it from scratch instead of translating the Chinese. Start by reviewing every question and answer: are these the questions interviewers really ask, and does each answer hold up? Then write the English the way a strong candidate would say it, rework the layout so it's easier to study from, and localize the charts too.",
+    "zh": "请加一个英文版，但要从头写，而不是翻译中文。先检查每个问题和答案：这些真的是面试官会问的吗？每个答案站得住脚吗？然后用优秀候选人会说的方式写英文，调整布局让它更便于学习，图表也一起本地化。",
+    "note": "\"Write it from scratch instead of translating\" says the main point once; the original repeated it three times.",
+    "notez": "一句 write it from scratch instead of translating 就把重点说清了；原文重复了三次。"
+   },
+   "fixes": [
+    {
+     "bad": "need add the English version",
+     "good": "need to add an English version",
+     "at": "need to add an English version",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "\"Need\" takes \"to\" before a verb: need to add. It is a new version the listener hasn't seen, so use \"an\", not \"the\".",
+     "zh": "need 后面接动词要加 to：need to add。这是一个对方还没见过的新版本，所以用 an，不用 the。"
+    },
+    {
+     "bad": "the English version not just translated",
+     "good": "it shouldn't be translated",
+     "at": "it shouldn't be translated directly from the Chinese",
+     "tag": "Missing verb",
+     "tagz": "缺动词",
+     "en": "The second half of the sentence has no verb: \"translated\" alone is only a participle. Add \"shouldn't be\", and use \"it\" instead of repeating \"the English version\".",
+     "zh": "后半句没有谓语动词：单独的 translated 只是分词。加上 shouldn't be，并用 it 代替重复的 the English version。"
+    },
+    {
+     "bad": "Firstly, … all the question and answer",
+     "ob": "Firstly, you need to review all the question and answer",
+     "good": "First, review all the questions and answers",
+     "at": "First, review all the questions and answers",
+     "tag": "Plural",
+     "tagz": "复数",
+     "en": "After \"all the\", a countable noun is plural: questions and answers. American English prefers \"First\" to \"Firstly\".",
+     "zh": "all the 后面的可数名词用复数：questions and answers。美式英语更常用 First，不用 Firstly。"
+    },
+    {
+     "bad": "the question is aligned to",
+     "good": "they match",
+     "at": "they match the most common interview questions",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Aligned\" takes \"with\", not \"to\", in this sense, but \"match\" is simpler and more natural here.",
+     "zh": "表示这个意思时 aligned 搭配 with，不用 to；这里说 match 更简单自然。"
+    },
+    {
+     "bad": "review the answer is right or except … deep dive",
+     "ob": "review the answer is right or except some not coverly this question make the answer is deep dive for some special questions",
+     "good": "Check that each answer is right … go deeper",
+     "at": "Check that each answer is right and fully covers its question, and go deeper on the harder ones",
+     "tag": "Run-on",
+     "tagz": "句子粘连",
+     "en": "\"Review\" takes a noun; before a clause say \"check that\". \"Coverly\" isn't a word: use the verb \"cover\". \"Deep dive\" is a noun, so say \"go deeper\" or \"do a deep dive\".",
+     "zh": "review 后面接名词；接从句要说 check that。没有 coverly 这个词：用动词 cover。deep dive 是名词，所以说 go deeper 或 do a deep dive。"
+    },
+    {
+     "bad": "more smaller and natural",
+     "good": "shorter and more natural",
+     "at": "shorter and more natural",
+     "tag": "Comparative",
+     "tagz": "比较级",
+     "en": "Don't use \"more\" with an -er word: smaller, not more smaller. For text, the word is \"shorter\"; \"small\" is about size.",
+     "zh": "带 -er 的词前面不能再加 more：是 smaller，不是 more smaller。形容文字长短用 shorter；small 指尺寸。"
+    },
+    {
+     "bad": "To make the learn patterns more better.",
+     "good": "to make it easier to learn from",
+     "at": "to make it easier to learn from",
+     "tag": "Fragment",
+     "tagz": "句子不完整",
+     "en": "\"To make …\" can't stand alone; join it to the sentence before. \"More better\" doubles the comparative. Say what gets better: \"easier to learn from\".",
+     "zh": "To make … 不能单独成句，要接在前一句后面。more better 是双重比较级。直接说哪里变好：easier to learn from。"
+    },
+    {
+     "bad": "need also keep … also translate naturally",
+     "ob": "you need also keep the charts or pictures knowledge also translate naturally",
+     "good": "remember to translate the text in the charts",
+     "at": "remember to translate the text in the charts and pictures naturally too",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "Two verbs collide here: \"keep\" and \"translate\". You need only one: translate. What gets translated is \"the text in the charts\", not \"charts knowledge\", and one \"too\" replaces two \"also\"s.",
+     "zh": "这里两个动词撞在一起：keep 和 translate，只需要 translate。要翻译的是 the text in the charts，不是 charts knowledge；一个 too 代替两个 also。"
+    }
+   ],
+   "px": [
+    {
+     "p": "word for word",
+     "zh": "逐字地",
+     "note": "Translate or repeat something exactly, one word at a time.",
+     "notez": "一个词一个词地翻译或复述。",
+     "ctx": "The way he does not want it translated.",
+     "ctxz": "他不希望用的翻译方式。",
+     "ex": "I don't remember it word for word, but that was the idea.",
+     "exz": "我不记得原话，但大意就是这样。",
+     "alt": [
+      [
+       "literally",
+       "neutral",
+       "字面上"
+      ],
+      [
+       "verbatim",
+       "formal",
+       "逐字地"
+      ]
+     ]
+    },
+    {
+     "p": "go deeper on",
+     "zh": "更深入地讲",
+     "note": "Give more detail about one topic.",
+     "notez": "对某个主题讲得更详细。",
+     "ctx": "Give the harder questions fuller answers.",
+     "ctxz": "给较难的题更完整的答案。",
+     "ex": "Can you go deeper on the caching part?",
+     "exz": "缓存那部分能讲得更深一点吗？",
+     "alt": [
+      [
+       "expand on",
+       "neutral",
+       "展开讲"
+      ],
+      [
+       "dig into",
+       "casual",
+       "深入研究"
+      ]
+     ]
+    },
+    {
+     "p": "easier to learn from",
+     "zh": "更便于学习",
+     "note": "Learn from + a source. Keep \"from\" at the end.",
+     "notez": "learn from 加来源，from 要留在句尾。",
+     "ctx": "A better layout for studying.",
+     "ctxz": "更适合学习的布局。",
+     "ex": "Short examples are easier to learn from.",
+     "exz": "短例子更便于学习。",
+     "alt": [
+      [
+       "easier to study",
+       "neutral",
+       "更好学"
+      ],
+      [
+       "more learner-friendly",
+       "neutral",
+       "对学习者更友好"
+      ]
+     ]
+    },
+    {
+     "p": "a stiff copy of",
+     "zh": "生硬照搬……",
+     "note": "Stiff writing sounds unnatural and too formal.",
+     "notez": "stiff 形容文字生硬、不自然。",
+     "ctx": "English that follows the Chinese too closely.",
+     "ctxz": "跟中文贴得太紧的英文。",
+     "ex": "The email reads like a stiff copy of the template.",
+     "exz": "这封邮件读起来像生硬照搬模板。",
+     "alt": [
+      [
+       "a literal translation of",
+       "neutral",
+       "……的直译"
+      ]
+     ]
+    },
+    {
+     "p": "from scratch",
+     "zh": "从头开始",
+     "note": "Start with nothing, without reusing old work.",
+     "notez": "从零开始，不沿用旧内容。",
+     "ctx": "Write new English, not a translation.",
+     "ctxz": "重新写英文，而不是翻译。",
+     "ex": "I rewrote the parser from scratch over the weekend.",
+     "exz": "我周末把解析器从头重写了一遍。",
+     "alt": [
+      [
+       "from the ground up",
+       "neutral",
+       "从底层重新"
+      ]
+     ]
+    },
+    {
+     "p": "hold up",
+     "zh": "站得住脚",
+     "note": "Still be right or strong when someone tests it.",
+     "notez": "经得起检验。",
+     "ctx": "Whether the answers are really correct.",
+     "ctxz": "答案是不是真的正确。",
+     "ex": "The argument doesn't hold up once you look at the data.",
+     "exz": "一看数据，这个论点就站不住脚了。",
+     "alt": [
+      [
+       "stand up to scrutiny",
+       "formal",
+       "经得起推敲"
+      ],
+      [
+       "check out",
+       "casual",
+       "属实"
+      ]
+     ]
+    },
+    {
+     "p": "a strong candidate",
+     "zh": "有竞争力的候选人",
+     "note": "The usual way to praise a job applicant.",
+     "notez": "形容求职者有实力的常用说法。",
+     "ctx": "The model voice for the answers.",
+     "ctxz": "答案要模仿的口吻。",
+     "ex": "She's a strong candidate for the lead role.",
+     "exz": "她是主管职位的有力人选。",
+     "alt": [
+      [
+       "a good fit",
+       "neutral",
+       "合适的人选"
+      ]
+     ]
+    },
+    {
+     "p": "localize",
+     "zh": "本地化",
+     "note": "Adapt text for another language or culture, not only translate it.",
+     "notez": "让内容适应另一种语言或文化，不只是翻译。",
+     "ctx": "Charts with natural English labels.",
+     "ctxz": "图表用自然的英文标注。",
+     "ex": "We localized the app for Japan last year.",
+     "exz": "我们去年为日本市场做了应用本地化。",
+     "alt": [
+      [
+       "adapt",
+       "neutral",
+       "改编"
+      ]
+     ]
+    },
+    {
+     "p": "Sanity-check",
+     "zh": "快速核对是否合理",
+     "note": "Check quickly that something makes basic sense.",
+     "notez": "快速检查某事是否基本合理。",
+     "ctx": "Make sure the answers are right first.",
+     "ctxz": "先确保答案是对的。",
+     "ex": "Can you sanity-check these numbers before I send them?",
+     "exz": "我发出去之前，你能帮我核对一下这些数字吗？",
+     "alt": [
+      [
+       "double-check",
+       "neutral",
+       "再次确认"
+      ]
+     ],
+     "tip": "Hyphenate the verb; the noun is \"a sanity check\".",
+     "tipz": "动词加连字符；名词是 a sanity check。"
+    },
+    {
+     "p": "reads like",
+     "zh": "读起来像",
+     "note": "Describe how a text sounds to a reader.",
+     "notez": "描述一段文字给读者的感觉。",
+     "ctx": "English that sounds native, not translated.",
+     "ctxz": "像母语者写的英文，而不是翻译。",
+     "ex": "This error message reads like a legal notice.",
+     "exz": "这条错误提示读起来像法律声明。",
+     "alt": [
+      [
+       "sounds like",
+       "neutral",
+       "听起来像"
+      ]
+     ]
+    },
+    {
+     "p": "One more thing",
+     "zh": "还有一件事",
+     "note": "Introduce a last request or point.",
+     "notez": "引出最后一个要求或要点。",
+     "ctx": "The extra note about charts.",
+     "ctxz": "关于图表的补充要求。",
+     "ex": "One more thing: the demo moved to 3 p.m.",
+     "exz": "还有一件事：演示改到下午三点了。",
+     "alt": [
+      [
+       "Also",
+       "neutral",
+       "另外"
+      ],
+      [
+       "While I'm at it",
+       "casual",
+       "顺便说一下"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Add an English version. Don't translate it; review the content first, then write it so it reads like an American engineer wrote it.",
+     "zh": "加一个英文版。不要翻译；先检查内容，再写成像美国工程师写的那样。",
+     "use": "A short instruction in chat.",
+     "usez": "聊天里的简短指令。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "1) Sanity-check every question and answer. 2) Expand the ones that are too thin. 3) Write the English version from scratch. 4) Reorganize the layout for studying. 5) Localize the charts.",
+     "zh": "1）核对每个问题和答案。2）扩充太单薄的。3）从头写英文版。4）为学习重新组织布局。5）图表本地化。",
+     "use": "A numbered brief for an AI agent.",
+     "usez": "给 AI 助手的编号需求。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you add an English version that sounds natural to an American interviewer? It would help if you reviewed the answers first.",
+     "zh": "能加一个让美国面试官听着自然的英文版吗？如果你先检查一下答案会更好。",
+     "use": "Asking a colleague for a favor.",
+     "usez": "请同事帮忙。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "I need this in English too, but not that stiff, translated kind of English. Make it sound like a real person talking.",
+     "zh": "这个我也需要英文版，但不要那种生硬的翻译腔。让它像真人在说话。",
+     "use": "Talking to a friend or close teammate.",
+     "usez": "和朋友或熟悉的同事说话。"
+    },
+    {
+     "label": "Goal first",
+     "labelz": "先说目标",
+     "en": "I'll be interviewing in English, so I need answers I can actually say out loud, not a translation of the Chinese ones.",
+     "zh": "我要用英文面试，所以需要能真正说出口的答案，而不是中文答案的翻译。",
+     "use": "When the reason explains the style you want.",
+     "usez": "用原因说明你想要的风格。"
+    },
+    {
+     "label": "One more request",
+     "labelz": "追加要求",
+     "en": "One more thing: the chart labels need natural English too.",
+     "zh": "还有一件事：图表里的标注也要用自然的英文。",
+     "use": "Adding a small request at the end.",
+     "usez": "最后追加一个小要求。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Check that X is right and Y.",
+     "zh": "检查 X 是否正确并且 Y。",
+     "ex": "Check that the total is right and matches the invoice.",
+     "exz": "检查总额是否正确并与发票一致。"
+    },
+    {
+     "p": "Make it shorter and more natural.",
+     "zh": "让它更短、更自然。",
+     "ex": "Make the intro shorter and more direct.",
+     "exz": "让开头更短、更直接。"
+    },
+    {
+     "p": "X, not a stiff copy of Y.",
+     "zh": "是 X，而不是生硬照搬 Y。",
+     "ex": "I want your own summary, not a stiff copy of the abstract.",
+     "exz": "我要你自己的总结，而不是生硬照搬摘要。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Double comparatives: more smaller, more better (fixes 6 and 7).",
+     "zh": "双重比较级：more smaller、more better（第 6、7 处）。"
+    },
+    {
+     "en": "Missing \"to\" after need: need add, need reorganize (fix 1).",
+     "zh": "need 后漏掉 to：need add、need reorganize（第 1 处）。"
+    },
+    {
+     "en": "Run-on: several checks joined with \"and … and … or\" (fix 5). One check per sentence.",
+     "zh": "句子粘连：用 and … and … or 连着好几项检查（第 5 处）。每句只写一项。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The order of work is clear: review first, then write the English, then the layout and the charts.",
+     "zh": "步骤顺序很清楚：先检查，再写英文，然后是布局和图表。"
+    },
+    {
+     "ok": false,
+     "en": "\"Not coverly this question\" was read as \"doesn't fully cover the question\", and \"smaller\" as \"shorter\"; \"smoother\" is also possible.",
+     "zh": "not coverly this question 理解为“没有完整回答这个问题”；smaller 理解为 shorter，也可能是想说 smoother。"
+    },
+    {
+     "ok": false,
+     "en": "\"Review the conversation\" was left out of the corrected text: the page has questions and answers, not conversations.",
+     "zh": "改正后的句子没有保留 review the conversation：页面里是问答，没有对话。"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-21-4",
+   "src": "chat/2026-12-21-4",
+   "g": "dev-requests",
+   "date": "2026-12-21",
+   "ctx": "Asking to merge his Python and SQL docs into the interview repo",
+   "ctxz": "要求把 Python 和 SQL 文档并入面试仓库",
+   "reg": "Instruction · AI agent",
+   "orig": "[link 1] [link 2] Help me integrated these two documents, Python and SQL related knowledge into our list. I must interview document repos. In the future, this I must interview repos will be my knowledge library covering the interview, the other knowledge like Python, SQL, Java, backend for my career work library. So you need to help me reorganize this interview repos layout, make me more better to learn and study and find related knowledge. Before you integrated this document artifact knowledge, Python and SQL, you need to review fully to make sure the knowledge is correct and makes sense. Then integrated this knowledge full completely into our repos, these repos.",
+   "fixed": "[link 1] [link 2] Help me integrate these two documents, on Python and SQL, into our imart-interview repo. In the future, this repo will be my knowledge library for work, covering interviews and other topics such as Python, SQL, Java, and back-end development. So please reorganize the repo's layout to make it easier for me to study and find what I need. Before you integrate the two documents, review them fully to make sure the content is correct and makes sense. Then integrate all of it into the repo.",
+   "zh": "[链接 1] [链接 2] 帮我把这两份文档（Python 和 SQL）整合进我们的 imart-interview 仓库。以后这个仓库会成为我工作用的知识库，覆盖面试，以及 Python、SQL、Java、后端开发等其他主题。所以请重新组织仓库的布局，让我更容易学习和找到需要的内容。整合这两份文档之前，先完整检查一遍，确保内容正确、说得通。然后把全部内容整合进仓库。",
+   "best": {
+    "en": "Please merge these two docs, one on Python and one on SQL, into the imart-interview repo. It's going to grow into my personal knowledge base, so set up a structure that's easy to browse and can take new topics like Java later. Review both docs end to end before you bring them in, and don't leave anything out.",
+    "zh": "请把这两份文档（一份 Python，一份 SQL）合并进 imart-interview 仓库。它会慢慢变成我的个人知识库，所以请搭一个便于浏览、以后能加 Java 等新主题的结构。并入之前先把两份文档从头到尾检查一遍，不要遗漏任何内容。",
+    "note": "\"Merge X into Y\" and \"knowledge base\" are the everyday words; one sentence per request keeps it easy to follow.",
+    "notez": "merge X into Y 和 knowledge base 是日常说法；一个要求一句话，更容易看懂。"
+   },
+   "fixes": [
+    {
+     "bad": "Help me integrated these two documents",
+     "good": "Help me integrate these two documents",
+     "at": "Help me integrate these two documents",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "After \"help me\", use the base verb: help me integrate. The -ed form is only for the past.",
+     "zh": "help me 后面用动词原形：help me integrate。-ed 形式只用于过去。"
+    },
+    {
+     "bad": "Python and SQL related knowledge",
+     "good": "on Python and SQL",
+     "at": "on Python and SQL",
+     "tag": "Preposition",
+     "tagz": "介词",
+     "en": "To say what a document is about, use \"on\" or \"about\": a document on SQL. \"Related knowledge\" adds nothing.",
+     "zh": "说明文档的主题用 on 或 about：a document on SQL。related knowledge 是多余的。"
+    },
+    {
+     "bad": "covering the interview, the other knowledge like",
+     "good": "covering interviews and other topics such as",
+     "at": "covering interviews and other topics such as",
+     "tag": "Article",
+     "tagz": "冠词",
+     "en": "You mean interviews and topics in general, so no \"the\". Two items need \"and\" between them, not a comma.",
+     "zh": "这里泛指面试和主题，不用 the。两项之间要用 and 连接，不能只用逗号。"
+    },
+    {
+     "bad": "for my career work library",
+     "good": "my knowledge library for work",
+     "at": "my knowledge library for work",
+     "tag": "Repetition",
+     "tagz": "重复",
+     "en": "\"Library\" appears twice in one sentence, and \"career work\" says the same thing twice. Say it once: my knowledge library for work.",
+     "zh": "一句话里 library 出现两次，career work 意思也重复。只说一次：my knowledge library for work。"
+    },
+    {
+     "bad": "this interview repos layout",
+     "good": "the repo's layout",
+     "at": "the repo's layout",
+     "tag": "Possessive",
+     "tagz": "所有格",
+     "en": "It is one repo, so \"repo\", not \"repos\". The layout belongs to the repo: the repo's layout.",
+     "zh": "这是一个仓库，用 repo，不用 repos。布局属于仓库，用所有格：the repo's layout。"
+    },
+    {
+     "bad": "make me more better to learn",
+     "good": "to make it easier for me to study",
+     "at": "to make it easier for me to study",
+     "tag": "Pattern",
+     "tagz": "句型",
+     "en": "Use the pattern \"make it easier for me to + verb\". \"Make me better\" means improving you, and \"more better\" is a double comparative.",
+     "zh": "用句型 make it easier for me to + 动词。make me better 的意思是让你变得更好；more better 是双重比较级。"
+    },
+    {
+     "bad": "Before you integrated",
+     "good": "Before you integrate",
+     "at": "Before you integrate",
+     "tag": "Tense",
+     "tagz": "时态",
+     "en": "After \"before\", use the present for a future action: before you integrate them.",
+     "zh": "before 后面说将来的动作用一般现在时：before you integrate them。"
+    },
+    {
+     "bad": "integrated this knowledge full completely",
+     "good": "integrate all of it",
+     "at": "integrate all of it",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Full\" and \"completely\" repeat each other, and \"full\" is an adjective. \"Integrate all of it\" says it in four words. An instruction starts with the base verb.",
+     "zh": "full 和 completely 意思重复，而且 full 是形容词。integrate all of it 四个词就够了。祈使句用动词原形开头。"
+    }
+   ],
+   "px": [
+    {
+     "p": "makes sense",
+     "zh": "说得通，合理",
+     "note": "Something is logical and easy to understand.",
+     "notez": "合乎逻辑、容易理解。",
+     "ctx": "The content should be logical.",
+     "ctxz": "内容要合乎逻辑。",
+     "ex": "Read it once more and tell me if the order makes sense.",
+     "exz": "再读一遍，告诉我这个顺序是否合理。",
+     "alt": [
+      [
+       "is logical",
+       "neutral",
+       "合乎逻辑"
+      ],
+      [
+       "adds up",
+       "casual",
+       "说得通"
+      ]
+     ]
+    },
+    {
+     "p": "easier for me to",
+     "zh": "让我更容易……",
+     "note": "make it easier for + person + to + verb.",
+     "notez": "make it easier for + 人 + to + 动词。",
+     "ctx": "A layout that helps him study.",
+     "ctxz": "有助于他学习的布局。",
+     "ex": "The new script makes it easier for me to test locally.",
+     "exz": "新脚本让我更容易在本地测试。",
+     "alt": [
+      [
+       "simpler for me to",
+       "neutral",
+       "让我更简单地"
+      ]
+     ]
+    },
+    {
+     "p": "find what I need",
+     "zh": "找到我需要的东西",
+     "note": "A short, natural way to talk about searching.",
+     "notez": "说查找时简短自然的表达。",
+     "ctx": "Look up a topic quickly.",
+     "ctxz": "快速查到某个主题。",
+     "ex": "The docs are huge, but I can always find what I need.",
+     "exz": "文档很大，但我总能找到需要的内容。",
+     "alt": [
+      [
+       "look things up",
+       "casual",
+       "查东西"
+      ]
+     ]
+    },
+    {
+     "p": "merge",
+     "zh": "合并",
+     "note": "merge X into Y: X becomes part of Y.",
+     "notez": "merge X into Y：X 成为 Y 的一部分。",
+     "ctx": "Put the two docs into the repo.",
+     "ctxz": "把两份文档放进仓库。",
+     "ex": "Let's merge the two settings pages into one.",
+     "exz": "我们把两个设置页合并成一个吧。",
+     "alt": [
+      [
+       "combine",
+       "neutral",
+       "合并"
+      ],
+      [
+       "fold … into",
+       "neutral",
+       "并入"
+      ]
+     ]
+    },
+    {
+     "p": "knowledge base",
+     "zh": "知识库",
+     "note": "The usual term for an organized store of information.",
+     "notez": "有组织的信息库的常用说法。",
+     "ctx": "What the repo will become.",
+     "ctxz": "这个仓库将来的样子。",
+     "ex": "Add the fix to our knowledge base so others can find it.",
+     "exz": "把这个解决办法加到知识库，方便别人查到。",
+     "alt": [
+      [
+       "wiki",
+       "tech",
+       "维基，知识库"
+      ]
+     ]
+    },
+    {
+     "p": "end to end",
+     "zh": "从头到尾",
+     "note": "From the beginning to the end. Hyphenate before a noun: an end-to-end test.",
+     "notez": "从开始到结束。放在名词前要加连字符：an end-to-end test。",
+     "ctx": "Read both docs completely.",
+     "ctxz": "把两份文档完整读一遍。",
+     "ex": "I tested the login flow end to end.",
+     "exz": "我把登录流程从头到尾测了一遍。",
+     "alt": [
+      [
+       "from start to finish",
+       "neutral",
+       "从头到尾"
+      ],
+      [
+       "all the way through",
+       "casual",
+       "从头到尾"
+      ]
+     ]
+    },
+    {
+     "p": "leave anything out",
+     "zh": "遗漏任何东西",
+     "note": "leave out: not include. Use \"anything\" in a negative sentence.",
+     "notez": "leave out：没有包括进去。否定句里用 anything。",
+     "ctx": "Bring in all of the content.",
+     "ctxz": "把全部内容都带进来。",
+     "ex": "Read me the list, and don't leave anything out.",
+     "exz": "把清单念给我听，不要漏掉任何一项。",
+     "alt": [
+      [
+       "skip anything",
+       "casual",
+       "跳过任何内容"
+      ],
+      [
+       "omit anything",
+       "formal",
+       "省略任何内容"
+      ]
+     ]
+    },
+    {
+     "p": "one-stop",
+     "zh": "一站式的",
+     "note": "Everything in a single place. Used before a noun.",
+     "notez": "所有东西都在一个地方。放在名词前。",
+     "ctx": "One repo for all his study topics.",
+     "ctxz": "一个仓库装下所有学习主题。",
+     "ex": "The portal is a one-stop shop for HR questions.",
+     "exz": "这个门户是处理人事问题的一站式平台。",
+     "alt": [
+      [
+       "all-in-one",
+       "neutral",
+       "一体化的"
+      ]
+     ]
+    },
+    {
+     "p": "scale to",
+     "zh": "能扩展到",
+     "note": "Keep working well as things grow.",
+     "notez": "规模变大后依然好用。",
+     "ctx": "A structure that can take more topics.",
+     "ctxz": "能容纳更多主题的结构。",
+     "ex": "Will this design scale to a million users?",
+     "exz": "这个设计能扩展到一百万用户吗？",
+     "alt": [
+      [
+       "grow with",
+       "neutral",
+       "随着……增长"
+      ],
+      [
+       "handle",
+       "neutral",
+       "应对"
+      ]
+     ]
+    },
+    {
+     "p": "Fact-check",
+     "zh": "核实事实",
+     "note": "Check that the facts in a text are true.",
+     "notez": "核对文中的事实是否属实。",
+     "ctx": "Review the docs before merging.",
+     "ctxz": "合并前先检查文档。",
+     "ex": "Please fact-check the dates in the post.",
+     "exz": "请核实一下帖子里的日期。",
+     "alt": [
+      [
+       "verify",
+       "neutral",
+       "核实"
+      ]
+     ]
+    },
+    {
+     "p": "in one place",
+     "zh": "在一个地方",
+     "note": "Together, not spread around.",
+     "notez": "集中在一处，不分散。",
+     "ctx": "All study notes together.",
+     "ctxz": "所有学习笔记放在一起。",
+     "ex": "I keep all my API keys in one place.",
+     "exz": "我把所有 API key 都放在一个地方。",
+     "alt": [
+      [
+       "together",
+       "neutral",
+       "在一起"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Review these two docs, then add everything in them to the imart-interview repo. Reorganize the repo so it's easy to find things.",
+     "zh": "检查这两份文档，然后把全部内容加进 imart-interview 仓库。重新组织仓库，方便查找。",
+     "use": "A clear instruction with no extra background.",
+     "usez": "不带背景说明的清晰指令。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "1) Fact-check both docs. 2) Fix anything that's wrong or out of date. 3) Restructure the repo by topic. 4) Add the full content of both docs.",
+     "zh": "1）核实两份文档。2）修正错误或过时的内容。3）按主题重组仓库。4）加入两份文档的全部内容。",
+     "use": "A numbered brief for an AI agent.",
+     "usez": "给 AI 助手的编号需求。"
+    },
+    {
+     "label": "Goal first",
+     "labelz": "先说目标",
+     "en": "I want this repo to be a one-stop library for my career: interviews, Python, SQL, and later Java. Let's start by bringing in these two docs.",
+     "zh": "我想让这个仓库成为我职业发展的一站式知识库：面试、Python、SQL，以后还有 Java。先从并入这两份文档开始吧。",
+     "use": "When the long-term plan matters.",
+     "usez": "长期计划很重要时用。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you check these two docs for mistakes and then work them into the repo? I'd like to have all my study notes in one place.",
+     "zh": "你能检查一下这两份文档有没有错误，然后并进仓库吗？我想把所有学习笔记放在一个地方。",
+     "use": "Asking a teammate for help.",
+     "usez": "请同事帮忙。"
+    },
+    {
+     "label": "Casual chat",
+     "labelz": "随意聊天",
+     "en": "I'm turning the interview repo into my own knowledge library. Can you pull these two docs in and tidy up the layout?",
+     "zh": "我打算把面试仓库变成自己的知识库。你能把这两份文档拉进来，顺便整理一下布局吗？",
+     "use": "Talking to a close teammate.",
+     "usez": "和熟悉的同事说话。"
+    },
+    {
+     "label": "Think ahead",
+     "labelz": "考虑将来",
+     "en": "Pick a structure that can scale to a dozen topics, because I'll keep adding to it.",
+     "zh": "选一个能扩展到十几个主题的结构，因为我会不断往里加内容。",
+     "use": "Adding a requirement about future growth.",
+     "usez": "补充关于未来扩展的要求。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Before you X, review Y to make sure Z.",
+     "zh": "在 X 之前，检查 Y，确保 Z。",
+     "ex": "Before you deploy, review the config to make sure the keys are right.",
+     "exz": "部署之前检查配置，确保密钥正确。"
+    },
+    {
+     "p": "Make it easier for me to X.",
+     "zh": "让我更容易 X。",
+     "ex": "Add a filter to make it easier for me to find old orders.",
+     "exz": "加一个筛选，让我更容易找到旧订单。"
+    },
+    {
+     "p": "X will be my Y, covering A and B.",
+     "zh": "X 会成为我的 Y，覆盖 A 和 B。",
+     "ex": "This page will be my cheat sheet, covering Git and Docker.",
+     "exz": "这个页面会成为我的速查表，覆盖 Git 和 Docker。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Past form where the base verb is needed: help me integrated, before you integrated, then integrated (fixes 1, 7, and 8).",
+     "zh": "该用原形却用了过去式：help me integrated、before you integrated、then integrated（第 1、7、8 处）。"
+    },
+    {
+     "en": "Double comparative: more better (fix 6).",
+     "zh": "双重比较级：more better（第 6 处）。"
+    },
+    {
+     "en": "Repo vs. repos: one repository is \"repo\" (fix 5).",
+     "zh": "repo 和 repos：一个仓库用 repo（第 5 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The key order is clear: review the documents first, then integrate them.",
+     "zh": "关键顺序很清楚：先检查文档，再整合。"
+    },
+    {
+     "ok": false,
+     "en": "\"I must interview repos\" was read as the repo name, imart-interview; it looks like a voice-typing slip, so check names after dictating.",
+     "zh": "I must interview repos 理解为仓库名 imart-interview；看起来是语音输入的误差，口述后请检查名称。"
+    },
+    {
+     "ok": false,
+     "en": "The two links are shown as [link 1] and [link 2], because this card is also copied to a public site.",
+     "zh": "两个链接写成 [link 1] 和 [link 2]，因为这张卡片也会同步到公开网站。"
+    }
+   ]
+  },
+  {
+   "id": "c-2026-12-21-5",
+   "src": "chat/2026-12-21-5",
+   "g": "dev-requests",
+   "date": "2026-12-21",
+   "ctx": "Describing the top bar and side menu for his knowledge library",
+   "ctxz": "描述知识库的顶部栏和侧边菜单结构",
+   "reg": "Instruction · AI agent",
+   "orig": "then The new page structure may accept many topic categories like interview, Python, SQL, agents, Java, etc. Accept a top header name category, and each topic category accept the side menu categories. You need to recognize is different category pages really better section parts far better to learning and read and make the future new parts category to follow this render style patterns. And you make sure each part exist the English and the Chinese version, and the English and the Chinese version need to make natural and smoother, not just directly translate. That",
+   "fixed": "The new page structure should support many topic categories, such as Interview, Python, SQL, Agents, and Java. Put the topics in a top header, and give each topic its own side menu. Decide whether separate pages for each category or sections on one page would work better for learning and reading, and have future categories follow the same layout. Also, make sure each part has both an English and a Chinese version, and that both read naturally and smoothly instead of being translated directly.",
+   "zh": "新的页面结构应该支持很多主题分类，比如面试、Python、SQL、Agents 和 Java。把主题放在顶部栏，每个主题有自己的侧边菜单。请判断哪种更适合学习和阅读：每个分类单独一页，还是在一页里分区块，并让以后的分类都沿用同样的布局。另外，确保每个部分都有英文版和中文版，而且两个版本读起来都自然流畅，而不是直接翻译。",
+   "best": {
+    "en": "The new layout needs to scale: topics like Interview, Python, SQL, and Java go in the top nav, and each one gets its own sidebar. Use whichever split is easiest to study from, and make it a template for future topics. Everything should exist in both English and Chinese, each written to sound natural in its own right.",
+    "zh": "新布局要能扩展：面试、Python、SQL、Java 等主题放在顶部导航，每个主题有自己的侧边栏。用最便于学习的划分方式，并把它做成以后新主题的模板。所有内容都要有英文和中文两个版本，各自都写得自然。",
+    "note": "UI words like \"top nav\", \"sidebar\", and \"template\" replace long descriptions, and \"get its own\" is how people describe a layout.",
+    "notez": "用 top nav、sidebar、template 这些界面用语代替长描述；get its own 是描述布局时的常用说法。"
+   },
+   "fixes": [
+    {
+     "bad": "may accept many topic categories",
+     "good": "should support many topic categories",
+     "at": "should support many topic categories",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "A structure doesn't \"accept\" categories; it \"supports\" them. \"May\" means perhaps; for a requirement, use \"should\".",
+     "zh": "结构不是 accept 分类，而是 support 分类。may 表示也许；提要求用 should。"
+    },
+    {
+     "bad": "Accept a top header name category",
+     "good": "Put the topics in a top header",
+     "at": "Put the topics in a top header",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Accept\" doesn't tell the reader what to build. Say where each thing goes: put X in Y.",
+     "zh": "accept 没有告诉对方要做什么。直接说把东西放在哪里：put X in Y。"
+    },
+    {
+     "bad": "each topic category accept the side menu",
+     "good": "give each topic its own side menu",
+     "at": "give each topic its own side menu",
+     "tag": "Agreement",
+     "tagz": "主谓一致",
+     "en": "\"Each\" is singular, so the verb would need -s. Better: \"give each topic its own side menu\", which also shows that the menus differ.",
+     "zh": "each 是单数，动词要加 -s。更好的说法是 give each topic its own side menu，也说明了每个菜单不同。"
+    },
+    {
+     "bad": "recognize is different category pages really better",
+     "ob": "recognize is different category pages really better section parts far better to learning and read",
+     "good": "Decide whether … would work better",
+     "at": "Decide whether separate pages for each category or sections on one page would work better for learning and reading",
+     "tag": "Indirect question",
+     "tagz": "间接疑问句",
+     "en": "Inside a sentence, a yes/no or A-or-B question starts with \"whether\" and keeps normal word order. After \"for\", use -ing: for learning and reading.",
+     "zh": "在句子里，是非或二选一的问题用 whether 引导，并保持陈述语序。for 后面用 -ing：for learning and reading。"
+    },
+    {
+     "bad": "make the future new parts category to follow",
+     "good": "have future categories follow",
+     "at": "have future categories follow",
+     "tag": "Verb form",
+     "tagz": "动词形式",
+     "en": "\"Make\" and \"have\" take the base verb without \"to\": have them follow. \"Future new\" repeats itself.",
+     "zh": "make 和 have 后面接不带 to 的动词原形：have them follow。future new 意思重复。"
+    },
+    {
+     "bad": "each part exist the English and the Chinese version",
+     "good": "each part has both an English and a Chinese version",
+     "at": "each part has both an English and a Chinese version",
+     "tag": "Word choice",
+     "tagz": "用词",
+     "en": "\"Exist\" can't take an object. Use \"has\" for 有: each part has two versions, or \"there is an English version of each part\".",
+     "zh": "exist 不能带宾语。表示“有”用 has：each part has two versions，或者 there is an English version of each part。"
+    },
+    {
+     "bad": "need to make natural and smoother",
+     "good": "both read naturally and smoothly",
+     "at": "both read naturally and smoothly",
+     "tag": "Adverb",
+     "tagz": "副词",
+     "en": "Use \"read\" + adverb to describe how a text sounds: it reads naturally. \"Make\" needs an object, and \"smoother\" has nothing to compare with.",
+     "zh": "描述文字读起来怎样用 read + 副词：it reads naturally。make 需要宾语；smoother 没有比较对象。"
+    },
+    {
+     "bad": "not just directly translate",
+     "good": "instead of being translated directly",
+     "at": "instead of being translated directly",
+     "tag": "Passive",
+     "tagz": "被动语态",
+     "en": "The versions don't translate; someone translates them. So use the passive: being translated.",
+     "zh": "版本自己不会翻译，是被人翻译的，所以用被动：being translated。"
+    }
+   ],
+   "px": [
+    {
+     "p": "such as",
+     "zh": "比如",
+     "note": "Give examples. Don't add \"etc.\" after a \"such as\" list.",
+     "notez": "举例。such as 列举后面不要再加 etc.。",
+     "ctx": "The list of topics.",
+     "ctxz": "主题的列举。",
+     "ex": "Avoid large files, such as videos, in the repo.",
+     "exz": "不要把视频之类的大文件放进仓库。",
+     "alt": [
+      [
+       "like",
+       "casual",
+       "像"
+      ],
+      [
+       "including",
+       "neutral",
+       "包括"
+      ]
+     ]
+    },
+    {
+     "p": "its own side menu",
+     "zh": "自己的侧边菜单",
+     "note": "its own + noun: separate, not shared.",
+     "notez": "its own + 名词：单独的，不共用。",
+     "ctx": "Each topic has a different menu.",
+     "ctxz": "每个主题有不同的菜单。",
+     "ex": "Each service has its own database.",
+     "exz": "每个服务都有自己的数据库。",
+     "alt": [
+      [
+       "a separate side menu",
+       "neutral",
+       "单独的侧边菜单"
+      ]
+     ]
+    },
+    {
+     "p": "work better for",
+     "zh": "更适合",
+     "note": "Be more suitable for a person or purpose.",
+     "notez": "对某人或某目的更合适。",
+     "ctx": "Choosing the layout for study.",
+     "ctxz": "选择适合学习的布局。",
+     "ex": "Would Tuesday work better for you?",
+     "exz": "周二对你来说更合适吗？",
+     "alt": [
+      [
+       "suit",
+       "neutral",
+       "适合"
+      ]
+     ]
+    },
+    {
+     "p": "read naturally",
+     "zh": "读起来自然",
+     "note": "Read + adverb describes how a text sounds.",
+     "notez": "read + 副词，描述文字读起来的感觉。",
+     "ctx": "Both languages sound native.",
+     "ctxz": "两种语言都像母语者写的。",
+     "ex": "The translation is correct, but it doesn't read naturally.",
+     "exz": "翻译是对的，但读起来不自然。",
+     "alt": [
+      [
+       "sound natural",
+       "neutral",
+       "听起来自然"
+      ],
+      [
+       "flow well",
+       "neutral",
+       "行文流畅"
+      ]
+     ]
+    },
+    {
+     "p": "top nav",
+     "zh": "顶部导航",
+     "note": "Short for \"top navigation bar\". Everyday UI word.",
+     "notez": "top navigation bar 的缩写，常用界面用语。",
+     "ctx": "The bar with all the topics.",
+     "ctxz": "列出所有主题的那一栏。",
+     "ex": "Move the search box into the top nav.",
+     "exz": "把搜索框移到顶部导航里。",
+     "alt": [
+      [
+       "top bar",
+       "neutral",
+       "顶栏"
+      ],
+      [
+       "header",
+       "neutral",
+       "页头"
+      ]
+     ]
+    },
+    {
+     "p": "sidebar",
+     "zh": "侧边栏",
+     "note": "The standard word for a menu at the side of a page.",
+     "notez": "页面侧边菜单的标准说法。",
+     "ctx": "The menu for one topic.",
+     "ctxz": "单个主题的菜单。",
+     "ex": "The sidebar collapses on small screens.",
+     "exz": "侧边栏在小屏幕上会收起。",
+     "alt": [
+      [
+       "side menu",
+       "neutral",
+       "侧边菜单"
+      ]
+     ]
+    },
+    {
+     "p": "in its own right",
+     "zh": "凭自身，独立地",
+     "note": "By itself, not only because of something else.",
+     "notez": "靠自身成立，而不是依附于别的东西。",
+     "ctx": "Each version stands alone.",
+     "ctxz": "每个版本都能独立成立。",
+     "ex": "The side project became a product in its own right.",
+     "exz": "这个副项目自己成了一个独立的产品。",
+     "alt": [
+      [
+       "on its own",
+       "neutral",
+       "独立地"
+      ]
+     ]
+    },
+    {
+     "p": "future-proof",
+     "zh": "面向未来的，不易过时的",
+     "note": "Built so it still works when things change.",
+     "notez": "设计时就考虑到将来的变化。",
+     "ctx": "A layout ready for new topics.",
+     "ctxz": "能容纳新主题的布局。",
+     "ex": "Use UUIDs if you want a future-proof schema.",
+     "exz": "如果想要面向未来的表结构，就用 UUID。",
+     "alt": [
+      [
+       "scalable",
+       "tech",
+       "可扩展的"
+      ]
+     ]
+    },
+    {
+     "p": "slot in",
+     "zh": "轻松加入",
+     "note": "Fit easily into an existing place. Casual.",
+     "notez": "轻松放进已有的位置。口语用法。",
+     "ctx": "Add a topic without a redesign.",
+     "ctxz": "不用重新设计就能加主题。",
+     "ex": "New plugins slot in without any code changes.",
+     "exz": "新插件不用改代码就能直接加入。",
+     "alt": [
+      [
+       "fit in",
+       "neutral",
+       "融入"
+      ],
+      [
+       "drop in",
+       "casual",
+       "直接放入"
+      ]
+     ]
+    },
+    {
+     "p": "consistent",
+     "zh": "一致的",
+     "note": "The same everywhere.",
+     "notez": "各处都一样。",
+     "ctx": "All topics look the same.",
+     "ctxz": "所有主题外观一致。",
+     "ex": "Keep the button styles consistent across pages.",
+     "exz": "各页面的按钮样式要保持一致。",
+     "alt": [
+      [
+       "uniform",
+       "formal",
+       "统一的"
+      ]
+     ]
+    },
+    {
+     "p": "toggle",
+     "zh": "切换开关",
+     "note": "A switch between two states.",
+     "notez": "在两种状态之间切换的开关。",
+     "ctx": "Switch between the two languages.",
+     "ctxz": "在两种语言之间切换。",
+     "ex": "Add a dark mode toggle to the settings page.",
+     "exz": "在设置页加一个深色模式开关。",
+     "alt": [
+      [
+       "switch",
+       "neutral",
+       "开关"
+      ]
+     ]
+    }
+   ],
+   "alts": [
+    {
+     "label": "Simple & direct",
+     "labelz": "简洁直接",
+     "en": "Put the topics in the top nav and give each one a sidebar. Keep the layout consistent for every topic, in English and Chinese.",
+     "zh": "把主题放在顶部导航，每个主题配一个侧边栏。所有主题的布局保持一致，中英文都有。",
+     "use": "A quick layout request.",
+     "usez": "快速提出布局要求。"
+    },
+    {
+     "label": "Task-oriented",
+     "labelz": "任务式",
+     "en": "1) Top nav: one tab per topic. 2) Sidebar: the chapters of the current topic. 3) One shared template for all topics. 4) A language toggle, with natural English and Chinese for every section.",
+     "zh": "1）顶部导航：每个主题一个标签。2）侧边栏：当前主题的章节。3）所有主题共用一个模板。4）语言切换开关，每个部分都有自然的英文和中文。",
+     "use": "A spec for an AI agent or a front-end developer.",
+     "usez": "给 AI 助手或前端开发者的需求说明。"
+    },
+    {
+     "label": "Goal first",
+     "labelz": "先说目标",
+     "en": "I'll keep adding topics, so I want a future-proof layout where a new one can just slot in.",
+     "zh": "我会不断加主题，所以想要一个面向未来的布局，新主题可以直接放进去。",
+     "use": "When growth is the main concern.",
+     "usez": "主要考虑扩展时用。"
+    },
+    {
+     "label": "Polite request",
+     "labelz": "礼貌请求",
+     "en": "Could you design the layout so that each topic has its own page and side menu, and new topics can follow the same pattern?",
+     "zh": "你能把布局设计成每个主题都有自己的页面和侧边菜单，新主题也沿用同样的模式吗？",
+     "use": "Asking a designer or teammate.",
+     "usez": "向设计师或同事提要求。"
+    },
+    {
+     "label": "Ask for advice",
+     "labelz": "征求建议",
+     "en": "What do you think works better for studying: a separate page for each topic, or one long page with sections?",
+     "zh": "你觉得哪种更适合学习：每个主题单独一页，还是一个分区块的长页面？",
+     "use": "When you want an opinion before deciding.",
+     "usez": "决定之前想听听意见时用。"
+    }
+   ],
+   "pats": [
+    {
+     "p": "Decide whether A or B would work better for X.",
+     "zh": "判断 A 还是 B 更适合 X。",
+     "ex": "Decide whether a modal or a new page would work better for editing.",
+     "exz": "判断弹窗还是新页面更适合编辑。"
+    },
+    {
+     "p": "Give each X its own Y.",
+     "zh": "给每个 X 配自己的 Y。",
+     "ex": "Give each test its own database.",
+     "exz": "给每个测试配自己的数据库。"
+    },
+    {
+     "p": "Make sure each X has both A and B.",
+     "zh": "确保每个 X 都有 A 和 B。",
+     "ex": "Make sure each endpoint has both docs and tests.",
+     "exz": "确保每个接口都有文档和测试。"
+    }
+   ],
+   "mine": [
+    {
+     "en": "Verb choice: accept and exist used for support, put, and have (fixes 1, 2, and 6).",
+     "zh": "动词选择：用 accept、exist 代替 support、put、have（第 1、2、6 处）。"
+    },
+    {
+     "en": "Verb form after make/have: no \"to\" (fix 5).",
+     "zh": "make/have 后的动词形式：不加 to（第 5 处）。"
+    },
+    {
+     "en": "Embedded questions need \"whether\" (fix 4).",
+     "zh": "句子里的疑问要用 whether（第 4 处）。"
+    }
+   ],
+   "review": [
+    {
+     "ok": true,
+     "en": "The main idea is clear, and the screenshot helped: topics on top, a menu at the side, the same pattern for future topics.",
+     "zh": "主要想法很清楚，截图也有帮助：主题在顶部，菜单在侧边，以后的主题沿用同样的模式。"
+    },
+    {
+     "ok": false,
+     "en": "\"Different category pages really better section parts far better\" was read as a choice: separate pages or sections, whichever is better for learning.",
+     "zh": "different category pages really better section parts far better 理解为二选一：单独页面还是分区块，哪种更适合学习就用哪种。"
+    },
+    {
+     "ok": false,
+     "en": "The message ends with a lone \"That\", probably cut off by voice typing; it was left out of the corrected text.",
+     "zh": "消息末尾有一个孤立的 That，可能是语音输入被截断；改正后的句子里去掉了。"
+    }
+   ]
   }
  ],
  "sync": {
