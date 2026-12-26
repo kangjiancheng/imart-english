@@ -5,5 +5,7 @@ Earlier history is in `git log`.
 
 ## 2026-12-26
 
+- Added `AGENTS.md` as the shared guide for all agents; `CLAUDE.md` now points to it.
+- Updated the rebuild steps in `MIGRATION.md`.
 - Added `CHANGELOG.md` and `CLAUDE.md` so every agent update is recorded.
 - Added `MIGRATION.md`, a guide to moving to another Claude account (commit `f2bb12f`).

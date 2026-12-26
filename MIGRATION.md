@@ -36,9 +36,9 @@ The GitHub integration reads files only. Pushing needs a new short-lived token l
 
 ## Deploy the offline app
 
-1. Follow `MAINTAIN.md` to make the work folder.
-2. Build: `python3 tools/wb_pages.py WORK_FOLDER FONTS_FOLDER OUT_FOLDER`.
-3. Copy the output into this repo (keep `MIGRATION.md` and `maintain/`), commit and push `main`.
+1. Clone `imart-study` and this repo (`main`).
+2. From the backup folder, run `python3 tools/wb_site_sync.py BACKUP_FOLDER SITE_CLONE`.
+3. Commit and push `main`.
 4. Open the live app and check that it updated.
 
 The offline app has no Ask Claude, Analyze or cloud sync.
