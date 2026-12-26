@@ -5,6 +5,7 @@ Earlier history is in `git log`.
 
 ## 2026-12-26
 
+- The claude.ai page now syncs saved data to the `data` branch automatically (not yet tested in the browser). The earlier manual sync to `main` was not what the offline app reads.
 - Synced Ask history, analyses and other saved data to `mydata.json`; added `maintain/sync_mydata.py` and the sync steps.
 - Added `AGENTS.md` as the shared guide for all agents; `CLAUDE.md` now points to it.
 - Updated the rebuild steps in `MIGRATION.md`.
