@@ -29,3 +29,10 @@ and the `*_RULES.md` file for the task. If you cannot read them, say so before c
 - Claim something was pushed or published without checking.
 
 To move to a new account, see `MIGRATION.md`.
+
+## When asked to "sync"
+
+1. In the Claude artifact "IELTS Word Bank", get your user id (`db_whoami`), then list the collection
+   `data/users/<id>` to a file (`db_list` with `as_file`, limit 1000; follow any next page).
+2. Run `python3 maintain/sync_mydata.py THAT_FILE .`
+3. Add a `CHANGELOG.md` entry, commit `mydata.json`, push `main`, and report what was added.
