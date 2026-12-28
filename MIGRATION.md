@@ -1,44 +1,48 @@
-# Moving to another Claude account
+# Moving to a new Claude account
 
-Use this if the current Claude account is disabled or you switch accounts.
-Never put a password or access token in this repo: it is public.
+Updated 2026-12-27. Never put a password or token in this repo: it is public.
 
-## What does not depend on a Claude account
+## Where everything lives
 
-- **Live app:** <https://kangjiancheng.github.io/imart-english/> (GitHub Pages).
-- **This repo:** the built app, data and audio. Built output; rebuild from the source below instead of hand-editing.
-- **Source and full backup:** private repo `kangjiancheng/imart-study`, folder
-  `notes/04-english-learning/07-ielts-word-bank/`.
+| What | Where | Needs Claude? |
+|---|---|---|
+| Offline app | <https://kangjiancheng.github.io/imart-english/> | No |
+| Saved data (Ask history, favorites, notes, pins) | `mydata.json` on the **`data` branch** of this repo | No |
+| Source and full backup | private `kangjiancheng/imart-study`, `notes/04-english-learning/07-ielts-word-bank/` | No |
+| Online page with Ask Claude | a private artifact in one Claude account | **Yes: publish it again** |
 
-Keep the GitHub account safe: both repos live there.
+## Before leaving an account (if it still works)
 
-## Do this now, while the old account still works
+1. In the page, open **My data**, tap **Sync to GitHub now**, and wait for the check mark.
+2. Note the item count. Optionally tap **Export** and keep the file privately.
 
-1. In the Claude artifact page, use **My data → export** and keep the file privately.
-2. Check that `mydata.json` here and the backup in `imart-study` are up to date.
-3. Stop relying on the old account's scheduled task "Word Bank: send my data to the offline app". It ends with that account.
+Unsynced data is lost if the account is closed.
 
-Data that was never exported or synced cannot be recovered from these repos.
+## Set up the new account, in this order
 
-## Set up the new account
+1. **Connector.** Add a custom connector named exactly `GitHub MCP Server`, URL `https://api.githubcopilot.com/mcp/`, and connect.
+2. **Write access.** Install <https://github.com/apps/claude-github-mcp-connector/installations/new> on `imart-english` and `imart-study`. If Claude then shows "Error Starting Authentication" but the connector is connected, ignore it. Without this step writes fail with `403`.
+3. **Source access.** Create a fine-grained token for `imart-study` only, **Contents: Read-only**, 1 day. Delete it after step 4.
+4. **Publish.** In a new chat, send:
 
-1. Connect GitHub (the GitHub integration) and allow `imart-english` and `imart-study`.
-2. Start a chat with this request:
+   > Read AGENTS.md and MIGRATION.md in kangjiancheng/imart-english. Then follow section 4 of MAINTAIN.md in imart-study to publish a new private artifact. Also declare the mcp capability: server "GitHub MCP Server", tool push_files. Tell me what did not carry over.
 
-   > Read imart-study `notes/04-english-learning/07-ielts-word-bank/MAINTAIN.md` and follow section 4 (Recovery)
-   > to publish a new private artifact. Then tell me the new URL and what did not carry over.
+5. **Restore data first.** Download [mydata.json from the data branch](https://raw.githubusercontent.com/kangjiancheng/imart-english/data/mydata.json). In the new page, use **My data > Import**.
+6. **Then sync.** Check the counts, tap **Sync to GitHub now** and allow the connector. **Never sync before importing:** it replaces the saved file with the new page's data (older copies stay in the `data` branch history).
+7. Record the new page URL in `MAINTAIN.md`.
 
-3. In the new artifact, use **My data → import** with your exported file.
-4. Record the new artifact URL in `MAINTAIN.md` and the files it lists.
+## Check it worked
 
-Publishing needs Artifact tools with the capabilities listed in `MAINTAIN.md`; check they are available on the new account.
-The GitHub integration reads files only. Pushing needs a new short-lived token limited to these repos.
+- Ask Claude answers in the new page.
+- A new commit "my data from claude.ai" appears on the `data` branch.
+- The offline app shows the new entry after an online reload.
 
-## Deploy the offline app
+## Rebuild the offline app (only after content changes)
 
-1. Clone `imart-study` and this repo (`main`).
-2. From the backup folder, run `python3 tools/wb_site_sync.py BACKUP_FOLDER SITE_CLONE`.
-3. Commit and push `main`.
-4. Open the live app and check that it updated.
+From the backup folder in `imart-study`, run `python3 tools/wb_site_sync.py BACKUP_FOLDER SITE_CLONE`, then commit and push `main`.
 
-The offline app has no Ask Claude, Analyze or cloud sync.
+## Limits
+
+- Sync runs only while the page is open and online.
+- The offline app has no Ask Claude, Analyze or sync to GitHub.
+- These migration steps have not been run end to end on a new account.

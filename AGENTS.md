@@ -23,6 +23,11 @@ and the `*_RULES.md` file for the task. If you cannot read them, say so before c
    Follow `imart-study`'s own `AGENT.md` when committing there.
 6. Reply briefly in plain English: what changed and what to check.
 
+## Always commit and push
+
+After any change to the artifact, the code, or the words and explanations (new or refined), commit and push
+to the matching repo (and the source backup in `imart-study`) without asking. Verify the push.
+
 ## Never
 
 - Write tokens, passwords or private personal details into this repo.

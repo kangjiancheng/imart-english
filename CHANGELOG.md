@@ -3,6 +3,13 @@
 Changes made by Claude agents, newest first. The rule is in `CLAUDE.md`.
 Earlier history is in `git log`.
 
+## 2026-12-27
+
+- Rewrote `MIGRATION.md` with the connector setup, restore order and checks.
+- Added the always-commit-and-push rule to `AGENTS.md`.
+- Sync from the claude.ai page confirmed working.
+- The page now syncs automatically only after one manual sync, so an empty new page cannot overwrite saved data.
+
 ## 2026-12-26
 
 - The claude.ai page now syncs saved data to the `data` branch automatically (not yet tested in the browser). The earlier manual sync to `main` was not what the offline app reads.
